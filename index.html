@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>জীবনের হাট | Jiboner Hat</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <link rel="apple-touch-icon" href="./logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -36,8 +38,8 @@
   <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-md no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div id="brandBadge" class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-bold text-xl shadow">
-          হাট
+        <div id="brandBadge" class="w-11 h-11 rounded-xl bg-white overflow-hidden flex items-center justify-center shadow border border-amber-300 shrink-0">
+          <img src="./logo.jpg" alt="জীবনের হাট লোগো" class="w-full h-full object-contain" />
         </div>
         <div>
           <h1 id="brandTitle" class="text-xl font-bold tracking-tight">জীবনের হাট</h1>
@@ -262,11 +264,11 @@
           </div>
           <div class="flex justify-between text-xs font-bold text-amber-900 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200">
             <span id="advancePaidSummaryLabel">কাস্টমার অগ্রিম দিচ্ছেন:</span>
-            <span id="advancePaidSummaryText">৳ ৮০</span>
+            <span id="advancePaidSummaryText">৳ ৮০</strong>
           </div>
           <div id="codDueRow" class="flex justify-between text-xs font-bold text-emerald-900 bg-white/80 px-2.5 py-1.5 rounded-lg border border-emerald-200">
             <span id="codDueLabel">বাকি / ডেলিভারির সময় হাতে দেবেন:</span>
-            <span id="codDueText">৳ ০</span>
+            <span id="codDueText">৳ ০</strong>
           </div>
         </div>
 
@@ -361,49 +363,49 @@
   </div>
 
   <!-- Orders List Modal (Seller / Delivery Pin, TrxID Verification & Cancel Management) -->
-  <div 
-           <div id="ordersModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 no-print">
-  <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
-    <div class="flex items-center justify-between border-b pb-3 mb-4">
-      <h3 id="ordersModalTitle" class="text-lg font-bold text-slate-900">📋 কাস্টমার অর্ডার তালিকা</h3>
-      <button type="button" onclick="closeOrdersModal()" class="text-slate-500 hover:text-slate-800 text-xl font-bold">&times;</button>
+  <div id="ordersModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 id="ordersModalTitle" class="text-lg font-bold text-slate-900">📋 কাস্টমার অর্ডার তালিকা</h3>
+        <button type="button" onclick="closeOrdersModal()" class="text-slate-500 hover:text-slate-800 text-xl font-bold">&times;</button>
+      </div>
+      <div id="ordersListContainer" class="space-y-3 text-sm"></div>
     </div>
-    <div id="ordersListContainer" class="space-y-3 text-sm"></div>
   </div>
-</div>
 
-<!-- Bottom Section: Delivery Policies, Office, Payment & Seller Mode -->
-<footer class="bg-slate-900 text-slate-300 py-8 mt-10 no-print">
-  <div class="max-w-7xl mx-auto px-4 space-y-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 border-b border-slate-800 pb-6 text-xs sm:text-sm">
-      <!-- Delivery Charge & Policy at Bottom -->
-      <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-1.5">
-        <h4 id="bottomPolicyTitle" class="font-bold text-amber-400 text-sm">📦 ডেলিভারি চার্জ ও নীতিমালা</h4>
-        <div id="bottomPolicyBody" class="text-slate-200 text-xs space-y-1 leading-relaxed"></div>
+  <!-- Bottom Section: Delivery Policies, Office, Payment & Seller Mode -->
+  <footer class="bg-slate-900 text-slate-300 py-8 mt-10 no-print">
+    <div class="max-w-7xl mx-auto px-4 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 border-b border-slate-800 pb-6 text-xs sm:text-sm">
+        <!-- Delivery Charge & Policy at Bottom -->
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-1.5">
+          <h4 id="bottomPolicyTitle" class="font-bold text-amber-400 text-sm">📦 ডেলিভারি চার্জ ও নীতিমালা</h4>
+          <div id="bottomPolicyBody" class="text-slate-200 text-xs space-y-1 leading-relaxed"></div>
+        </div>
+
+        <!-- Office & Address -->
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-1.5">
+          <h4 id="officeSectionTitle" class="font-bold text-amber-400 text-sm">🏢 অফিস ও ঠিকানা</h4>
+          <p id="officeAddressText" class="text-slate-200 text-xs leading-relaxed"></p>
+          <p id="officeHoursText" class="text-slate-400 text-xs"></p>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-1.5">
+          <h4 id="paymentSectionTitle" class="font-bold text-amber-400 text-sm">💳 পেমেন্টের মাধ্যম</h4>
+          <p id="paymentMethodsText" class="text-slate-200 text-xs leading-relaxed"></p>
+          <p id="paymentHelplineText" class="text-amber-300 text-xs font-semibold"></p>
+        </div>
       </div>
 
-      <!-- Office & Address -->
-      <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-1.5">
-        <h4 id="officeSectionTitle" class="font-bold text-amber-400 text-sm">🏢 অফিস ও ঠিকানা</h4>
-        <p id="officeAddressText" class="text-slate-200 text-xs leading-relaxed"></p>
-        <p id="officeHoursText" class="text-slate-400 text-xs"></p>
-      </div>
-
-      <!-- Payment Methods -->
-      <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-1.5">
-        <h4 id="paymentSectionTitle" class="font-bold text-amber-400 text-sm">💳 পেমেন্টের মাধ্যম</h4>
-        <p id="paymentMethodsText" class="text-slate-200 text-xs leading-relaxed"></p>
-        <p id="paymentHelplineText" class="text-amber-300 text-xs font-semibold"></p>
-      </div>
-    </div>
-
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-      <div>
-        <p id="footerBrand" class="font-bold text-white">জীবনের হাট (Jiboner Hat)</p>
-        <p id="footerContact"></p>
-      </div>
-      <div class="flex items-center gap-3">
-        <button id="sellerModeBtn" onclick="unlockSellerMode()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-semibold"> দোকানদার মোড (PIN)
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div>
+          <p id="footerBrand" class="font-bold text-white">জীবনের হাট (Jiboner Hat)</p>
+          <p id="footerContact"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="sellerModeBtn" onclick="unlockSellerMode()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-semibold">
+            দোকানদার মোড (PIN)
           </button>
         </div>
       </div>
@@ -542,7 +544,7 @@
     // =========================================================================
     // EXISTING APP CONFIG & STATE
     // =========================================================================
-    const SELLER_PIN = 'sohaspa1';
+    const SELLER_PIN = 'ashrafulalam';
     const STORAGE_PRODUCTS_KEY = 'jiboner_hat_products_v2';
     const STORAGE_ORDERS_KEY = 'jiboner_hat_orders_v1';
     const STORAGE_COD_ENABLED_KEY = 'jiboner_hat_cod_enabled_v1';
@@ -950,7 +952,7 @@
     let lang = 'bn';
     let activeCategory = 'খাবার ও মুদি';
     let searchQuery = '';
-    let deliveryZone = 'inside'; // 'inside' = base 80, 'outside' = base 160
+    let deliveryZone = 'inside';
     let codEnabled = true;
     let activeReceiptOrderCode = null;
     let uploadedProductImageData = '';
@@ -1148,7 +1150,8 @@
       document.documentElement.lang = lang;
       document.title = lang === 'bn' ? 'জীবনের হাট | Jiboner Hat' : 'Jiboner Hat | জীবনের হাট';
 
-      document.getElementById('brandBadge').textContent = t('brandBadge');
+      const logoAlt = lang === 'bn' ? 'জীবনের হাট লোগো' : 'Jiboner Hat Logo';
+      document.getElementById('brandBadge').innerHTML = `<img src="./logo.jpg" alt="${logoAlt}" class="w-full h-full object-contain" />`;
       document.getElementById('brandTitle').textContent = t('brandTitle');
       document.getElementById('brandSubtitle').textContent = t('brandSubtitle');
       document.getElementById('langBtnText').textContent = t('langBtnText');
@@ -1433,6 +1436,7 @@
         const addBtnStyle = isJustAdded
           ? 'bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold'
           : 'bg-emerald-700 hover:bg-emerald-800 text-white font-semibold';
+        const safeId = String(p.id).replace(/'/g, "\\'");
         const mediaHtml = p.image_url
           ? `<img src="${p.image_url}" alt="${displayTitle}" class="w-full h-40 object-cover rounded-xl mb-3" />`
           : `<div class="w-full h-40 rounded-xl bg-emerald-50 flex items-center justify-center text-5xl mb-3">${p.emoji || '🛍️'}</div>`;
@@ -1458,11 +1462,11 @@
             </div>
 
             <div class="mt-4 flex items-center gap-2">
-              <button onclick="addToCart(${p.id})" class="flex-1 ${addBtnStyle} py-2 rounded-xl text-sm transition">
+              <button onclick="addToCart('${safeId}')" class="flex-1 ${addBtnStyle} py-2 rounded-xl text-sm transition">
                 ${addBtnLabel}
               </button>
               ${isSellerUnlocked ? `
-                <button onclick="deleteProduct(${p.id})" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold px-3 py-2 rounded-xl text-xs">
+                <button onclick="deleteProduct('${safeId}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold px-3 py-2 rounded-xl text-xs">
                   ${t('deleteBtn')}
                 </button>
               ` : ''}
@@ -1560,9 +1564,11 @@
     }
 
     function addToCart(productId) {
-      const prod = products.find(p => p.id === productId);
+      const targetId = String(productId);
+      const prod = products.find(p => String(p.id) === targetId);
       if (!prod) return;
-      const existing = cart.find(item => item.id === productId);
+
+      const existing = cart.find(item => String(item.id) === targetId);
       if (existing) {
         existing.qty += 1;
       } else {
@@ -1574,13 +1580,16 @@
           packaging_en: prod.packaging_en || getProductPackagingByLang({ ...prod, packaging_en: '' }),
           weightKg: inferUnitWeightKg(prod),
           customDeliveryCharge: prod.customDeliveryCharge ?? null,
-          price: Number(prod.price),
+          price: Number(prod.price) || 0,
           qty: 1
         });
       }
+
       customAdvanceInputValue = null;
-      recentlyAddedProductId = productId;
+      recentlyAddedProductId = prod.id;
       updateCartBadge();
+      renderCartItems();
+      renderCartSummary();
       renderProducts();
 
       if (recentlyAddedTimer) clearTimeout(recentlyAddedTimer);
@@ -1591,7 +1600,8 @@
     }
 
     function changeQty(productId, delta) {
-      const idx = cart.findIndex(item => item.id === productId);
+      const targetId = String(productId);
+      const idx = cart.findIndex(item => String(item.id) === targetId);
       if (idx === -1) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) {
@@ -1619,6 +1629,7 @@
         const itemPack = getProductPackagingByLang(item);
         const packLabel = itemPack ? ` • ${itemPack}` : '';
         const itemWt = (inferUnitWeightKg(item) * item.qty).toFixed(2);
+        const safeItemId = String(item.id).replace(/'/g, "\\'");
         return `
           <div class="flex items-center justify-between bg-slate-50 border rounded-xl p-3">
             <div>
@@ -1627,9 +1638,9 @@
               <p class="text-xs text-emerald-700 font-bold">${formatMoney(item.price * item.qty)}</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-200 font-bold">-</button>
+              <button onclick="changeQty('${safeItemId}', -1)" class="w-7 h-7 rounded-lg bg-slate-200 font-bold">-</button>
               <span class="text-sm font-bold">${item.qty}</span>
-              <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold">+</button>
+              <button onclick="changeQty('${safeItemId}', 1)" class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold">+</button>
             </div>
           </div>
         `;
@@ -1964,167 +1975,169 @@
     }
 
     function deleteProduct(id) {
-      products = products.filter(p => p.id !== id);
+      products = products.filter(p => String(p.id) !== String(id));
       saveProducts();
       renderProducts();
     }
 
-   async function openOrdersModal() {
-  const container = document.getElementById('ordersListContainer');
-  container.innerHTML = `<p class="text-slate-500">${lang === 'bn' ? 'অর্ডার লোড হচ্ছে...' : 'Loading orders...'}</p>`;
-  document.getElementById('ordersModal').classList.remove('hidden');
+    async function openOrdersModal() {
+      const container = document.getElementById('ordersListContainer');
+      container.innerHTML = `<p class="text-slate-500">${lang === 'bn' ? 'অর্ডার লোড হচ্ছে...' : 'Loading orders...'}</p>`;
+      document.getElementById('ordersModal').classList.remove('hidden');
 
-  let orders = [];
+      let orders = [];
 
-  try {
-    const client = typeof supabaseClient !== 'undefined' ? supabaseClient : supabase;
-    const { data, error } = await client
-      .from('orders')
-      .select('*')
-      .order('created_at', { ascending: false });
+      try {
+        const client = typeof supabaseClient !== 'undefined' ? supabaseClient : supabase;
+        const { data, error } = await client
+          .from('orders')
+          .select('*')
+          .order('created_at', { ascending: false });
 
-    if (error) {
-      throw error;
+        if (error) {
+          throw error;
+        }
+
+        const localOrders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
+        const localMap = new Map(localOrders.map(item => [item.orderCode, item]));
+
+        orders = (data || []).map(row => {
+          const code = row.order_code || row.orderCode || '';
+          const prev = localMap.get(code) || {};
+          const parsedItems = Array.isArray(row.items)
+            ? row.items
+            : (typeof row.items === 'string' ? JSON.parse(row.items || '[]') : (prev.items || []));
+
+          return {
+            ...prev,
+            id: row.id ?? prev.id,
+            orderCode: code,
+            name: row.customer_name || row.name || prev.name || '',
+            phone: row.phone || prev.phone || '',
+            address: row.address || prev.address || '',
+            zone: row.zone || prev.zone || 'ঢাকার ভেতরে',
+            deliveryCharge: Number(row.delivery_charge ?? row.deliveryCharge ?? prev.deliveryCharge ?? 0),
+            totalWeightKg: row.total_weight_kg ?? row.totalWeightKg ?? prev.totalWeightKg ?? 0,
+            subtotal: Number(row.subtotal ?? prev.subtotal ?? 0),
+            grandTotal: Number(row.total_amount ?? row.grandTotal ?? prev.grandTotal ?? 0),
+            advancePaid: Number(row.advance_paid ?? row.advancePaid ?? prev.advancePaid ?? 0),
+            codDue: Number(row.due_on_delivery ?? row.codDue ?? prev.codDue ?? 0),
+            payMethod: row.payment_method || row.payMethod || prev.payMethod || '',
+            trxId: row.trx_id || row.trxId || prev.trxId || '',
+            trxVerified: Boolean(row.trx_verified ?? prev.trxVerified),
+            cancelled: row.order_status === 'cancelled' || row.status === 'cancelled' || Boolean(prev.cancelled),
+            pinned: Boolean(prev.pinned),
+            items: parsedItems,
+            date: row.created_at
+              ? new Date(row.created_at).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US')
+              : (prev.date || '')
+          };
+        });
+
+        orders.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+        localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
+      } catch (err) {
+        console.error('Failed to load orders from Supabase:', err);
+        orders = getOrdersSorted();
+      }
+
+      if (orders.length === 0) {
+        container.innerHTML = `<p class="text-slate-500">${t('noOrders')}</p>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => {
+        const zoneText = o.zone === 'ঢাকার বাইরে'
+          ? (lang === 'bn' ? 'ঢাকার বাইরে' : 'Outside Dhaka')
+          : (lang === 'bn' ? 'ঢাকার ভেতরে' : 'Inside Dhaka');
+        const payText = getPaymentMethodLabel(o.payMethod);
+        const dueVal = o.codDue ?? Math.max(0, (o.grandTotal || 0) - (o.advancePaid || 0));
+        const amountBadge = lang === 'bn'
+          ? `অগ্রিম: ${formatMoney(o.advancePaid ?? 0)} | বাকি: ${formatMoney(dueVal)}`
+          : `Advance: ${formatMoney(o.advancePaid ?? 0)} | Due: ${formatMoney(dueVal)}`;
+        const isVerified = Boolean(o.trxVerified);
+        const isCancelled = Boolean(o.cancelled);
+        const trxStatusBadge = isVerified
+          ? `<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">${t('trxVerifiedBadge')}</span>`
+          : `<span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold">${t('trxUnverifiedBadge')}</span>`;
+        const cancelledBadge = isCancelled
+          ? `<span class="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 font-bold">${t('cancelledBadge')}</span>`
+          : '';
+
+        const cardStyle = isCancelled
+          ? 'bg-rose-50/70 border-rose-300 opacity-85'
+          : (o.pinned ? 'bg-amber-50 border-amber-300' : 'bg-slate-50');
+
+        const itemsSummaryHtml = Array.isArray(o.items) && o.items.length > 0
+          ? `<div class="text-xs text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5">
+               <strong>${lang === 'bn' ? 'অর্ডারকৃত পণ্য' : 'Items'}:</strong>
+               ${o.items.map(item => {
+                 const title = item.name_bn || item.name || getProductTitleByLang(item) || 'পণ্য';
+                 const qty = item.qty || 1;
+                 const price = item.price ?? 0;
+                 return `${title} × ${qty} (${formatMoney(price * qty)})`;
+               }).join(', ')}
+             </div>`
+          : '';
+
+        return `
+          <div class="border rounded-xl p-3.5 ${cardStyle} space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold ${isCancelled ? 'text-rose-900' : 'text-emerald-900'}">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="${isCancelled ? 'line-through text-rose-800' : ''}">${o.pinned ? `<span class="text-amber-700 mr-1">${t('pinnedBadge')}</span>` : ''}${o.orderCode} — ${o.name}</span>
+                ${cancelledBadge}
+                ${!isCancelled ? trxStatusBadge : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span>${amountBadge}</span>
+                ${!isCancelled ? `
+                  <button type="button" onclick="toggleVerifyTrxByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg ${isVerified ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-amber-400 hover:bg-amber-300 text-emerald-950'} font-bold transition">
+                    ${isVerified ? t('unverifyTrxBtn') : t('verifyTrxBtn')}
+                  </button>
+                ` : ''}
+                <button type="button" onclick="togglePinOrderByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-amber-100 text-slate-800 font-semibold">
+                  ${o.pinned ? t('unpinBtn') : t('pinBtn')}
+                </button>
+                <button type="button" onclick="toggleCancelOrderByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg ${isCancelled ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300' : 'bg-rose-600 hover:bg-rose-700 text-white'} font-bold transition">
+                  ${isCancelled ? t('restoreOrderBtn') : t('cancelOrderBtn')}
+                </button>
+              </div>
+            </div>
+            ${itemsSummaryHtml}
+            <p class="text-xs text-slate-600">${lang === 'bn' ? 'মোবাইল' : 'Mobile'}: ${o.phone} | ${lang === 'bn' ? 'ঠিকানা' : 'Address'}: ${o.address} (${zoneText})</p>
+            <p class="text-xs text-slate-600">${lang === 'bn' ? 'ডেলিভারি' : 'Delivery'}: ${formatMoney(o.deliveryCharge)} (${o.totalWeightKg ?? 0} kg) | ${lang === 'bn' ? 'পেমেন্ট' : 'Payment'}: ${payText} | TrxID: <strong>${o.trxId}</strong> | ${lang === 'bn' ? 'সময়' : 'Time'}: ${o.date}</p>
+          </div>
+        `;
+      }).join('');
     }
 
-    const localOrders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
-    const localMap = new Map(localOrders.map(item => [item.orderCode, item]));
+    function closeOrdersModal() {
+      const modal = document.getElementById('ordersModal');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+    }
 
-    orders = (data || []).map(row => {
-      const code = row.order_code || row.orderCode || '';
-      const prev = localMap.get(code) || {};
-      const parsedItems = Array.isArray(row.items)
-        ? row.items
-        : (typeof row.items === 'string' ? JSON.parse(row.items || '[]') : (prev.items || []));
+    document.addEventListener('click', (e) => {
+      const closeBtn = e.target.closest('[data-close-orders-modal], #closeOrdersModal, #closeOrdersBtn');
+      if (closeBtn) {
+        closeOrdersModal();
+        return;
+      }
 
-      return {
-        ...prev,
-        id: row.id ?? prev.id,
-        orderCode: code,
-        name: row.customer_name || row.name || prev.name || '',
-        phone: row.phone || prev.phone || '',
-        address: row.address || prev.address || '',
-        zone: row.zone || prev.zone || 'ঢাকার ভেতরে',
-        deliveryCharge: Number(row.delivery_charge ?? row.deliveryCharge ?? prev.deliveryCharge ?? 0),
-        totalWeightKg: row.total_weight_kg ?? row.totalWeightKg ?? prev.totalWeightKg ?? 0,
-        subtotal: Number(row.subtotal ?? prev.subtotal ?? 0),
-        grandTotal: Number(row.total_amount ?? row.grandTotal ?? prev.grandTotal ?? 0),
-        advancePaid: Number(row.advance_paid ?? row.advancePaid ?? prev.advancePaid ?? 0),
-        codDue: Number(row.due_on_delivery ?? row.codDue ?? prev.codDue ?? 0),
-        payMethod: row.payment_method || row.payMethod || prev.payMethod || '',
-        trxId: row.trx_id || row.trxId || prev.trxId || '',
-        trxVerified: Boolean(row.trx_verified ?? prev.trxVerified),
-        cancelled: row.order_status === 'cancelled' || row.status === 'cancelled' || Boolean(prev.cancelled),
-        pinned: Boolean(prev.pinned),
-        items: parsedItems,
-        date: row.created_at
-          ? new Date(row.created_at).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US')
-          : (prev.date || '')
-      };
+      const modal = document.getElementById('ordersModal');
+      if (modal && !modal.classList.contains('hidden') && e.target === modal) {
+        closeOrdersModal();
+      }
     });
 
-    orders.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
-    localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
-  } catch (err) {
-    console.error('Failed to load orders from Supabase:', err);
-    orders = getOrdersSorted();
-  }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeOrdersModal();
+      }
+    });
 
-  if (orders.length === 0) {
-    container.innerHTML = `<p class="text-slate-500">${t('noOrders')}</p>`;
-    return;
-  }
-
-  container.innerHTML = orders.map(o => {
-    const zoneText = o.zone === 'ঢাকার বাইরে'
-      ? (lang === 'bn' ? 'ঢাকার বাইরে' : 'Outside Dhaka')
-      : (lang === 'bn' ? 'ঢাকার ভেতরে' : 'Inside Dhaka');
-    const payText = getPaymentMethodLabel(o.payMethod);
-    const dueVal = o.codDue ?? Math.max(0, (o.grandTotal || 0) - (o.advancePaid || 0));
-    const amountBadge = lang === 'bn'
-      ? `অগ্রিম: ${formatMoney(o.advancePaid ?? 0)} | বাকি: ${formatMoney(dueVal)}`
-      : `Advance: ${formatMoney(o.advancePaid ?? 0)} | Due: ${formatMoney(dueVal)}`;
-    const isVerified = Boolean(o.trxVerified);
-    const isCancelled = Boolean(o.cancelled);
-    const trxStatusBadge = isVerified
-      ? `<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">${t('trxVerifiedBadge')}</span>`
-      : `<span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold">${t('trxUnverifiedBadge')}</span>`;
-    const cancelledBadge = isCancelled
-      ? `<span class="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 font-bold">${t('cancelledBadge')}</span>`
-      : '';
-
-    const cardStyle = isCancelled
-      ? 'bg-rose-50/70 border-rose-300 opacity-85'
-      : (o.pinned ? 'bg-amber-50 border-amber-300' : 'bg-slate-50');
-
-    const itemsSummaryHtml = Array.isArray(o.items) && o.items.length > 0
-      ? `<div class="text-xs text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5">
-           <strong>${lang === 'bn' ? 'অর্ডারকৃত পণ্য' : 'Items'}:</strong>
-           ${o.items.map(item => {
-             const title = item.name_bn || item.name || getProductTitleByLang(item) || 'পণ্য';
-             const qty = item.qty || 1;
-             const price = item.price ?? 0;
-             return `${title} × ${qty} (${formatMoney(price * qty)})`;
-           }).join(', ')}
-         </div>`
-      : '';
-
-    return `
-      <div class="border rounded-xl p-3.5 ${cardStyle} space-y-1.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 font-bold ${isCancelled ? 'text-rose-900' : 'text-emerald-900'}">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="${isCancelled ? 'line-through text-rose-800' : ''}">${o.pinned ? `<span class="text-amber-700 mr-1">${t('pinnedBadge')}</span>` : ''}${o.orderCode} — ${o.name}</span>
-            ${cancelledBadge}
-            ${!isCancelled ? trxStatusBadge : ''}
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span>${amountBadge}</span>
-            ${!isCancelled ? `
-              <button type="button" onclick="toggleVerifyTrxByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg ${isVerified ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-amber-400 hover:bg-amber-300 text-emerald-950'} font-bold transition">
-                ${isVerified ? t('unverifyTrxBtn') : t('verifyTrxBtn')}
-              </button>
-            ` : ''}
-            <button type="button" onclick="togglePinOrderByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-amber-100 text-slate-800 font-semibold">
-              ${o.pinned ? t('unpinBtn') : t('pinBtn')}
-            </button>
-            <button type="button" onclick="toggleCancelOrderByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg ${isCancelled ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300' : 'bg-rose-600 hover:bg-rose-700 text-white'} font-bold transition">
-              ${isCancelled ? t('restoreOrderBtn') : t('cancelOrderBtn')}
-            </button>
-          </div>
-        </div>
-        ${itemsSummaryHtml}
-        <p class="text-xs text-slate-600">${lang === 'bn' ? 'মোবাইল' : 'Mobile'}: ${o.phone} | ${lang === 'bn' ? 'ঠিকানা' : 'Address'}: ${o.address} (${zoneText})</p>
-        <p class="text-xs text-slate-600">${lang === 'bn' ? 'ডেলিভারি' : 'Delivery'}: ${formatMoney(o.deliveryCharge)} (${o.totalWeightKg ?? 0} kg) | ${lang === 'bn' ? 'পেমেন্ট' : 'Payment'}: ${payText} | TrxID: <strong>${o.trxId}</strong> | ${lang === 'bn' ? 'সময়' : 'Time'}: ${o.date}</p>
-      </div>
-    `;
-  }).join('');
-}
-  function closeOrdersModal() {
-  const modal = document.getElementById('ordersModal');
-  if (modal) {
-    modal.classList.add('hidden');
-  }
-}
-
-document.addEventListener('click', (e) => {
-  const closeBtn = e.target.closest('[data-close-orders-modal], #closeOrdersModal, #closeOrdersBtn');
-  if (closeBtn) {
-    closeOrdersModal();
-    return;
-  }
-
-  const modal = document.getElementById('ordersModal');
-  if (modal && !modal.classList.contains('hidden') && e.target === modal) {
-    closeOrdersModal();
-  }
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeOrdersModal();
-  }
-});
-  // Initialize App
+    // Initialize App
     loadCodSetting();
     loadProducts();
     if (sessionStorage.getItem('jh_seller_unlocked') === '1') {
