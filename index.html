@@ -38,8 +38,13 @@
   <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-md no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div id="brandBadge" class="w-11 h-11 rounded-xl bg-white overflow-hidden flex items-center justify-center shadow border border-amber-300 shrink-0">
-          <img src="./logo.jpg" alt="জীবনের হাট লোগো" class="w-full h-full object-contain" />
+        <div id="brandBadge" class="w-12 h-12 rounded-xl bg-white text-emerald-950 font-extrabold text-sm overflow-hidden flex items-center justify-center shadow border border-amber-300 shrink-0">
+          <img
+            src="./logo.jpg"
+            alt="জীবনের হাট লোগো"
+            class="w-full h-full object-contain p-0.5 block"
+            onerror="this.remove(); const b=document.getElementById('brandBadge'); b.classList.remove('bg-white'); b.classList.add('bg-amber-400'); b.textContent='হাট';"
+          />
         </div>
         <div>
           <h1 id="brandTitle" class="text-xl font-bold tracking-tight">জীবনের হাট</h1>
@@ -144,7 +149,7 @@
       <form id="addProductForm" onsubmit="addNewProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div>
           <label id="lblProdName" class="block text-xs font-semibold text-slate-700 mb-1">পণ্যের নাম *</label>
-          <input id="newProdName" type="text" required placeholder="যেমন: সুন্দরবনের মধু বা পেঁয়াজ" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
+          <input id="newProdName" type="text" required placeholder="যেমন: সুন্দরবনের মধু বা পেঁয়াজ বা Modhu" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
         </div>
 
         <div>
@@ -542,9 +547,144 @@
     }
 
     // =========================================================================
+    // BANGLISH <-> ENGLISH CONVERTER FOR CUSTOM ADDED PRODUCTS
+    // =========================================================================
+    const BANGLISH_TO_ENGLISH_MAP = {
+      'modhu': 'Honey',
+      'honey': 'Honey',
+      'peyaj': 'Onion',
+      'peaj': 'Onion',
+      'onion': 'Onion',
+      'tel': 'Oil',
+      'oil': 'Oil',
+      'shorishar tel': 'Mustard Oil',
+      'mustard oil': 'Mustard Oil',
+      'chal': 'Rice',
+      'rice': 'Rice',
+      'ghee': 'Ghee',
+      'ghi': 'Ghee',
+      'badam': 'Nuts',
+      'nuts': 'Nuts',
+      'chia': 'Chia Seed',
+      'sharee': 'Saree',
+      'saree': 'Saree',
+      'shari': 'Saree',
+      'panjabi': 'Panjabi',
+      'punjabi': 'Panjabi',
+      'ghori': 'Watch',
+      'watch': 'Watch',
+      'cha': 'Tea',
+      'tea': 'Tea',
+      'doi': 'Yogurt',
+      'dud': 'Milk',
+      'dudh': 'Milk',
+      'milk': 'Milk',
+      'alo': 'Potato',
+      'alu': 'Potato',
+      'potato': 'Potato',
+      'ada': 'Ginger',
+      'roshun': 'Garlic',
+      'holud': 'Turmeric',
+      'morich': 'Chili',
+      'lobon': 'Salt',
+      'chini': 'Sugar',
+      'gur': 'Jaggery',
+      'khati': 'Pure',
+      'khanti': 'Pure',
+      'pure': 'Pure',
+      'deshi': 'Deshi',
+      'sundarban': 'Sundarbans',
+      'sundarbans': 'Sundarbans',
+      'pabna': 'Pabna',
+      'bhalo': 'Good',
+      'halal': 'Halal',
+      'ponno': 'Product',
+      'ponyo': 'Product',
+      'product': 'Product'
+    };
+
+    const ENGLISH_TO_BANGLISH_MAP = {
+      'honey': 'Modhu',
+      'onion': 'Peyaj',
+      'oil': 'Tel',
+      'mustard oil': 'Shorishar Tel',
+      'rice': 'Chal',
+      'ghee': 'Ghee',
+      'nuts': 'Badam',
+      'chia seed': 'Chia Seed',
+      'saree': 'Sharee',
+      'panjabi': 'Panjabi',
+      'watch': 'Ghori',
+      'tea': 'Cha',
+      'yogurt': 'Doi',
+      'milk': 'Dudh',
+      'potato': 'Alu',
+      'ginger': 'Ada',
+      'garlic': 'Roshun',
+      'turmeric': 'Holud',
+      'chili': 'Morich',
+      'salt': 'Lobon',
+      'sugar': 'Chini',
+      'jaggery': 'Gur',
+      'pure': 'Khati',
+      'deshi': 'Deshi',
+      'sundarbans': 'Sundarbans',
+      'pabna': 'Pabna',
+      'good': 'Bhalo',
+      'halal': 'Halal',
+      'product': 'Ponno'
+    };
+
+    function transliterateBanglishToEnglish(text) {
+      const cleaned = String(text || '').trim();
+      if (!cleaned) return '';
+      const lower = cleaned.toLowerCase();
+      if (BANGLISH_TO_ENGLISH_MAP[lower]) {
+        return BANGLISH_TO_ENGLISH_MAP[lower];
+      }
+
+      const words = cleaned.split(/\s+/);
+      const converted = words.map(w => {
+        const key = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (BANGLISH_TO_ENGLISH_MAP[key]) {
+          return BANGLISH_TO_ENGLISH_MAP[key];
+        }
+        return key
+          .replace(/kh/g, 'kh')
+          .replace(/sh/g, 'sh')
+          .replace(/ch/g, 'ch')
+          .replace(/gh/g, 'gh')
+          .replace(/dh/g, 'dh')
+          .replace(/th/g, 'th')
+          .replace(/ph/g, 'f')
+          .replace(/^./, ch => ch.toUpperCase());
+      });
+      return converted.join(' ');
+    }
+
+    function transliterateEnglishToBanglish(text) {
+      const cleaned = String(text || '').trim();
+      if (!cleaned) return '';
+      const lower = cleaned.toLowerCase();
+      if (ENGLISH_TO_BANGLISH_MAP[lower]) {
+        return ENGLISH_TO_BANGLISH_MAP[lower];
+      }
+
+      const words = cleaned.split(/\s+/);
+      const converted = words.map(w => {
+        const key = w.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (ENGLISH_TO_BANGLISH_MAP[key]) {
+          return ENGLISH_TO_BANGLISH_MAP[key];
+        }
+        return key.replace(/^./, ch => ch.toUpperCase());
+      });
+      return converted.join(' ');
+    }
+
+    // =========================================================================
     // EXISTING APP CONFIG & STATE
     // =========================================================================
-    const SELLER_PIN = 'ashrafulalam';
+    const SELLER_PIN = 'sohapakhia';
     const STORAGE_PRODUCTS_KEY = 'jiboner_hat_products_v2';
     const STORAGE_ORDERS_KEY = 'jiboner_hat_orders_v1';
     const STORAGE_COD_ENABLED_KEY = 'jiboner_hat_cod_enabled_v1';
@@ -745,7 +885,7 @@
         viewOrdersBtn: '📋 অর্ডার তালিকা দেখুন',
         lockSellerBtn: 'লক করুন',
         lblProdName: 'পণ্যের নাম *',
-        newProdNamePlaceholder: 'যেমন: সুন্দরবনের মধু বা পেঁয়াজ',
+        newProdNamePlaceholder: 'যেমন: সুন্দরবনের মধু বা পেঁয়াজ বা Modhu',
         lblProdCategory: 'ক্যাটাগরি *',
         lblProdPrice: 'পণ্যের মূল্য (৳) *',
         newProdPricePlaceholder: 'যেমন: 650',
@@ -865,7 +1005,7 @@
         viewOrdersBtn: '📋 View Orders',
         lockSellerBtn: 'Lock',
         lblProdName: 'Product Name *',
-        newProdNamePlaceholder: 'e.g., Sundarbans Honey or Onion',
+        newProdNamePlaceholder: 'e.g., Sundarbans Honey or Onion or Modhu',
         lblProdCategory: 'Category *',
         lblProdPrice: 'Price (৳) *',
         newProdPricePlaceholder: 'e.g., 650',
@@ -983,6 +1123,10 @@
 
     function getProductTitleByLang(prod) {
       if (!prod) return '';
+      if (prod.isCustom) {
+        const base = prod.customTitle || prod.name_en || prod.name_bn || '';
+        return lang === 'en' ? transliterateBanglishToEnglish(base) : transliterateEnglishToBanglish(base);
+      }
       if (lang === 'en') {
         return prod.name_en || prod.name_bn || '';
       }
@@ -991,6 +1135,16 @@
 
     function getProductDescByLang(prod) {
       if (!prod) return '';
+      if (prod.isCustom) {
+        const defaultBn = 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।';
+        const defaultEn = 'Pure, quality & 100% Halal product.';
+        if (lang === 'en') {
+          if (prod.customDesc) return transliterateBanglishToEnglish(prod.customDesc);
+          return prod.description_en || defaultEn;
+        }
+        if (prod.customDesc) return transliterateEnglishToBanglish(prod.customDesc);
+        return prod.description_bn || defaultBn;
+      }
       if (lang === 'en') {
         return prod.description_en || prod.description_bn || prod.description || '';
       }
@@ -1151,7 +1305,20 @@
       document.title = lang === 'bn' ? 'জীবনের হাট | Jiboner Hat' : 'Jiboner Hat | জীবনের হাট';
 
       const logoAlt = lang === 'bn' ? 'জীবনের হাট লোগো' : 'Jiboner Hat Logo';
-      document.getElementById('brandBadge').innerHTML = `<img src="./logo.jpg" alt="${logoAlt}" class="w-full h-full object-contain" />`;
+      const fallbackText = t('brandBadge');
+      const badgeEl = document.getElementById('brandBadge');
+      if (badgeEl) {
+        badgeEl.classList.remove('bg-amber-400');
+        badgeEl.classList.add('bg-white');
+        badgeEl.innerHTML = `
+          <img
+            src="./logo.jpg"
+            alt="${logoAlt}"
+            class="w-full h-full object-contain p-0.5 block"
+            onerror="this.remove(); const b=document.getElementById('brandBadge'); b.classList.remove('bg-white'); b.classList.add('bg-amber-400'); b.textContent='${fallbackText}';"
+          />
+        `;
+      }
       document.getElementById('brandTitle').textContent = t('brandTitle');
       document.getElementById('brandSubtitle').textContent = t('brandSubtitle');
       document.getElementById('langBtnText').textContent = t('langBtnText');
@@ -1366,6 +1533,7 @@
       const haystack = [
         product.name_bn || '',
         product.name_en || '',
+        product.customTitle || '',
         product.category || '',
         product.packaging_bn || '',
         product.packaging_en || '',
@@ -1576,6 +1744,9 @@
           id: prod.id,
           name_bn: prod.name_bn,
           name_en: prod.name_en || prod.name_bn,
+          isCustom: Boolean(prod.isCustom),
+          customTitle: prod.customTitle || '',
+          customDesc: prod.customDesc || '',
           packaging_bn: prod.packaging_bn || prod.packaging || '',
           packaging_en: prod.packaging_en || getProductPackagingByLang({ ...prod, packaging_en: '' }),
           weightKg: inferUnitWeightKg(prod),
@@ -1944,19 +2115,27 @@
       const defaultDescBn = 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।';
       const defaultDescEn = 'Pure, quality & 100% Halal product.';
 
+      const enTitle = transliterateBanglishToEnglish(nameInput);
+      const bnTitle = transliterateEnglishToBanglish(nameInput);
+      const enDesc = descInput ? transliterateBanglishToEnglish(descInput) : defaultDescEn;
+      const bnDesc = descInput ? transliterateEnglishToBanglish(descInput) : defaultDescBn;
+
       const keywords = expandSynonyms(nameInput);
       const newProd = {
         id: Date.now(),
-        name_bn: nameInput,
-        name_en: nameInput,
+        isCustom: true,
+        customTitle: nameInput,
+        customDesc: descInput,
+        name_bn: bnTitle,
+        name_en: enTitle,
         category,
         price,
         packaging_bn: packagingInput,
         packaging_en: PACKAGING_EN_MAP[packagingInput] || normalizeDigits(packagingInput),
         weightKg: parsedWeight && parsedWeight > 0 ? parsedWeight : null,
         customDeliveryCharge: parsedCustomDelivery !== null && !Number.isNaN(parsedCustomDelivery) && parsedCustomDelivery >= 0 ? parsedCustomDelivery : null,
-        description_bn: descInput || defaultDescBn,
-        description_en: descInput || defaultDescEn,
+        description_bn: bnDesc,
+        description_en: enDesc,
         emoji: '🛍️',
         image_url: finalImageUrl,
         keywords
