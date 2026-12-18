@@ -520,6 +520,23 @@
       localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(filtered));
     }
 
+    function getProductTopRank(prod) {
+      if (!prod) return 0;
+      const customRank = Number(prod.sortOrder || prod.addedAt || 0);
+      if (customRank > 1000000000000) return customRank;
+      const numId = Number(prod.id);
+      if (!Number.isNaN(numId) && numId > 1000000000000) return numId;
+      return Number.isNaN(numId) ? 0 : numId;
+    }
+
+    function sortProductsLatestFirst(list) {
+      return [...(list || [])].sort((a, b) => {
+        const rankA = getProductTopRank(a);
+        const rankB = getProductTopRank(b);
+        return rankB - rankA;
+      });
+    }
+
     async function uploadImageToSupabaseBucket(file) {
       if (!isSupabaseReady() || !file) return '';
       try {
@@ -572,6 +589,9 @@
           const idx = products.findIndex(p => String(p.id) === String(prod.id));
           if (idx !== -1) {
             products[idx].id = serverId;
+            products[idx].addedAt = products[idx].addedAt || Date.now();
+            products[idx].sortOrder = products[idx].sortOrder || Date.now();
+            products = sortProductsLatestFirst(products);
             saveProducts();
             renderProducts();
           }
@@ -617,6 +637,7 @@
         if (error || !Array.isArray(data) || data.length === 0) return;
 
         const deletedSet = new Set(getDeletedProductIds());
+        const nowStamp = Date.now();
 
         const mapped = data
           .filter(row => !deletedSet.has(String(row.id)))
@@ -628,6 +649,10 @@
             const customUnit = String(row.unit_label || '').trim();
             const packPair = buildBilingualPackagingPair(customUnit);
             const parsedFromLabel = parseWeightStringToKg(customUnit);
+            const existingMatch = products.find(p => String(p.id) === String(row.id));
+            const fallbackRank = nowStamp - ((idx + 1) * 1000);
+            const topRank = existingMatch ? getProductTopRank(existingMatch) : fallbackRank;
+
             return {
               id: row.id || (Date.now() + idx),
               name_bn: titlePair.bn,
@@ -642,12 +667,14 @@
               description_en: descPair.en || 'Pure, quality & 100% Halal product.',
               emoji: '🛍️',
               image_url: row.image_url || '',
+              addedAt: existingMatch?.addedAt || topRank,
+              sortOrder: topRank,
               keywords: expandSynonyms(rawTitle)
             };
           });
 
         const localOnly = products.filter(p => !deletedSet.has(String(p.id)) && !mapped.some(m => String(m.id) === String(p.id)));
-        products = [...localOnly, ...mapped];
+        products = sortProductsLatestFirst([...localOnly, ...mapped]);
         saveProducts();
         renderProducts();
       } catch (err) {
@@ -1123,6 +1150,8 @@
         description_bn: 'প্রাকৃতিক সুন্দরবনের ১০০% পিওর ও হালাল খাঁটি মধু।',
         description_en: '100% pure, natural & Halal honey from the Sundarbans.',
         emoji: '🍯',
+        addedAt: 800,
+        sortOrder: 800,
         keywords: ['মধু', 'honey', 'হানি', 'modhu', 'sundarbans']
       },
       {
@@ -1138,6 +1167,8 @@
         description_bn: 'তাজা ও মানসম্মত দেশি লাল পেঁয়াজ সঠিক দামে।',
         description_en: 'Fresh, quality local red onions at a fair price.',
         emoji: '🧅',
+        addedAt: 700,
+        sortOrder: 700,
         keywords: ['পেঁয়াজ', 'onion', 'অনিয়ন', 'peyaj', 'deshi']
       },
       {
@@ -1153,6 +1184,8 @@
         description_bn: 'ঘানিতে ভাঙা ১০০% পিওর ও হালাল সরিষার তেল।',
         description_en: '100% pure & Halal cold-pressed mustard oil.',
         emoji: '🫙',
+        addedAt: 600,
+        sortOrder: 600,
         keywords: ['সরিষার তেল', 'mustard oil', 'তেল', 'oil']
       },
       {
@@ -1168,6 +1201,8 @@
         description_bn: 'ঝরঝরে ও মানসম্মত প্রিমিয়াম মিনিকেট চাল।',
         description_en: 'Fine, quality premium Miniket rice.',
         emoji: '🌾',
+        addedAt: 500,
+        sortOrder: 500,
         keywords: ['চাল', 'rice', 'রাইস', 'মিনিকেট', 'miniket']
       },
       {
@@ -1183,6 +1218,8 @@
         description_bn: 'সুগন্ধি ও ১০০% হালাল খাঁটি গাওয়া ঘি।',
         description_en: 'Aromatic, 100% pure & Halal Pabna cow ghee.',
         emoji: '🧈',
+        addedAt: 400,
+        sortOrder: 400,
         keywords: ['ঘি', 'ghee', 'গাওয়া ঘি', 'pabna']
       },
       {
@@ -1198,6 +1235,8 @@
         description_bn: 'পুষ্টিকর চিয়া সিড, কাজু, কাঠবাদাম ও কিশমিশের মিক্স।',
         description_en: 'Nutritious mix of chia seeds, cashews, almonds & raisins.',
         emoji: '🥜',
+        addedAt: 300,
+        sortOrder: 300,
         keywords: ['বাদাম', 'nuts', 'চিয়া সিড', 'chia seed', 'chia']
       },
       {
@@ -1213,6 +1252,8 @@
         description_bn: 'আরামদায়ক ও মানসম্মত ঐতিহ্যবাহী তাঁতের শাড়ি।',
         description_en: 'Comfortable, quality traditional handloom saree.',
         emoji: '👘',
+        addedAt: 200,
+        sortOrder: 200,
         keywords: ['শাড়ি', 'saree', 'শাড়ি', 'shari', 'handloom']
       },
       {
@@ -1228,6 +1269,8 @@
         description_bn: 'দৈনন্দিন ব্যবহারের উপযোগী স্মার্ট ডিজিটাল ঘড়ি।',
         description_en: 'Everyday smart digital wristwatch.',
         emoji: '⌚',
+        addedAt: 100,
+        sortOrder: 100,
         keywords: ['ঘড়ি', 'watch', 'ওয়াচ', 'ghori', 'smart']
       }
     ];
@@ -1910,12 +1953,13 @@
         try {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            products = parsed
+            const mapped = parsed
               .filter(p => !deletedSet.has(String(p.id)))
-              .map(p => {
+              .map((p, i) => {
                 const namePair = buildBilingualProductFields(p.name_bn || p.name_en || '', p.name_en);
                 const descPair = buildBilingualProductFields(p.description_bn || p.description_en || p.description || '', p.description_en);
                 const packPair = buildBilingualPackagingPair(p.packaging_bn || p.packaging || p.unit_label || '', p.packaging_en);
+                const baseRank = Number(p.sortOrder || p.addedAt || (parsed.length - i));
                 return {
                   ...p,
                   name_bn: namePair.bn,
@@ -1924,27 +1968,32 @@
                   description_en: descPair.en,
                   packaging_bn: packPair.bn,
                   packaging_en: packPair.en,
-                  unit_label: packPair.bn || p.unit_label || ''
+                  unit_label: packPair.bn || p.unit_label || '',
+                  addedAt: p.addedAt || baseRank,
+                  sortOrder: baseRank
                 };
               });
+            products = sortProductsLatestFirst(mapped);
             return;
           }
         } catch (e) {}
       }
-      products = DEFAULT_PRODUCTS
-        .filter(p => !deletedSet.has(String(p.id)))
-        .map(p => ({ ...p }));
+      products = sortProductsLatestFirst(
+        DEFAULT_PRODUCTS
+          .filter(p => !deletedSet.has(String(p.id)))
+          .map(p => ({ ...p }))
+      );
       localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(products));
     }
 
     function saveProducts() {
-      localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(products));
+      localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(sortProductsLatestFirst(products)));
     }
 
     function resetDefaultProducts() {
       if (!confirm(t('resetConfirmMsg'))) return;
       localStorage.removeItem(STORAGE_DELETED_IDS_KEY);
-      products = DEFAULT_PRODUCTS.map(p => ({ ...p }));
+      products = sortProductsLatestFirst(DEFAULT_PRODUCTS.map(p => ({ ...p })));
       saveProducts();
       renderProducts();
     }
@@ -2010,10 +2059,12 @@
         ? `${t('searchResultPrefix')}: "${searchQuery.trim()}"`
         : getCategoryDisplayName(activeCategory);
 
-      const filtered = products.filter(p => {
-        const catMatch = searchQuery.trim() ? true : (activeCategory === 'সব পণ্য' || p.category === activeCategory);
-        return catMatch && matchesSearch(p, searchQuery);
-      });
+      const filtered = sortProductsLatestFirst(
+        products.filter(p => {
+          const catMatch = searchQuery.trim() ? true : (activeCategory === 'সব পণ্য' || p.category === activeCategory);
+          return catMatch && matchesSearch(p, searchQuery);
+        })
+      );
 
       countLabel.textContent = `${lang === 'bn' ? toBanglaDigitsStr(filtered.length) : filtered.length} ${t('productCountSuffix')}`;
 
@@ -2567,7 +2618,8 @@
         ...expandSynonyms(titlePair.en)
       ]));
 
-      const tempId = Date.now();
+      const nowStamp = Date.now();
+      const tempId = nowStamp;
       const newProd = {
         id: tempId,
         name_bn: titlePair.bn,
@@ -2583,6 +2635,8 @@
         description_en: descPair.en,
         emoji: '🛍️',
         image_url: uploadedProductImageData || '',
+        addedAt: nowStamp,
+        sortOrder: nowStamp,
         keywords
       };
 
@@ -2590,6 +2644,7 @@
       unmarkProductIdAsDeleted(tempId);
 
       products.unshift(newProd);
+      products = sortProductsLatestFirst(products);
       saveProducts();
       activeCategory = category;
       renderCategories();
