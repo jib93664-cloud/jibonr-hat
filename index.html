@@ -4,16 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>জীবনের হাট | Jiboner Hat</title>
-  <link rel="icon" type="image/jpeg" href="./jiboner-hat-logo.svg" />
-  <link rel="apple-touch-icon" href="./jiboner-hat-logo.svg" />
+  <link rel="icon" type="image/jpeg" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     body {
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #fff7ed;
+      color: #292524;
+    }
+    .header-sweet-dark {
+      background: linear-gradient(120deg, #9a3412 0%, #b45309 52%, #9f1239 100%);
     }
     @media print {
       .no-print { display: none !important; }
@@ -36,7 +39,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Order Notification Toast -->
-  <div id="orderAlertBanner" class="hidden fixed top-20 right-4 z-50 max-w-sm w-full bg-emerald-950 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl no-print">
+  <div id="orderAlertBanner" class="hidden fixed top-20 right-4 z-50 max-w-sm w-full bg-stone-950 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl no-print">
     <div class="flex items-start justify-between gap-2">
       <div>
         <p class="text-xs font-bold text-amber-300">🔔 নতুন অর্ডার নোটিফিকেশন</p>
@@ -47,92 +50,125 @@
   </div>
 
   <!-- Auto Product Welcome Message Toast -->
-  <div id="productWelcomeBanner" class="hidden fixed bottom-5 right-4 z-50 max-w-sm w-full bg-white text-slate-900 border-2 border-emerald-600 rounded-2xl p-3.5 shadow-2xl no-print">
+  <div id="productWelcomeBanner" class="hidden fixed bottom-5 right-4 z-50 max-w-sm w-full bg-white text-slate-900 border-2 border-amber-600 rounded-2xl p-3.5 shadow-2xl no-print">
     <div class="flex items-start justify-between gap-2">
       <div>
-        <p id="productWelcomeTitle" class="text-xs font-bold text-emerald-800">👋 জীবনের হাট-এ স্বাগতম!</p>
+        <p id="productWelcomeTitle" class="text-xs font-bold text-amber-900">👋 জীবনের হাট-এ স্বাগতম!</p>
         <p id="productWelcomeBody" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
       </div>
       <button type="button" onclick="dismissProductWelcome()" class="text-slate-400 hover:text-slate-800 font-bold text-base leading-none">&times;</button>
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-md no-print">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div id="brandBadge" class="w-20 h-20 flex items-center justify-center shrink-0" text-emerald-950 font-bold text-sm">
-          <img src="./jiboner-hat-logo.svg" alt="জীবনের হাট লোগো" class="w-full h-full object-contain" onerror="this.style.display='none'; if (this.parentElement) this.parentElement.textContent='হাট';" />
-        </div>
-        <div>
-          <h1 id="brandTitle" class="text-xl font-bold tracking-tight">জীবনের হাট</h1>
-          <p id="brandSubtitle" class="text-xs text-emerald-200">খাঁটি পণ্য, আস্থার বাজার</p>
-        </div>
+  <!-- Header & Hero / Brand Promise Banner -->
+  <header class="header-sweet-dark text-white sticky top-0 z-30 shadow-lg border-b border-amber-300/30 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-4 space-y-3">
+      <!-- Top Centered Badge Row -->
+      <div class="w-full flex justify-center">
+        <span id="heroBadge" class="inline-block bg-amber-300 text-stone-950 text-xs sm:text-sm font-bold px-5 py-1.5 rounded-full shadow-md text-center mx-auto">
+          জীবনের হাট • খাঁটি পণ্য, আস্থার বাজার
+        </span>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-        <button onclick="toggleLang()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-semibold px-3 py-1.5 rounded-lg transition">
-          <span id="langBtnText">English</span>
-        </button>
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="shrink-0">
+          <div id="brandBadge" class="w-60 h-60 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-2xl shadow-2xl flex items-center justify-center overflow-hidden"></div>
+        </div>
 
-        <button onclick="openCart()" class="relative bg-white text-emerald-900 hover:bg-emerald-50 font-semibold px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
-          <span id="cartBtnText">আমার কার্ট</span>
-          <span id="cartCount" class="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
-        </button>
-      </div>
-    </div>
+        <div class="space-y-2.5 flex-1 text-center lg:text-left">
+          <h2 id="heroTitle" class="text-2xl sm:text-3xl font-bold text-white leading-snug">জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার। জীবনে নিশ্চিন্তে কেনাকাটা করুন।</h2>
+          <p id="heroDesc" class="text-amber-100 text-sm leading-relaxed"></p>
+          <div id="heroTraitsContainer" class="flex flex-wrap justify-center lg:justify-start gap-2 pt-1 text-xs font-semibold">
+            <span id="trait1" class="bg-black/20 border border-amber-200/35 text-amber-50 px-3 py-1 rounded-full">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
+            <span id="trait2" class="bg-black/20 border border-amber-200/35 text-amber-50 px-3 py-1 rounded-full">✔ ১০০% পিওর ও ভালো পণ্য</span>
+            <span id="trait3" class="bg-black/20 border border-amber-200/35 text-amber-50 px-3 py-1 rounded-full">✔ ১০০% হালাল পণ্য</span>
+            <span id="trait4" class="bg-black/20 border border-amber-200/35 text-amber-50 px-3 py-1 rounded-full">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
+          </div>
+        </div>
 
-    <!-- Search Bar -->
-    <div class="bg-emerald-950/60 border-t border-emerald-800">
-      <div class="max-w-7xl mx-auto px-4 py-2.5 relative">
-        <div class="flex items-center gap-2">
-          <input
-            id="searchInput"
-            type="text"
-            oninput="handleSearchInput()"
-            placeholder="পণ্য খুঁজুন (যেমন: মধু বা Honey, পেঁয়াজ বা Onion)..."
-            class="w-full rounded-xl px-4 py-2.5 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"
-          />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3.5 py-2.5 rounded-xl text-sm">
-            ক্লিয়ার
+        <div class="flex flex-col items-center lg:items-end gap-2 shrink-0 text-xs sm:text-sm">
+          <button
+            type="button"
+            onclick="openFeedbackModal()"
+            class="bg-amber-300 hover:bg-amber-200 text-stone-950 font-bold px-4 py-2 rounded-lg shadow transition"
+          >
+            💬 অভিযোগ ও পরামর্শ
           </button>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2">
+            <button onclick="toggleLang()" class="bg-amber-100 hover:bg-white text-stone-950 font-bold px-3.5 py-2 rounded-lg transition shadow-sm">
+              <span id="langBtnText">English</span>
+            </button>
+
+            <button onclick="openCart()" class="relative bg-white text-rose-950 hover:bg-amber-50 font-bold px-4 py-2 rounded-lg shadow transition flex items-center gap-1.5">
+              <span id="cartBtnText">আমার কার্ট</span>
+              <span id="cartCount" class="bg-rose-700 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+          </div>
         </div>
-        <div id="autocompleteBox" class="hidden absolute left-4 right-4 top-full mt-1 bg-white text-slate-900 rounded-xl shadow-xl border border-slate-200 max-h-72 overflow-y-auto z-40"></div>
       </div>
     </div>
   </header>
 
-  <!-- Hero / Brand Promise Banner -->
-  <section class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white no-print">
-    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-      <div class="space-y-2 max-w-4xl">
-        <span id="heroBadge" class="inline-block bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full">
-          জীবনের হাট • খাঁটি পণ্য, আস্থার বাজার
-        </span>
-        <h2 id="heroTitle" class="text-2xl sm:text-3xl font-bold">জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার। জীবনে নিশ্চিন্তে কেনাকাটা করুন।</h2>
-        <p id="heroDesc" class="text-emerald-100 text-sm leading-relaxed"></p>
-        <div id="heroTraitsContainer" class="flex flex-wrap gap-2 pt-1 text-xs font-semibold">
-          <span id="trait1" class="bg-white/15 border border-white/20 px-3 py-1 rounded-full">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
-          <span id="trait2" class="bg-white/15 border border-white/20 px-3 py-1 rounded-full">✔ ১০০% পিওর ও ভালো পণ্য</span>
-          <span id="trait3" class="bg-white/15 border border-white/20 px-3 py-1 rounded-full">✔ ১০০% হালাল পণ্য</span>
-          <span id="trait4" class="bg-white/15 border border-white/20 px-3 py-1 rounded-full">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
-        </div>
+  <!-- Complaint & Suggestion Modal (Hidden until clicked) -->
+  <div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-bold text-amber-950">💬 অভিযোগ ও পরামর্শ</h3>
+        <button type="button" onclick="closeFeedbackModal()" class="text-slate-500 hover:text-slate-900 text-2xl font-bold leading-none">&times;</button>
       </div>
 
-      <div class="flex flex-wrap gap-2 shrink-0">
-        <button id="heroFoodBtn" onclick="filterByCategory('খাবার ও মুদি')" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-4 py-2 rounded-xl text-sm shadow">
-          🍯 খাবার ও মুদি দেখুন
+      <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-950 font-semibold leading-relaxed">
+        👋 স্বাগতম! জীবনের হাটে যেকোনো পণ্য দেখুন, প্রশ্ন থাকলে মেসেজ দিন, আমরা দ্রুত রিপ্লাই দেব।
+      </div>
+
+      <form id="customerMessageForm" onsubmit="submitCustomerMessage(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">আপনার নাম *</label>
+          <input id="msgSenderName" type="text" required placeholder="আপনার নাম লিখুন" class="w-full border rounded-xl px-3 py-2 text-sm text-slate-900 bg-slate-50" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">আপনার মোবাইল নম্বর *</label>
+          <input id="msgSenderPhone" type="tel" required placeholder="আপনার মোবাইল নম্বর লিখুন" class="w-full border rounded-xl px-3 py-2 text-sm text-slate-900 bg-slate-50" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">অভিযোগ, পরামর্শ ও মতামত (আপনার কিছু জানার থাকলে লিখুন) *</label>
+          <textarea id="msgTextInput" rows="3" required placeholder="অভিযোগ, পরামর্শ ও মতামত — আপনার কিছু জানার থাকলে এখানে লিখুন..." class="w-full border rounded-xl px-3 py-2 text-sm text-slate-900 bg-slate-50"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
+          মেসেজ পাঠান
         </button>
-        <button id="heroCartBtn" onclick="openCart()" class="bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-2 rounded-xl text-sm border border-white/20">
-          🛒 কার্ট চেক করুন
-        </button>
+      </form>
+
+      <div class="pt-3 border-t space-y-2">
+        <h4 class="text-xs font-bold text-slate-700">📩 আগের মেসেজ ও দোকানদারের রিপ্লাই</h4>
+        <div id="publicMessagesThread" class="space-y-2 max-h-56 overflow-y-auto"></div>
       </div>
     </div>
-  </section>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="bg-[#fff7ed] border-b border-amber-200/70 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 relative">
+      <div class="flex items-center gap-2">
+        <input
+          id="searchInput"
+          type="text"
+          oninput="handleSearchInput()"
+          placeholder="পণ্য খুঁজুন (যেমন: মধু বা Honey, পেঁয়াজ বা Onion)..."
+          class="w-full rounded-xl px-4 py-2.5 text-slate-900 bg-white border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm shadow-sm"
+        />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="bg-amber-800 hover:bg-amber-900 text-white px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+          ক্লিয়ার
+        </button>
+      </div>
+      <div id="autocompleteBox" class="hidden absolute left-4 right-4 top-full mt-1 bg-white text-slate-900 rounded-xl shadow-xl border border-slate-200 max-h-72 overflow-y-auto z-40"></div>
+    </div>
+  </div>
 
   <!-- Category Filter Bar -->
   <section class="max-w-7xl mx-auto w-full px-4 pt-5 no-print">
-    <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto pb-2"></div>
+    <div id="categoryBar" class="flex items-center gap-2.5 overflow-x-auto pb-2"></div>
   </section>
 
   <!-- Seller Panel (Visible only when Seller Mode PIN is unlocked) -->
@@ -140,8 +176,8 @@
     <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h3 id="sellerTitle" class="text-lg font-bold text-emerald-950">🛠️ দোকানদার মোড — নতুন পণ্য যোগ করুন</h3>
-          <p id="sellerSubtitle" class="text-xs text-slate-600">শুধু একটি নাম লিখলেই চলবে; যোগ করলে স্বয়ংক্রিয়ভাবে প্রোডাক্ট কার্ড ও ওজন/পরিমাণ অনুযায়ী ডেলিভারি হিসাব তৈরি হবে।</p>
+          <h3 id="sellerTitle" class="text-lg font-bold text-amber-950">🛠️ দোকানদার মোড — নতুন পণ্য যোগ করুন</h3>
+          <p id="sellerSubtitle" class="text-xs text-slate-600">নতুন পণ্য যোগ করলে সেটি সবার আগে (প্রথমে) দেখাবে এবং আগেরগুলো নিচে ক্রমানুসারে থাকবে।</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button
@@ -153,7 +189,7 @@
             COD: চালু (ON)
           </button>
           <button id="resetDefaultProdBtn" type="button" onclick="resetDefaultProducts()" class="bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-400">
-            🔄 ডিফল্ট পণ্য রিসেট
+            🔄 ডিফল্ট পণ্য ফেরান
           </button>
           <button id="viewOrdersBtn" onclick="openOrdersModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg relative">
             📋 অর্ডার তালিকা দেখুন <span id="sellerNewOrderBadge" class="hidden ml-1 bg-amber-300 text-emerald-950 font-bold px-1.5 py-0.5 rounded-full text-[11px]">0</span>
@@ -173,6 +209,7 @@
         <div>
           <label id="lblProdCategory" class="block text-xs font-semibold text-slate-700 mb-1">ক্যাটাগরি *</label>
           <select id="newProdCategory" class="w-full border rounded-xl px-3 py-2 text-sm bg-white">
+            <option value="সব পণ্য">সব পণ্য</option>
             <option value="খাবার ও মুদি" selected>খাবার ও মুদি</option>
             <option value="পোশাক ও ফ্যাশন">পোশাক ও ফ্যাশন</option>
             <option value="ঘর ও গৃহস্থালী">ঘর ও গৃহস্থালী</option>
@@ -187,7 +224,7 @@
 
         <div>
           <label id="lblProdPackaging" class="block text-xs font-semibold text-slate-700 mb-1">প্যাকেজিং / পরিমাণ (ওজন)</label>
-          <input id="newProdPackaging" type="text" placeholder="যেমন: ৫০০ গ্রাম / ১ কেজি / ৫ কেজি / ১ লিটার" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
+          <input id="newProdPackaging" type="text" placeholder="যেমন: ৫০০ গ্রাম / ১.৫ কেজি / ৫ কেজি / ১ লিটার" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
         </div>
 
         <div>
@@ -202,7 +239,7 @@
 
         <div class="sm:col-span-2 lg:col-span-3">
           <label id="lblProdImageFile" class="block text-xs font-semibold text-slate-700 mb-1">পণ্যের ছবি আপলোড করুন</label>
-          <input id="newProdImageFile" type="file" accept="image/*" onchange="handleProductImageUpload(event)" class="w-full border rounded-xl px-3 py-1.5 text-xs bg-white file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-emerald-100 file:text-emerald-900 file:font-semibold" />
+          <input id="newProdImageFile" type="file" accept="image/*" onchange="handleProductImageUpload(event)" class="w-full border rounded-xl px-3 py-1.5 text-xs bg-white file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-950 file:font-semibold" />
         </div>
 
         <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -215,40 +252,74 @@
             <button id="cancelAddProdBtn" type="button" onclick="cancelNewProductForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-xl px-4 py-2 text-sm transition">
               বাতিল করুন
             </button>
-            <button id="addProdBtn" type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl px-5 py-2 text-sm shadow transition">
+            <button id="addProdBtn" type="submit" class="bg-amber-700 hover:bg-amber-800 text-white font-bold rounded-xl px-5 py-2 text-sm shadow transition">
               দোকানে যোগ করুন
             </button>
           </div>
         </div>
       </form>
 
-      <!-- Seller Banner / Policy / Custom Note Editor -->
+      <!-- Seller Header / Logo / Banner / Policy Editor -->
       <div class="mt-5 pt-4 border-t border-amber-300 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h4 class="text-sm font-bold text-emerald-950">✏️ শপ পরিচিতি, ডেলিভারি নীতিমালা ও অতিরিক্ত পয়েন্ট এডিট/যোগ করুন</h4>
+          <h4 class="text-sm font-bold text-amber-950">✏️ হেডার লোগো, ব্যানার লেখা, ৪টি হাইলাইট পয়েন্ট ও নীতিমালা এডিট করুন</h4>
           <button type="button" onclick="resetShopContentToDefault()" class="text-xs bg-white hover:bg-amber-100 text-slate-800 border border-amber-300 px-2.5 py-1 rounded-lg font-semibold">
-            ডিফল্ট লেখা ফেরান
+            ডিফল্ট লেখা ও লোগো ফেরান
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3 py-1">
+          <div class="space-y-1 flex-1 min-w-[220px]">
+            <label class="block text-xs font-bold text-slate-700">লোগো আপলোড করুন</label>
+            <input type="file" accept="image/*" onchange="handleShopLogoUpload(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-200 file:text-amber-950 file:font-semibold" />
+          </div>
+          <button type="button" onclick="clearCustomShopLogo()" class="text-xs bg-rose-100 hover:bg-rose-200 text-rose-900 px-3 py-1.5 rounded-lg font-semibold">
+            ডিফল্ট লোগো
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ব্যানার ব্যাজ (মুছে খালি রাখলে লুকানো থাকবে)</label>
+            <input id="editHeroBadgeInput" type="text" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
+          </div>
+          <div class="md:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">ব্যানার শিরোনাম</label>
             <input id="editHeroTitleInput" type="text" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ব্যানার বিবরণ</label>
-            <input id="editHeroDescInput" type="text" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">নীতিমালা ও বিশেষ পয়েন্টসমূহ (প্রতি লাইনে একটি করে পয়েন্ট — যেকোনো নতুন পয়েন্ট যোগ বা বদলাতে পারবেন)</label>
-          <textarea id="editPolicyPointsTextarea" rows="5" class="w-full border rounded-xl px-3 py-2 text-xs bg-white leading-relaxed"></textarea>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ব্যানার বিবরণ (ডেলিভারি চার্জ, পেমেন্ট ও হেল্পলাইন)</label>
+          <input id="editHeroDescInput" type="text" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">হাইলাইট পয়েন্ট ১</label>
+            <input id="editTrait1Input" type="text" class="w-full border rounded-xl px-3 py-1.5 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">হাইলাইট পয়েন্ট ২</label>
+            <input id="editTrait2Input" type="text" class="w-full border rounded-xl px-3 py-1.5 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">হাইলাইট পয়েন্ট ৩</label>
+            <input id="editTrait3Input" type="text" class="w-full border rounded-xl px-3 py-1.5 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">হাইলাইট পয়েন্ট ৪</label>
+            <input id="editTrait4Input" type="text" class="w-full border rounded-xl px-3 py-1.5 text-xs bg-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">নীতিমালা ও বিশেষ পয়েন্টসমূহ (প্রতি লাইনে একটি করে পয়েন্ট)</label>
+          <textarea id="editPolicyPointsTextarea" rows="4" class="w-full border rounded-xl px-3 py-2 text-xs bg-white leading-relaxed"></textarea>
         </div>
 
         <div class="flex justify-end">
-          <button type="button" onclick="saveShopContentFromSeller()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs shadow">
+          <button type="button" onclick="saveShopContentFromSeller()" class="bg-amber-700 hover:bg-amber-800 text-white font-bold px-4 py-2 rounded-xl text-xs shadow">
             💾 লেখা ও পয়েন্ট সেভ করুন
           </button>
         </div>
@@ -256,16 +327,16 @@
 
       <!-- Seller Customer Messages & Reply Box -->
       <div class="mt-5 pt-4 border-t border-amber-300 space-y-2.5">
-        <h4 class="text-sm font-bold text-emerald-950">💬 কাস্টমার মেসেজ ও রিপ্লাই</h4>
+        <h4 class="text-sm font-bold text-amber-950">💬 অভিযোগ ও পরামর্শ — রিপ্লাই বক্স</h4>
         <div id="sellerMessagesList" class="space-y-2 max-h-72 overflow-y-auto"></div>
       </div>
     </div>
   </section>
 
-  <!-- Products Grid (Auto Card System) -->
+  <!-- Products Grid -->
   <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-1 no-print">
     <div class="flex items-center justify-between mb-4">
-      <h3 id="productsHeading" class="text-xl font-bold text-slate-800">খাবার ও মুদি</h3>
+      <h3 id="productsHeading" class="text-xl font-bold text-slate-800">সব পণ্য</h3>
       <span id="productCountLabel" class="text-sm text-slate-500"></span>
     </div>
     <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
@@ -411,8 +482,8 @@
         <button id="printReceiptBtn" onclick="window.print()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2 rounded-xl text-sm">
           প্রিন্ট করুন
         </button>
-        <button id="closeReceiptBtn" onclick="closeReceipt()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-2 rounded-xl text-sm">
-          বন্ধ করুন
+        <button id="closeReceiptBtn" onclick="closeReceipt()" class="flex-1 bg-emerald-950 hover:bg-emerald-900 text-amber-200 font-bold py-2 rounded-xl text-sm">
+          আপনার অর্ডার কনফার্ম হয়ে গেছে
         </button>
       </div>
     </div>
@@ -451,22 +522,6 @@
         </div>
       </div>
 
-      <!-- Customer Message & Shop Reply Box -->
-      <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
-        <h4 class="font-bold text-amber-400 text-sm">💬 কাস্টমার মেসেজ (সরাসরি মেসেজ দিন ও রিপ্লাই দেখুন)</h4>
-        <form id="customerMessageForm" onsubmit="submitCustomerMessage(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <input id="msgSenderName" type="text" required placeholder="আপনার নাম" class="rounded-xl px-3 py-2 text-xs text-slate-900 bg-white" />
-          <input id="msgSenderPhone" type="text" required placeholder="মোবাইল নম্বর" class="rounded-xl px-3 py-2 text-xs text-slate-900 bg-white" />
-          <input id="msgTextInput" type="text" required placeholder="আপনার মেসেজ লিখুন..." class="rounded-xl px-3 py-2 text-xs text-slate-900 bg-white" />
-          <div class="sm:col-span-3 flex justify-end">
-            <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-4 py-1.5 rounded-xl text-xs">
-              মেসেজ পাঠান
-            </button>
-          </div>
-        </form>
-        <div id="publicMessagesThread" class="space-y-2 max-h-56 overflow-y-auto pt-1"></div>
-      </div>
-
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
         <div>
           <p id="footerBrand" class="font-bold text-white">জীবনের হাট (Jiboner Hat)</p>
@@ -482,11 +537,8 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // SUPABASE CONFIG
-    // =========================================================================
     const SUPABASE_URL = 'https://utocwgoahoneqznfpguk.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_UkD93U_lgkhhn8HKwZJyGA_ARzJa6QB';
+    const SUPABASE_ANON_KEY = '';
     const SUPABASE_BUCKET = 'product-images';
     const STORAGE_DELETED_IDS_KEY = 'jiboner_hat_deleted_product_ids_v1';
 
@@ -494,30 +546,24 @@
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
-    function isSupabaseReady() {
-      return Boolean(supabaseClient && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.trim().length > 10);
-    }
+    function isSupabaseReady() { return Boolean(supabaseClient && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.trim().length > 10); }
+    function openFeedbackModal() { renderMessagesUI(); document.getElementById('feedbackModal')?.classList.remove('hidden'); }
+    function closeFeedbackModal() { document.getElementById('feedbackModal')?.classList.add('hidden'); }
 
     function getDeletedProductIds() {
-      try {
-        const list = JSON.parse(localStorage.getItem(STORAGE_DELETED_IDS_KEY) || '[]');
-        return Array.isArray(list) ? list.map(String) : [];
-      } catch (e) {
-        return [];
-      }
+      try { const list = JSON.parse(localStorage.getItem(STORAGE_DELETED_IDS_KEY) || '[]'); return Array.isArray(list) ? list.map(String) : []; }
+      catch (e) { return []; }
     }
 
     function markProductIdAsDeleted(id) {
-      const target = String(id);
       const current = new Set(getDeletedProductIds());
-      current.add(target);
+      current.add(String(id));
       localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(Array.from(current)));
     }
 
     function unmarkProductIdAsDeleted(id) {
       const target = String(id);
-      const filtered = getDeletedProductIds().filter(x => x !== target);
-      localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(filtered));
+      localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(getDeletedProductIds().filter(x => x !== target)));
     }
 
     function getProductTopRank(prod) {
@@ -529,172 +575,134 @@
       return Number.isNaN(numId) ? 0 : numId;
     }
 
-    function sortProductsLatestFirst(list) {
-      return [...(list || [])].sort((a, b) => {
-        const rankA = getProductTopRank(a);
-        const rankB = getProductTopRank(b);
-        return rankB - rankA;
-      });
-    }
+    function sortProductsLatestFirst(list) { return [...(list || [])].sort((a, b) => getProductTopRank(b) - getProductTopRank(a)); }
 
     async function uploadImageToSupabaseBucket(file) {
       if (!isSupabaseReady() || !file) return '';
       try {
         const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-        const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const filePath = `products/${safeName}`;
-
-        const { error: uploadError } = await supabaseClient.storage
-          .from(SUPABASE_BUCKET)
-          .upload(filePath, file, { cacheControl: '3600', upsert: false });
-
-        if (uploadError) {
-          console.warn('Supabase bucket upload skipped/failed:', uploadError.message);
-          return '';
-        }
-
-        const { data } = supabaseClient.storage
-          .from(SUPABASE_BUCKET)
-          .getPublicUrl(filePath);
-
+        const filePath = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        const { error: uploadError } = await supabaseClient.storage.from(SUPABASE_BUCKET).upload(filePath, file, { cacheControl: '3600', upsert: false });
+        if (uploadError) return '';
+        const { data } = supabaseClient.storage.from(SUPABASE_BUCKET).getPublicUrl(filePath);
         return data?.publicUrl || '';
-      } catch (err) {
-        console.warn('Supabase storage error:', err);
-        return '';
-      }
+      } catch (err) { return ''; }
     }
 
     async function syncProductToSupabase(prod) {
       if (!isSupabaseReady() || !prod) return;
       try {
         const payload = {
-          title_bn: prod.name_bn,
-          title_en: prod.name_en || prod.name_bn,
-          description_bn: prod.description_bn || '',
-          description_en: prod.description_en || '',
-          category: prod.category || 'খাবার ও মুদি',
-          price: Number(prod.price) || 0,
-          stock: 100,
-          image_url: prod.image_url || '',
-          unit_label: prod.unit_label || prod.packaging_bn || '',
-          is_active: true
+          title_bn: prod.name_bn, title_en: prod.name_en || prod.name_bn, description_bn: prod.description_bn || '',
+          description_en: prod.description_en || '', category: prod.category || 'খাবার ও মুদি', price: Number(prod.price) || 0,
+          stock: 100, image_url: prod.image_url || '', unit_label: prod.unit_label || prod.packaging_bn || '', is_active: true
         };
         const { data, error } = await supabaseClient.from('products').insert([payload]).select();
-        if (error) {
-          console.warn('Supabase products insert warning:', error.message);
-          return;
-        }
-        if (Array.isArray(data) && data[0] && data[0].id !== undefined) {
-          const serverId = data[0].id;
+        if (!error && Array.isArray(data) && data[0] && data[0].id !== undefined) {
           const idx = products.findIndex(p => String(p.id) === String(prod.id));
-          if (idx !== -1) {
-            products[idx].id = serverId;
-            products[idx].addedAt = products[idx].addedAt || Date.now();
-            products[idx].sortOrder = products[idx].sortOrder || Date.now();
-            products = sortProductsLatestFirst(products);
-            saveProducts();
-            renderProducts();
-          }
+          if (idx !== -1) { products[idx].id = data[0].id; products = sortProductsLatestFirst(products); saveProducts(); renderProducts(); }
         }
-      } catch (err) {
-        console.warn('Supabase products sync error:', err);
-      }
+      } catch (err) {}
     }
 
     async function syncOrderToSupabase(orderData) {
       if (!isSupabaseReady() || !orderData) return;
       try {
-        const payload = {
-          order_code: orderData.orderCode,
-          customer_name: orderData.name,
-          phone: orderData.phone,
-          address: orderData.address,
-          delivery_zone: deliveryZone === 'outside' ? 'outside_dhaka' : 'inside_dhaka',
-          delivery_charge: Number(orderData.deliveryCharge) || 0,
-          subtotal: Number(orderData.subtotal) || 0,
-          total_amount: Number(orderData.grandTotal) || 0,
-          payment_method: orderData.payMethod || 'bkash',
-          status: 'pending',
-          items: orderData.items || []
-        };
-        const { error } = await supabaseClient.from('orders').insert([payload]);
-        if (error) {
-          console.warn('Supabase orders insert warning:', error.message);
-        }
-      } catch (err) {
-        console.warn('Supabase orders sync error:', err);
-      }
+        await supabaseClient.from('orders').insert([{
+          order_code: orderData.orderCode, customer_name: orderData.name, phone: orderData.phone, address: orderData.address,
+          delivery_zone: deliveryZone === 'outside' ? 'outside_dhaka' : 'inside_dhaka', delivery_charge: Number(orderData.deliveryCharge) || 0,
+          subtotal: Number(orderData.subtotal) || 0, total_amount: Number(orderData.grandTotal) || 0, payment_method: orderData.payMethod || 'bkash',
+          status: 'pending', items: orderData.items || []
+        }]);
+      } catch (err) {}
     }
 
     async function fetchProductsFromSupabaseIfAvailable() {
       if (!isSupabaseReady()) return;
       try {
-        const { data, error } = await supabaseClient
-          .from('products')
-          .select('*')
-          .order('id', { ascending: false });
-
+        const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
         if (error || !Array.isArray(data) || data.length === 0) return;
-
         const deletedSet = new Set(getDeletedProductIds());
         const nowStamp = Date.now();
-
-        const mapped = data
-          .filter(row => !deletedSet.has(String(row.id)))
-          .map((row, idx) => {
-            const rawTitle = row.title_bn || row.title_en || 'পণ্য';
-            const titlePair = buildBilingualProductFields(rawTitle, row.title_en);
-            const rawDesc = row.description_bn || row.description_en || '';
-            const descPair = buildBilingualProductFields(rawDesc, row.description_en);
-            const customUnit = String(row.unit_label || '').trim();
-            const packPair = buildBilingualPackagingPair(customUnit);
-            const parsedFromLabel = parseWeightStringToKg(customUnit);
-            const existingMatch = products.find(p => String(p.id) === String(row.id));
-            const fallbackRank = nowStamp - ((idx + 1) * 1000);
-            const topRank = existingMatch ? getProductTopRank(existingMatch) : fallbackRank;
-
-            return {
-              id: row.id || (Date.now() + idx),
-              name_bn: titlePair.bn,
-              name_en: titlePair.en,
-              category: row.category || 'খাবার ও মুদি',
-              price: Number(row.price) || 0,
-              packaging_bn: packPair.bn,
-              packaging_en: packPair.en,
-              unit_label: packPair.bn || customUnit,
-              weightKg: parsedFromLabel > 0 ? parsedFromLabel : 0,
-              description_bn: descPair.bn || 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।',
-              description_en: descPair.en || 'Pure, quality & 100% Halal product.',
-              emoji: '🛍️',
-              image_url: row.image_url || '',
-              addedAt: existingMatch?.addedAt || topRank,
-              sortOrder: topRank,
-              keywords: expandSynonyms(rawTitle)
-            };
-          });
-
+        const mapped = data.filter(row => !deletedSet.has(String(row.id))).map((row, idx) => {
+          const rawTitle = row.title_bn || row.title_en || 'পণ্য';
+          const titlePair = buildBilingualProductFields(rawTitle, row.title_en);
+          const rawDesc = row.description_bn || row.description_en || '';
+          const descPair = buildBilingualProductFields(rawDesc, row.description_en);
+          const customUnit = String(row.unit_label || '').trim();
+          const packPair = buildBilingualPackagingPair(customUnit);
+          const parsedFromLabel = parseWeightStringToKg(customUnit);
+          const existingMatch = products.find(p => String(p.id) === String(row.id));
+          const topRank = existingMatch ? getProductTopRank(existingMatch) : (nowStamp - ((idx + 1) * 1000));
+          return {
+            id: row.id || (Date.now() + idx), name_bn: titlePair.bn, name_en: titlePair.en, category: row.category || 'খাবার ও মুদি',
+            price: Number(row.price) || 0, packaging_bn: packPair.bn, packaging_en: packPair.en, unit_label: packPair.bn || customUnit,
+            weightKg: parsedFromLabel > 0 ? parsedFromLabel : (existingMatch?.weightKg || 0), description_bn: descPair.bn || 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।',
+            description_en: descPair.en || 'Pure, quality & 100% Halal product.', emoji: '🛍️', image_url: row.image_url || '',
+            addedAt: existingMatch?.addedAt || topRank, sortOrder: topRank, keywords: expandSynonyms(rawTitle)
+          };
+        });
         const localOnly = products.filter(p => !deletedSet.has(String(p.id)) && !mapped.some(m => String(m.id) === String(p.id)));
         products = sortProductsLatestFirst([...localOnly, ...mapped]);
-        saveProducts();
-        renderProducts();
-      } catch (err) {
-        console.warn('Supabase products fetch warning:', err);
-      }
+        saveProducts(); renderProducts();
+      } catch (err) {}
     }
 
-    // =========================================================================
-    // EXISTING APP CONFIG & STATE
-    // =========================================================================
     const SELLER_PIN = 'ashrafulalam';
     const STORAGE_PRODUCTS_KEY = 'jiboner_hat_products_v2';
     const STORAGE_ORDERS_KEY = 'jiboner_hat_orders_v1';
     const STORAGE_COD_ENABLED_KEY = 'jiboner_hat_cod_enabled_v1';
     const STORAGE_SHOP_CONTENT_KEY = 'jiboner_hat_shop_content_v1';
+    const STORAGE_SHOP_LOGO_KEY = 'jiboner_hat_shop_logo_v1';
     const STORAGE_MESSAGES_KEY = 'jiboner_hat_messages_v1';
     const STORAGE_UNREAD_ORDERS_KEY = 'jiboner_hat_unread_orders_v1';
 
     let welcomeBannerTimer = null;
     let lastWelcomedProductId = null;
+
+    function getFallbackLogoSvgHtml(imgClass = 'w-full h-full object-cover') {
+      return `
+        <svg viewBox="0 0 240 240" class="${imgClass}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="জীবনের হাট লোগো">
+          <defs>
+            <linearGradient id="jhLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#9a3412" />
+              <stop offset="100%" stop-color="#9f1239" />
+            </linearGradient>
+          </defs>
+          <rect width="240" height="240" fill="url(#jhLogoGrad)" />
+          <circle cx="120" cy="112" r="76" fill="#fef3c7" fill-opacity="0.14" />
+          <path d="M58 104 H182 L168 190 H72 Z" fill="#fef3c7" stroke="#fde68a" stroke-width="5" stroke-linejoin="round" />
+          <path d="M88 104 C88 58, 152 58, 152 104" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="round" />
+          <circle cx="120" cy="146" r="18" fill="#d97706" />
+          <text x="120" y="218" text-anchor="middle" fill="#fef3c7" font-size="22" font-weight="700" font-family="Hind Siliguri, sans-serif">জীবনের হাট</text>
+        </svg>
+      `;
+    }
+
+    function getLogoHtml(imgClass = 'w-full h-full object-cover') {
+      const customLogo = getCustomShopLogo();
+      return customLogo ? `<img src="${customLogo}" alt="জীবনের হাট লোগো" class="${imgClass}" />` : getFallbackLogoSvgHtml(imgClass);
+    }
+
+    function getCustomShopLogo() { return localStorage.getItem(STORAGE_SHOP_LOGO_KEY) || ''; }
+
+    function handleShopLogoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = event => {
+        const dataUrl = event.target.result || '';
+        if (dataUrl) { localStorage.setItem(STORAGE_SHOP_LOGO_KEY, dataUrl); renderBrandLogo(); }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomShopLogo() { localStorage.removeItem(STORAGE_SHOP_LOGO_KEY); renderBrandLogo(); }
+
+    function renderBrandLogo() {
+      const badge = document.getElementById('brandBadge');
+      if (badge) badge.innerHTML = getLogoHtml('w-full h-full object-cover');
+    }
 
     function showProductWelcomeMessage(prod) {
       if (!prod) return;
@@ -702,48 +710,40 @@
       const titleEl = document.getElementById('productWelcomeTitle');
       const bodyEl = document.getElementById('productWelcomeBody');
       if (!banner || !titleEl || !bodyEl) return;
-
-      const prodName = getProductTitleByLang(prod);
-      const priceText = formatMoney(prod.price);
-
-      if (lang === 'bn') {
-        titleEl.textContent = '👋 জীবনের হাট-এ স্বাগতম!';
-        bodyEl.textContent = `"${prodName}" (${priceText}) দেখার জন্য ধন্যবাদ! ১০০% পিওর ও হালাল পণ্য, যেকোনো প্রয়োজনে হেল্পলাইন ০১৮১১২০০০৪৮।`;
-      } else {
-        titleEl.textContent = '👋 Welcome to Jiboner Hat!';
-        bodyEl.textContent = `Thanks for viewing "${prodName}" (${priceText})! 100% pure & Halal quality. Helpline: 01811200048.`;
-      }
-
+      titleEl.textContent = lang === 'bn' ? '👋 জীবনের হাট-এ স্বাগতম!' : '👋 Welcome to Jiboner Hat!';
+      bodyEl.textContent = lang === 'bn'
+        ? `"${getProductTitleByLang(prod)}" (${formatMoney(prod.price)}) দেখার জন্য ধন্যবাদ! ১০০% পিওর ও হালাল পণ্য, হেল্পলাইন ০১৮১১২০০০৪৮।`
+        : `Thanks for viewing "${getProductTitleByLang(prod)}" (${formatMoney(prod.price)})! Helpline: 01811200048.`;
       banner.classList.remove('hidden');
       if (welcomeBannerTimer) clearTimeout(welcomeBannerTimer);
-      welcomeBannerTimer = setTimeout(() => {
-        banner.classList.add('hidden');
-      }, 4500);
+      welcomeBannerTimer = setTimeout(() => banner.classList.add('hidden'), 4500);
     }
 
-    function dismissProductWelcome() {
-      const banner = document.getElementById('productWelcomeBanner');
-      if (banner) banner.classList.add('hidden');
-    }
+    function dismissProductWelcome() { document.getElementById('productWelcomeBanner')?.classList.add('hidden'); }
 
     function handleProductView(productId) {
       const targetId = String(productId);
       const prod = products.find(p => String(p.id) === targetId);
       if (!prod) return;
-      if (lastWelcomedProductId === targetId && !document.getElementById('productWelcomeBanner').classList.contains('hidden')) {
-        return;
-      }
+      if (lastWelcomedProductId === targetId && !document.getElementById('productWelcomeBanner').classList.contains('hidden')) return;
       lastWelcomedProductId = targetId;
       showProductWelcomeMessage(prod);
     }
 
     const DEFAULT_SHOP_CONTENT = {
+      heroBadgeBn: 'জীবনের হাট • খাঁটি পণ্য, আস্থার বাজার',
       heroTitleBn: 'জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার। জীবনে নিশ্চিন্তে কেনাকাটা করুন।',
       heroDescBn: 'আমরা মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে সরবরাহ করি। ভালো পণ্য, ১০০% পিওর ও ১০০% হালাল পণ্যের নিশ্চয়তায় প্রতিদিন আপনার পাশে। ডেলিভারি চার্জ পণ্য ও ওজনভেদে কম-বেশি হতে পারে (ভিত্তি চার্জ: ঢাকায় ৳ ৮০, বাইরে ৳ ১৬০) | পেমেন্ট: <strong class="text-amber-300">01719326051</strong> | হেল্পলাইন: <strong class="text-amber-300">01811200048</strong>',
+      traitsBn: [
+        '✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে',
+        '✔ ১০০% পিওর ও ভালো পণ্য',
+        '✔ ১০০% হালাল পণ্য',
+        '✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা'
+      ],
       policyPointsBn: [
-        'পণ্য ও ওজনভেদে ডেলিভারি চার্জ কম-বেশি হতে পারে: ভিত্তি ডেলিভারি চার্জ ঢাকার ভেতরে ৳ ৮০ এবং ঢাকার বাইরে ৳ ১৬০। তবে পণ্যের ধরন, পরিমাণ ও ওজন (কেজি/গ্রাম/লিটার) ভেদে চার্জ কম বা বেশি হতে পারে।',
-        'অটোমেটিক হিসাব: ১ কেজি/লিটার পর্যন্ত ভিত্তি চার্জ প্রযোজ্য; এর বেশি ওজন হলে প্রতি অতিরিক্ত কেজিতে ঢাকায় +৳ ২০ এবং ঢাকার বাইরে +৳ ৩০ অটো যোগ হয়। খুব হালকা/ছোট পণ্যে প্রয়োজন অনুযায়ী সমন্বয় হতে পারে।',
-        'অর্ডার কনফার্ম করার আগে কাস্টমার ইচ্ছা করলে ডেলিভারি চার্জ ছাড়াও নিজের ইচ্ছামতো অতিরিক্ত টাকা অগ্রিম দিতে পারবেন এবং বাকি টাকা ডেলিভারিতে রাখতে পারবেন; বিকাশ/নগদ নম্বর: 01719326051।',
+        'পণ্য ও ওজনভেদে ডেলিভারি চার্জ কম-বেশি হতে পারে: ভিত্তি ডেলিভারি চার্জ ঢাকার ভেতরে ৳ ৮০ এবং ঢাকার বাইরে ৳ ১৬০।',
+        'অটোমেটিক হিসাব: ১ কেজি/লিটার পর্যন্ত ভিত্তি চার্জ প্রযোজ্য; এর বেশি ওজন হলে প্রতি অতিরিক্ত কেজিতে ঢাকায় +৳ ২০ এবং ঢাকার বাইরে +৳ ৩০ অটো যোগ হয়।',
+        'অর্ডার কনফার্ম করার আগে কাস্টমার ইচ্ছা করলে ডেলিভারি চার্জ ছাড়াও নিজের ইচ্ছামতো অতিরিক্ত টাকা অগ্রিম দিতে পারবেন; বিকাশ/নগদ নম্বর: 01719326051।',
         'মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে, ১০০% পিওর ও ১০০% হালাল পণ্যের নিশ্চয়তা। সহায়তা: 01811200048।'
       ]
     };
@@ -753,55 +753,49 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_SHOP_CONTENT_KEY) || 'null');
         if (saved && typeof saved === 'object') {
           return {
-            heroTitleBn: saved.heroTitleBn || DEFAULT_SHOP_CONTENT.heroTitleBn,
-            heroDescBn: saved.heroDescBn || DEFAULT_SHOP_CONTENT.heroDescBn,
-            policyPointsBn: Array.isArray(saved.policyPointsBn) && saved.policyPointsBn.length > 0
-              ? saved.policyPointsBn
-              : [...DEFAULT_SHOP_CONTENT.policyPointsBn]
+            heroBadgeBn: Object.prototype.hasOwnProperty.call(saved, 'heroBadgeBn') ? String(saved.heroBadgeBn) : DEFAULT_SHOP_CONTENT.heroBadgeBn,
+            heroTitleBn: Object.prototype.hasOwnProperty.call(saved, 'heroTitleBn') ? String(saved.heroTitleBn) : DEFAULT_SHOP_CONTENT.heroTitleBn,
+            heroDescBn: Object.prototype.hasOwnProperty.call(saved, 'heroDescBn') ? String(saved.heroDescBn) : DEFAULT_SHOP_CONTENT.heroDescBn,
+            traitsBn: Array.isArray(saved.traitsBn) && saved.traitsBn.length === 4 ? saved.traitsBn.map(x => String(x)) : [...DEFAULT_SHOP_CONTENT.traitsBn],
+            policyPointsBn: Array.isArray(saved.policyPointsBn) ? saved.policyPointsBn.map(x => String(x)) : [...DEFAULT_SHOP_CONTENT.policyPointsBn]
           };
         }
       } catch (e) {}
-      return {
-        ...DEFAULT_SHOP_CONTENT,
-        policyPointsBn: [...DEFAULT_SHOP_CONTENT.policyPointsBn]
-      };
+      return { ...DEFAULT_SHOP_CONTENT, traitsBn: [...DEFAULT_SHOP_CONTENT.traitsBn], policyPointsBn: [...DEFAULT_SHOP_CONTENT.policyPointsBn] };
     }
 
     function saveShopContent(content) {
       localStorage.setItem(STORAGE_SHOP_CONTENT_KEY, JSON.stringify(content));
       if (isSupabaseReady()) {
-        supabaseClient.from('shop_settings').upsert([{
-          id: 1,
-          hero_title_bn: content.heroTitleBn,
-          hero_desc_bn: content.heroDescBn,
-          policy_points: content.policyPointsBn
-        }]).then(() => {});
+        supabaseClient.from('shop_settings').upsert([{ id: 1, hero_title_bn: content.heroTitleBn, hero_desc_bn: content.heroDescBn, policy_points: content.policyPointsBn }]).then(() => {});
       }
     }
 
     function populateSellerContentEditor() {
       const sc = getShopContent();
-      const titleEl = document.getElementById('editHeroTitleInput');
-      const descEl = document.getElementById('editHeroDescInput');
-      const ptsEl = document.getElementById('editPolicyPointsTextarea');
-      if (titleEl) titleEl.value = sc.heroTitleBn;
-      if (descEl) descEl.value = sc.heroDescBn;
-      if (ptsEl) ptsEl.value = sc.policyPointsBn.join('\n');
+      document.getElementById('editHeroBadgeInput').value = sc.heroBadgeBn;
+      document.getElementById('editHeroTitleInput').value = sc.heroTitleBn;
+      document.getElementById('editHeroDescInput').value = sc.heroDescBn;
+      document.getElementById('editTrait1Input').value = sc.traitsBn[0] ?? '';
+      document.getElementById('editTrait2Input').value = sc.traitsBn[1] ?? '';
+      document.getElementById('editTrait3Input').value = sc.traitsBn[2] ?? '';
+      document.getElementById('editTrait4Input').value = sc.traitsBn[3] ?? '';
+      document.getElementById('editPolicyPointsTextarea').value = sc.policyPointsBn.join('\n');
     }
 
     function saveShopContentFromSeller() {
-      const titleEl = document.getElementById('editHeroTitleInput');
-      const descEl = document.getElementById('editHeroDescInput');
-      const ptsEl = document.getElementById('editPolicyPointsTextarea');
-      const lines = (ptsEl?.value || '')
-        .split('\n')
-        .map(l => l.trim())
-        .filter(Boolean);
-
+      const lines = (document.getElementById('editPolicyPointsTextarea')?.value || '').split('\n').map(l => l.trim()).filter(Boolean);
       saveShopContent({
-        heroTitleBn: (titleEl?.value || '').trim() || DEFAULT_SHOP_CONTENT.heroTitleBn,
-        heroDescBn: (descEl?.value || '').trim() || DEFAULT_SHOP_CONTENT.heroDescBn,
-        policyPointsBn: lines.length > 0 ? lines : [...DEFAULT_SHOP_CONTENT.policyPointsBn]
+        heroBadgeBn: (document.getElementById('editHeroBadgeInput')?.value ?? '').trim(),
+        heroTitleBn: (document.getElementById('editHeroTitleInput')?.value ?? '').trim(),
+        heroDescBn: (document.getElementById('editHeroDescInput')?.value ?? '').trim(),
+        traitsBn: [
+          (document.getElementById('editTrait1Input')?.value ?? '').trim(),
+          (document.getElementById('editTrait2Input')?.value ?? '').trim(),
+          (document.getElementById('editTrait3Input')?.value ?? '').trim(),
+          (document.getElementById('editTrait4Input')?.value ?? '').trim()
+        ],
+        policyPointsBn: lines
       });
       applyLanguageToPage();
       alert('সেভ হয়েছে!');
@@ -809,22 +803,17 @@
 
     function resetShopContentToDefault() {
       localStorage.removeItem(STORAGE_SHOP_CONTENT_KEY);
+      localStorage.removeItem(STORAGE_SHOP_LOGO_KEY);
       populateSellerContentEditor();
       applyLanguageToPage();
     }
 
     function getCustomerMessages() {
-      try {
-        const list = JSON.parse(localStorage.getItem(STORAGE_MESSAGES_KEY) || '[]');
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
-      }
+      try { const list = JSON.parse(localStorage.getItem(STORAGE_MESSAGES_KEY) || '[]'); return Array.isArray(list) ? list : []; }
+      catch (e) { return []; }
     }
 
-    function saveCustomerMessages(list) {
-      localStorage.setItem(STORAGE_MESSAGES_KEY, JSON.stringify(list));
-    }
+    function saveCustomerMessages(list) { localStorage.setItem(STORAGE_MESSAGES_KEY, JSON.stringify(list)); }
 
     async function submitCustomerMessage(e) {
       e.preventDefault();
@@ -832,32 +821,13 @@
       const phone = document.getElementById('msgSenderPhone').value.trim();
       const text = document.getElementById('msgTextInput').value.trim();
       if (!name || !phone || !text) return;
-
-      const msgItem = {
-        id: 'MSG-' + Date.now(),
-        name,
-        phone,
-        text,
-        reply: '',
-        repliedAt: '',
-        createdAt: new Date().toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US')
-      };
-
+      const msgItem = { id: 'MSG-' + Date.now(), name, phone, text, reply: '', repliedAt: '', createdAt: new Date().toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US') };
       const list = getCustomerMessages();
       list.unshift(msgItem);
       saveCustomerMessages(list);
-
       if (isSupabaseReady()) {
-        try {
-          await supabaseClient.from('messages').insert([{
-            sender_name: name,
-            phone,
-            message_text: text,
-            reply_text: ''
-          }]);
-        } catch (err) {}
+        try { await supabaseClient.from('messages').insert([{ sender_name: name, phone, message_text: text, reply_text: '' }]); } catch (err) {}
       }
-
       document.getElementById('customerMessageForm').reset();
       renderMessagesUI();
     }
@@ -867,7 +837,6 @@
       if (!inputEl) return;
       const replyText = inputEl.value.trim();
       if (!replyText) return;
-
       const list = getCustomerMessages();
       const idx = list.findIndex(m => m.id === msgId);
       if (idx === -1) return;
@@ -884,47 +853,31 @@
       const isSellerUnlocked = sessionStorage.getItem('jh_seller_unlocked') === '1';
 
       if (pubBox) {
-        const welcomeNote = lang === 'bn'
-          ? `<div class="bg-emerald-950/80 border border-emerald-700 rounded-xl p-2.5 text-xs text-emerald-200">👋 <strong>স্বাগতম!</strong> জীবনের হাটে যেকোনো পণ্য দেখুন, প্রশ্ন থাকলে মেসেজ দিন, আমরা দ্রুত রিপ্লাই দেব।</div>`
-          : `<div class="bg-emerald-950/80 border border-emerald-700 rounded-xl p-2.5 text-xs text-emerald-200">👋 <strong>Welcome!</strong> Browse any product at Jiboner Hat, send us a message if you have questions, and we will reply promptly.</div>`;
-
-        if (list.length === 0) {
-          pubBox.innerHTML = welcomeNote + `<p class="text-xs text-slate-400">এখনও কোনো মেসেজ নেই।</p>`;
-        } else {
-          pubBox.innerHTML = welcomeNote + list.slice(0, 8).map(m => `
-            <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-2.5 text-xs space-y-1">
-              <div class="flex justify-between text-amber-300 font-semibold">
-                <span>${m.name} (${m.phone})</span>
-                <span class="text-[11px] text-slate-400">${m.createdAt}</span>
-              </div>
-              <p class="text-slate-100">${m.text}</p>
-              ${m.reply ? `<p class="text-emerald-300 bg-emerald-950/70 border border-emerald-800 rounded-lg px-2.5 py-1">↳ <strong>দোকানদার রিপ্লাই:</strong> ${m.reply}</p>` : ''}
+        pubBox.innerHTML = list.length === 0
+          ? `<p class="text-xs text-slate-500">এখনও কোনো মেসেজ নেই।</p>`
+          : list.slice(0, 10).map(m => `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs space-y-1">
+              <div class="flex justify-between text-amber-900 font-semibold"><span>${m.name} (${m.phone})</span><span class="text-[11px] text-slate-400">${m.createdAt}</span></div>
+              <p class="text-slate-800">${m.text}</p>
+              ${m.reply ? `<p class="text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1">↳ <strong>দোকানদার রিপ্লাই:</strong> ${m.reply}</p>` : ''}
             </div>
           `).join('');
-        }
       }
 
       if (sellerBox && isSellerUnlocked) {
-        if (list.length === 0) {
-          sellerBox.innerHTML = `<p class="text-xs text-slate-500">কোনো কাস্টমার মেসেজ আসেনি।</p>`;
-        } else {
-          sellerBox.innerHTML = list.map(m => `
+        sellerBox.innerHTML = list.length === 0
+          ? `<p class="text-xs text-slate-500">কোনো অভিযোগ বা পরামর্শ আসেনি।</p>`
+          : list.map(m => `
             <div class="bg-white border border-amber-300 rounded-xl p-3 text-xs space-y-1.5">
-              <div class="flex justify-between font-bold text-emerald-950">
-                <span>${m.name} — ${m.phone}</span>
-                <span class="text-[11px] text-slate-500">${m.createdAt}</span>
-              </div>
+              <div class="flex justify-between font-bold text-amber-950"><span>${m.name} — ${m.phone}</span><span class="text-[11px] text-slate-500">${m.createdAt}</span></div>
               <p class="text-slate-800">${m.text}</p>
               ${m.reply ? `<p class="text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1"><strong>আপনার রিপ্লাই:</strong> ${m.reply}</p>` : ''}
               <div class="flex gap-2 pt-1">
                 <input id="replyInput-${m.id}" type="text" value="${m.reply || ''}" placeholder="রিপ্লাই লিখুন..." class="flex-1 border rounded-lg px-2.5 py-1.5 text-xs bg-slate-50" />
-                <button type="button" onclick="sendSellerReply('${m.id}')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs">
-                  রিপ্লাই দিন
-                </button>
+                <button type="button" onclick="sendSellerReply('${m.id}')" class="bg-amber-700 hover:bg-amber-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs">রিপ্লাই দিন</button>
               </div>
             </div>
           `).join('');
-        }
       }
     }
 
@@ -932,154 +885,56 @@
       const unread = Number(localStorage.getItem(STORAGE_UNREAD_ORDERS_KEY) || '0') + 1;
       localStorage.setItem(STORAGE_UNREAD_ORDERS_KEY, String(unread));
       updateOrderBadgeUI();
-
       const banner = document.getElementById('orderAlertBanner');
       const alertText = document.getElementById('orderAlertText');
-      if (banner && alertText) {
-        alertText.textContent = `অর্ডার ${orderData.orderCode} (${orderData.name}) — মোট ${formatMoney(orderData.grandTotal)}`;
-        banner.classList.remove('hidden');
-      }
-
+      if (banner && alertText) { alertText.textContent = `অর্ডার ${orderData.orderCode} (${orderData.name}) — মোট ${formatMoney(orderData.grandTotal)}`; banner.classList.remove('hidden'); }
       document.title = `(${unread}) ${lang === 'bn' ? 'জীবনের হাট | নতুন অর্ডার' : 'Jiboner Hat | New Order'}`;
-
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification('জীবনের হাট — নতুন অর্ডার!', {
-            body: `${orderData.orderCode} • ${orderData.name} • ${formatMoney(orderData.grandTotal)}`
-          });
-        } catch (err) {}
-      }
     }
 
-    function dismissOrderAlert() {
-      const banner = document.getElementById('orderAlertBanner');
-      if (banner) banner.classList.add('hidden');
-    }
+    function dismissOrderAlert() { document.getElementById('orderAlertBanner')?.classList.add('hidden'); }
 
     function updateOrderBadgeUI() {
       const unread = Number(localStorage.getItem(STORAGE_UNREAD_ORDERS_KEY) || '0');
       const badge = document.getElementById('sellerNewOrderBadge');
-      if (badge) {
-        if (unread > 0) {
-          badge.textContent = String(unread);
-          badge.classList.remove('hidden');
-        } else {
-          badge.classList.add('hidden');
-        }
-      }
+      if (!badge) return;
+      badge.textContent = String(unread);
+      badge.classList.toggle('hidden', unread <= 0);
     }
 
     const SYNONYM_GROUPS = [
-      ['মধু', 'honey', 'হানি', 'modhu', 'sundarbans'],
-      ['পেঁয়াজ', 'পেয়াজ', 'onion', 'অনিয়ন', 'peyaj', 'deshi'],
-      ['সরিষার তেল', 'mustard oil', 'তেল', 'oil', 'অয়েল'],
-      ['চাল', 'rice', 'রাইস', 'মিনিকেট', 'miniket'],
-      ['ঘি', 'ghee', 'গাওয়া ঘি', 'pabna'],
-      ['বাদাম', 'nuts', 'চিয়া সিড', 'chia seed', 'chia'],
-      ['শাড়ি', 'saree', 'শাড়ি', 'shari', 'handloom'],
-      ['পাঞ্জাবি', 'panjabi', 'punjabi'],
-      ['ঘড়ি', 'watch', 'ওয়াচ', 'ghori', 'smart']
+      ['মধু', 'honey', 'হানি', 'modhu', 'sundarbans'], ['পেঁয়াজ', 'পেয়াজ', 'onion', 'অনিয়ন', 'peyaj', 'deshi'],
+      ['সরিষার তেল', 'mustard oil', 'তেল', 'oil', 'অয়েল'], ['চাল', 'rice', 'রাইস', 'মিনিকেট', 'miniket'],
+      ['ঘি', 'ghee', 'গাওয়া ঘি', 'pabna'], ['বাদাম', 'nuts', 'চিয়া সিড', 'chia seed', 'chia'],
+      ['শাড়ি', 'saree', 'শাড়ি', 'shari', 'handloom'], ['ঘড়ি', 'watch', 'ওয়াচ', 'ghori', 'smart']
     ];
-
-    const PACKAGING_EN_MAP = {
-      '৫০০ গ্রাম': '500g',
-      '১ কেজি': '1kg',
-      '১ লিটার': '1L',
-      '৫ কেজি': '5kg',
-      '৪০০ গ্রাম': '400g',
-      '১ পিস (১২ হাত)': '1 pc (12 haat)',
-      '১ বক্স': '1 box'
-    };
-
-    const PACKAGING_BN_MAP = {
-      '500g': '৫০০ গ্রাম',
-      '1kg': '১ কেজি',
-      '1l': '১ লিটার',
-      '5kg': '৫ কেজি',
-      '400g': '৪০০ গ্রাম',
-      '1 pc (12 haat)': '১ পিস (১২ হাত)',
-      '1 box': '১ বক্স'
-    };
-
+    const PACKAGING_EN_MAP = { '৫০০ গ্রাম': '500g', '১ কেজি': '1kg', '১.৫ কেজি': '1.5kg', 'দেড় কেজি': '1.5kg', '১ লিটার': '1L', '৫ কেজি': '5kg', '৪০০ গ্রাম': '400g', '১ পিস (১২ হাত)': '1 pc (12 haat)', '১ বক্স': '1 box' };
+    const PACKAGING_BN_MAP = { '500g': '৫০০ গ্রাম', '1kg': '১ কেজি', '1.5kg': '১.৫ কেজি', '1l': '১ লিটার', '5kg': '৫ কেজি', '400g': '৪০০ গ্রাম', '1 pc (12 haat)': '১ পিস (১২ হাত)', '1 box': '১ বক্স' };
     const BILINGUAL_WORD_MAP = [
-      { bn: 'সুন্দরবনের', en: 'Sundarbans' },
-      { bn: 'খাঁটি', en: 'Pure' },
-      { bn: 'মধু', en: 'Honey' },
-      { bn: 'হানি', en: 'Honey' },
-      { bn: 'দেশি', en: 'Deshi' },
-      { bn: 'লাল', en: 'Red' },
-      { bn: 'পেঁয়াজ', en: 'Onion' },
-      { bn: 'পেয়াজ', en: 'Onion' },
-      { bn: 'অনিয়ন', en: 'Onion' },
-      { bn: 'ঘানি ভাঙা', en: 'Cold-Pressed' },
-      { bn: 'সরিষার তেল', en: 'Mustard Oil' },
-      { bn: 'সরিষা', en: 'Mustard' },
-      { bn: 'তেল', en: 'Oil' },
-      { bn: 'প্রিমিয়াম', en: 'Premium' },
-      { bn: 'মিনিকেট', en: 'Miniket' },
-      { bn: 'চাল', en: 'Rice' },
-      { bn: 'পাবনার', en: 'Pabna' },
-      { bn: 'গাওয়া ঘি', en: 'Cow Ghee' },
-      { bn: 'ঘি', en: 'Ghee' },
-      { bn: 'চিয়া সিড', en: 'Chia Seed' },
-      { bn: 'বাদাম', en: 'Nuts' },
-      { bn: 'মিক্স', en: 'Mix' },
-      { bn: 'ঐতিহ্যবাহী', en: 'Traditional' },
-      { bn: 'তাঁতের', en: 'Handloom' },
-      { bn: 'শাড়ি', en: 'Saree' },
-      { bn: 'শাড়ি', en: 'Saree' },
-      { bn: 'পাঞ্জাবি', en: 'Panjabi' },
-      { bn: 'স্মার্ট', en: 'Smart' },
-      { bn: 'ডিজিটাল', en: 'Digital' },
-      { bn: 'ঘড়ি', en: 'Watch' },
-      { bn: 'মানসম্মত', en: 'Quality' },
-      { bn: 'হালাল', en: 'Halal' },
-      { bn: 'পিওর', en: 'Pure' },
-      { bn: 'ভালো', en: 'Good' },
-      { bn: 'পণ্য', en: 'Product' },
-      { bn: 'এবং', en: 'and' },
-      { bn: 'ও', en: 'and' }
+      { bn: 'সুন্দরবনের', en: 'Sundarbans' }, { bn: 'খাঁটি', en: 'Pure' }, { bn: 'মধু', en: 'Honey' }, { bn: 'দেশি', en: 'Deshi' }, { bn: 'লাল', en: 'Red' },
+      { bn: 'পেঁয়াজ', en: 'Onion' }, { bn: 'ঘানি ভাঙা', en: 'Cold-Pressed' }, { bn: 'সরিষার তেল', en: 'Mustard Oil' }, { bn: 'তেল', en: 'Oil' },
+      { bn: 'মিনিকেট', en: 'Miniket' }, { bn: 'চাল', en: 'Rice' }, { bn: 'ঘি', en: 'Ghee' }, { bn: 'শাড়ি', en: 'Saree' }, { bn: 'ঘড়ি', en: 'Watch' }
     ];
 
-    function hasBanglaChars(str) {
-      return /[\u0980-\u09FF]/.test(String(str || ''));
-    }
-
-    function hasEnglishChars(str) {
-      return /[A-Za-z]/.test(String(str || ''));
-    }
-
-    function toBanglaDigitsStr(str) {
-      return String(str || '').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-    }
-
-    function toEnglishDigitsStr(str) {
-      return normalizeDigits(str);
-    }
+    function hasBanglaChars(str) { return /[\u0980-\u09FF]/.test(String(str || '')); }
+    function hasEnglishChars(str) { return /[A-Za-z]/.test(String(str || '')); }
+    function toBanglaDigitsStr(str) { return String(str || '').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+    function toEnglishDigitsStr(str) { return normalizeDigits(str); }
 
     function translateSmartText(input, targetLang) {
       const text = String(input || '').trim();
       if (!text) return '';
-
       if (targetLang === 'bn') {
         let out = toBanglaDigitsStr(text);
         if (hasEnglishChars(out)) {
-          const sorted = [...BILINGUAL_WORD_MAP].sort((a, b) => b.en.length - a.en.length);
-          for (const pair of sorted) {
-            const escaped = pair.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            out = out.replace(new RegExp(`\\b${escaped}\\b`, 'gi'), pair.bn);
+          for (const pair of [...BILINGUAL_WORD_MAP].sort((a, b) => b.en.length - a.en.length)) {
+            out = out.replace(new RegExp(`\\b${pair.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi'), pair.bn);
           }
         }
         return out.replace(/\s+/g, ' ').trim();
       }
-
       let out = toEnglishDigitsStr(text);
       if (hasBanglaChars(out)) {
-        const sorted = [...BILINGUAL_WORD_MAP].sort((a, b) => b.bn.length - a.bn.length);
-        for (const pair of sorted) {
-          const escaped = pair.bn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          out = out.replace(new RegExp(escaped, 'g'), pair.en);
-        }
+        for (const pair of [...BILINGUAL_WORD_MAP].sort((a, b) => b.bn.length - a.bn.length)) out = out.replace(new RegExp(pair.bn, 'g'), pair.en);
       }
       return out.replace(/\s+/g, ' ').trim();
     }
@@ -1087,717 +942,230 @@
     function buildBilingualProductFields(inputText, explicitOtherLang = '') {
       const clean = String(inputText || '').trim();
       if (!clean) return { bn: '', en: '' };
-
-      const bnVal = hasBanglaChars(clean)
-        ? toBanglaDigitsStr(clean)
-        : (explicitOtherLang && hasBanglaChars(explicitOtherLang) ? toBanglaDigitsStr(explicitOtherLang) : translateSmartText(clean, 'bn'));
-
-      const enVal = hasEnglishChars(clean)
-        ? toEnglishDigitsStr(clean)
-        : (explicitOtherLang && hasEnglishChars(explicitOtherLang) ? toEnglishDigitsStr(explicitOtherLang) : translateSmartText(clean, 'en'));
-
       return {
-        bn: bnVal || clean,
-        en: enVal || clean
+        bn: hasBanglaChars(clean) ? toBanglaDigitsStr(clean) : (explicitOtherLang && hasBanglaChars(explicitOtherLang) ? toBanglaDigitsStr(explicitOtherLang) : translateSmartText(clean, 'bn')) || clean,
+        en: hasEnglishChars(clean) ? toEnglishDigitsStr(clean) : (explicitOtherLang && hasEnglishChars(explicitOtherLang) ? toEnglishDigitsStr(explicitOtherLang) : translateSmartText(clean, 'en')) || clean
       };
     }
 
     function buildBilingualPackagingPair(rawPack, explicitEn = '') {
       const clean = String(rawPack || '').trim();
       if (!clean) return { bn: '', en: '' };
-
-      if (PACKAGING_EN_MAP[clean]) {
-        return { bn: clean, en: PACKAGING_EN_MAP[clean] };
-      }
+      if (PACKAGING_EN_MAP[clean]) return { bn: clean === 'দেড় কেজি' ? '১.৫ কেজি' : clean, en: PACKAGING_EN_MAP[clean] };
       const lower = clean.toLowerCase();
-      if (PACKAGING_BN_MAP[lower]) {
-        return { bn: PACKAGING_BN_MAP[lower], en: clean };
-      }
-
-      let bnOut = toBanglaDigitsStr(clean)
-        .replace(/\b(kg|kgs)\b/gi, 'কেজি')
-        .replace(/\b(gm|grams|gram|gms|g)\b/gi, 'গ্রাম')
-        .replace(/\b(litres|liters|litre|liter|l)\b/gi, 'লিটার')
-        .replace(/\b(ml)\b/gi, 'মিলি')
-        .replace(/\b(pcs|pc)\b/gi, 'পিস')
-        .replace(/\b(boxes|box)\b/gi, 'বক্স');
-
-      let enOut = explicitEn ? String(explicitEn).trim() : toEnglishDigitsStr(clean)
-        .replace(/কিলোগ্রাম|কিলো|কেজি/g, 'kg')
-        .replace(/গ্রাম/g, 'g')
-        .replace(/লিটার/g, 'L')
-        .replace(/মিলিলিটার|মিলি/g, 'ml')
-        .replace(/পিস/g, 'pc')
-        .replace(/বক্স/g, 'box');
-
-      return {
-        bn: bnOut.replace(/\s+/g, ' ').trim(),
-        en: enOut.replace(/\s+/g, ' ').trim()
-      };
+      if (PACKAGING_BN_MAP[lower]) return { bn: PACKAGING_BN_MAP[lower], en: clean };
+      const bnOut = toBanglaDigitsStr(clean).replace(/দেড়\s*(কেজি|কিলো|লিটার)/g, '১.৫ $1').replace(/\b(kg|kgs)\b/gi, 'কেজি').replace(/\b(gm|grams|gram|gms|g)\b/gi, 'গ্রাম').replace(/\b(litres|liters|litre|liter|l)\b/gi, 'লিটার');
+      const enOut = explicitEn ? String(explicitEn).trim() : toEnglishDigitsStr(clean).replace(/কিলোগ্রাম|কিলো|কেজি/g, 'kg').replace(/গ্রাম/g, 'g').replace(/লিটার/g, 'L');
+      return { bn: bnOut.replace(/\s+/g, ' ').trim(), en: enOut.replace(/\s+/g, ' ').trim() };
     }
 
     const DEFAULT_PRODUCTS = [
-      {
-        id: 1,
-        name_bn: 'খাঁটি মধু (হানি)',
-        name_en: 'Sundarbans Pure Honey',
-        category: 'খাবার ও মুদি',
-        price: 750,
-        packaging_bn: '৫০০ গ্রাম',
-        packaging_en: '500g',
-        unit_label: '৫০০ গ্রাম',
-        weightKg: 0.5,
-        description_bn: 'প্রাকৃতিক সুন্দরবনের ১০০% পিওর ও হালাল খাঁটি মধু।',
-        description_en: '100% pure, natural & Halal honey from the Sundarbans.',
-        emoji: '🍯',
-        addedAt: 800,
-        sortOrder: 800,
-        keywords: ['মধু', 'honey', 'হানি', 'modhu', 'sundarbans']
-      },
-      {
-        id: 2,
-        name_bn: 'দেশি লাল পেঁয়াজ (অনিয়ন)',
-        name_en: 'Deshi Red Onion',
-        category: 'খাবার ও মুদি',
-        price: 80,
-        packaging_bn: '১ কেজি',
-        packaging_en: '1kg',
-        unit_label: '১ কেজি',
-        weightKg: 1,
-        description_bn: 'তাজা ও মানসম্মত দেশি লাল পেঁয়াজ সঠিক দামে।',
-        description_en: 'Fresh, quality local red onions at a fair price.',
-        emoji: '🧅',
-        addedAt: 700,
-        sortOrder: 700,
-        keywords: ['পেঁয়াজ', 'onion', 'অনিয়ন', 'peyaj', 'deshi']
-      },
-      {
-        id: 3,
-        name_bn: 'ঘানি ভাঙা সরিষার তেল',
-        name_en: 'Pure Mustard Oil',
-        category: 'খাবার ও মুদি',
-        price: 320,
-        packaging_bn: '১ লিটার',
-        packaging_en: '1L',
-        unit_label: '১ লিটার',
-        weightKg: 1,
-        description_bn: 'ঘানিতে ভাঙা ১০০% পিওর ও হালাল সরিষার তেল।',
-        description_en: '100% pure & Halal cold-pressed mustard oil.',
-        emoji: '🫙',
-        addedAt: 600,
-        sortOrder: 600,
-        keywords: ['সরিষার তেল', 'mustard oil', 'তেল', 'oil']
-      },
-      {
-        id: 4,
-        name_bn: 'প্রিমিয়াম মিনিকেট চাল',
-        name_en: 'Premium Miniket Rice',
-        category: 'খাবার ও মুদি',
-        price: 500,
-        packaging_bn: '৫ কেজি',
-        packaging_en: '5kg',
-        unit_label: '৫ কেজি',
-        weightKg: 5,
-        description_bn: 'ঝরঝরে ও মানসম্মত প্রিমিয়াম মিনিকেট চাল।',
-        description_en: 'Fine, quality premium Miniket rice.',
-        emoji: '🌾',
-        addedAt: 500,
-        sortOrder: 500,
-        keywords: ['চাল', 'rice', 'রাইস', 'মিনিকেট', 'miniket']
-      },
-      {
-        id: 5,
-        name_bn: 'পাবনার গাওয়া ঘি',
-        name_en: 'Pabna Pure Ghee',
-        category: 'খাবার ও মুদি',
-        price: 750,
-        packaging_bn: '৫০০ গ্রাম',
-        packaging_en: '500g',
-        unit_label: '৫০০ গ্রাম',
-        weightKg: 0.5,
-        description_bn: 'সুগন্ধি ও ১০০% হালাল খাঁটি গাওয়া ঘি।',
-        description_en: 'Aromatic, 100% pure & Halal Pabna cow ghee.',
-        emoji: '🧈',
-        addedAt: 400,
-        sortOrder: 400,
-        keywords: ['ঘি', 'ghee', 'গাওয়া ঘি', 'pabna']
-      },
-      {
-        id: 6,
-        name_bn: 'চিয়া সিড ও বাদাম মিক্স',
-        name_en: 'Chia Seed & Nuts Mix',
-        category: 'খাবার ও মুদি',
-        price: 890,
-        packaging_bn: '৪০০ গ্রাম',
-        packaging_en: '400g',
-        unit_label: '৪০০ গ্রাম',
-        weightKg: 0.4,
-        description_bn: 'পুষ্টিকর চিয়া সিড, কাজু, কাঠবাদাম ও কিশমিশের মিক্স।',
-        description_en: 'Nutritious mix of chia seeds, cashews, almonds & raisins.',
-        emoji: '🥜',
-        addedAt: 300,
-        sortOrder: 300,
-        keywords: ['বাদাম', 'nuts', 'চিয়া সিড', 'chia seed', 'chia']
-      },
-      {
-        id: 7,
-        name_bn: 'ঐতিহ্যবাহী তাঁতের শাড়ি',
-        name_en: 'Traditional Handloom Saree',
-        category: 'পোশাক ও ফ্যাশন',
-        price: 2850,
-        packaging_bn: '১ পিস (১২ হাত)',
-        packaging_en: '1 pc (12 haat)',
-        unit_label: '১ পিস (১২ হাত)',
-        weightKg: 0.6,
-        description_bn: 'আরামদায়ক ও মানসম্মত ঐতিহ্যবাহী তাঁতের শাড়ি।',
-        description_en: 'Comfortable, quality traditional handloom saree.',
-        emoji: '👘',
-        addedAt: 200,
-        sortOrder: 200,
-        keywords: ['শাড়ি', 'saree', 'শাড়ি', 'shari', 'handloom']
-      },
-      {
-        id: 8,
-        name_bn: 'স্মার্ট ডিজিটাল ঘড়ি',
-        name_en: 'Smart Digital Watch',
-        category: 'ইলেকট্রনিক্স ও গ্যাজেট',
-        price: 3450,
-        packaging_bn: '১ বক্স',
-        packaging_en: '1 box',
-        unit_label: '১ বক্স',
-        weightKg: 0.2,
-        description_bn: 'দৈনন্দিন ব্যবহারের উপযোগী স্মার্ট ডিজিটাল ঘড়ি।',
-        description_en: 'Everyday smart digital wristwatch.',
-        emoji: '⌚',
-        addedAt: 100,
-        sortOrder: 100,
-        keywords: ['ঘড়ি', 'watch', 'ওয়াচ', 'ghori', 'smart']
-      }
+      { id: 101, name_bn: 'সুন্দরবনের খাঁটি মধু', name_en: 'Sundarbans Pure Honey', category: 'খাবার ও মুদি', price: 950, packaging_bn: '৫০০ গ্রাম', packaging_en: '500g', unit_label: '৫০০ গ্রাম', weightKg: 0.5, description_bn: 'প্রাকৃতিক ও ১০০% পিওর সুন্দরবনের মধু।', description_en: 'Natural and 100% pure Sundarbans honey.', emoji: '🍯', image_url: '', addedAt: 1700000008000, sortOrder: 1700000008000, keywords: ['মধু', 'honey', 'হানি', 'sundarbans'] },
+      { id: 102, name_bn: 'দেশি লাল পেঁয়াজ', name_en: 'Deshi Red Onion', category: 'খাবার ও মুদি', price: 120, packaging_bn: '১ কেজি', packaging_en: '1kg', unit_label: '১ কেজি', weightKg: 1, description_bn: 'তাজা ও মানসম্মত দেশি পেঁয়াজ।', description_en: 'Fresh and quality deshi onion.', emoji: '🧅', image_url: '', addedAt: 1700000007000, sortOrder: 1700000007000, keywords: ['পেঁয়াজ', 'onion', 'deshi'] },
+      { id: 103, name_bn: 'ঘানি ভাঙা সরিষার তেল', name_en: 'Cold-Pressed Mustard Oil', category: 'খাবার ও মুদি', price: 280, packaging_bn: '১ লিটার', packaging_en: '1L', unit_label: '১ লিটার', weightKg: 1, description_bn: 'খাঁটি সরিষার তেল, ঝাঁজ ও সুগন্ধ অটুট।', description_en: 'Pure mustard oil with authentic aroma.', emoji: '🫙', image_url: '', addedAt: 1700000006000, sortOrder: 1700000006000, keywords: ['সরিষার তেল', 'mustard oil', 'তেল', 'oil'] },
+      { id: 104, name_bn: 'প্রিমিয়াম মিনিকেট চাল', name_en: 'Premium Miniket Rice', category: 'খাবার ও মুদি', price: 390, packaging_bn: '৫ কেজি', packaging_en: '5kg', unit_label: '৫ কেজি', weightKg: 5, description_bn: 'ঝরঝরে ও সুস্বাদু মিনিকেট চাল।', description_en: 'Quality premium miniket rice.', emoji: '🌾', image_url: '', addedAt: 1700000005000, sortOrder: 1700000005000, keywords: ['চাল', 'rice', 'miniket'] },
+      { id: 105, name_bn: 'পাবনার গাওয়া ঘি', name_en: 'Pabna Cow Ghee', category: 'খাবার ও মুদি', price: 680, packaging_bn: '৪০০ গ্রাম', packaging_en: '400g', unit_label: '৪০০ গ্রাম', weightKg: 0.4, description_bn: '১০০% হালাল ও পিওর গাওয়া ঘি।', description_en: '100% Halal and pure cow ghee.', emoji: '🧈', image_url: '', addedAt: 1700000004000, sortOrder: 1700000004000, keywords: ['ঘি', 'ghee', 'pabna'] },
+      { id: 106, name_bn: 'ঐতিহ্যবাহী তাঁতের শাড়ি', name_en: 'Traditional Handloom Saree', category: 'পোশাক ও ফ্যাশন', price: 1850, packaging_bn: '১ পিস (১২ হাত)', packaging_en: '1 pc (12 haat)', unit_label: '১ পিস (১২ হাত)', weightKg: 0.6, description_bn: 'আরামদায়ক ও নিখুঁত বুননের তাঁতের শাড়ি।', description_en: 'Comfortable traditional handloom saree.', emoji: '👘', image_url: '', addedAt: 1700000003000, sortOrder: 1700000003000, keywords: ['শাড়ি', 'saree', 'handloom'] },
+      { id: 107, name_bn: 'চিয়া সিড ও বাদাম মিক্স', name_en: 'Chia Seed & Nuts Mix', category: 'ঘর ও গৃহস্থালী', price: 560, packaging_bn: '৫০০ গ্রাম', packaging_en: '500g', unit_label: '৫০০ গ্রাম', weightKg: 0.5, description_bn: 'দৈনন্দিন পুষ্টির জন্য মানসম্মত মিক্স।', description_en: 'Quality daily nutrition mix.', emoji: '🥜', image_url: '', addedAt: 1700000002000, sortOrder: 1700000002000, keywords: ['বাদাম', 'nuts', 'chia'] },
+      { id: 108, name_bn: 'স্মার্ট ডিজিটাল ঘড়ি', name_en: 'Smart Digital Watch', category: 'ইলেকট্রনিক্স ও গ্যাজেট', price: 1490, packaging_bn: '১ বক্স', packaging_en: '1 box', unit_label: '১ বক্স', weightKg: 0.3, description_bn: 'আধুনিক ফিচার ও দীর্ঘ ব্যাটারি ব্যাকআপ।', description_en: 'Modern smart digital watch.', emoji: '⌚', image_url: '', addedAt: 1700000001000, sortOrder: 1700000001000, keywords: ['ঘড়ি', 'watch', 'smart'] }
     ];
 
-    const CATEGORY_LABELS = {
-      'খাবার ও মুদি': { bn: 'খাবার ও মুদি', en: 'Food & Grocery' },
-      'সব পণ্য': { bn: 'সব পণ্য', en: 'All Products' },
-      'পোশাক ও ফ্যাশন': { bn: 'পোশাক ও ফ্যাশন', en: 'Clothing & Fashion' },
-      'ঘর ও গৃহস্থালী': { bn: 'ঘর ও গৃহস্থালী', en: 'Home & Household' },
-      'ইলেকট্রনিক্স ও গ্যাজেট': { bn: 'ইলেকট্রনিক্স ও গ্যাজেট', en: 'Electronics & Gadgets' }
+    const CATEGORY_LABELS = { 'সব পণ্য': { bn: 'সব পণ্য', en: 'All Products' }, 'খাবার ও মুদি': { bn: 'খাবার ও মুদি', en: 'Food & Grocery' }, 'পোশাক ও ফ্যাশন': { bn: 'পোশাক ও ফ্যাশন', en: 'Clothing & Fashion' }, 'ঘর ও গৃহস্থালী': { bn: 'ঘর ও গৃহস্থালী', en: 'Home & Household' }, 'ইলেকট্রনিক্স ও গ্যাজেট': { bn: 'ইলেকট্রনিক্স ও গ্যাজেট', en: 'Electronics & Gadgets' } };
+    const CATEGORY_STYLES = {
+      'সব পণ্য': { btnActive: 'bg-emerald-700 text-white border-2 border-emerald-800 shadow-md ring-2 ring-emerald-300', btnIdle: 'bg-emerald-100 text-emerald-950 border-2 border-emerald-300 hover:bg-emerald-200', badge: 'bg-emerald-100 text-emerald-900 border border-emerald-300' },
+      'খাবার ও মুদি': { btnActive: 'bg-amber-500 text-slate-950 border-2 border-amber-600 shadow-md ring-2 ring-amber-200', btnIdle: 'bg-amber-100 text-amber-950 border-2 border-amber-300 hover:bg-amber-200', badge: 'bg-amber-100 text-amber-950 border border-amber-300' },
+      'পোশাক ও ফ্যাশন': { btnActive: 'bg-rose-600 text-white border-2 border-rose-700 shadow-md ring-2 ring-rose-200', btnIdle: 'bg-rose-100 text-rose-950 border-2 border-rose-300 hover:bg-rose-200', badge: 'bg-rose-100 text-rose-950 border border-rose-300' },
+      'ঘর ও গৃহস্থালী': { btnActive: 'bg-sky-600 text-white border-2 border-sky-700 shadow-md ring-2 ring-sky-200', btnIdle: 'bg-sky-100 text-sky-950 border-2 border-sky-300 hover:bg-sky-200', badge: 'bg-sky-100 text-sky-950 border border-sky-300' },
+      'ইলেকট্রনিক্স ও গ্যাজেট': { btnActive: 'bg-violet-600 text-white border-2 border-violet-700 shadow-md ring-2 ring-violet-200', btnIdle: 'bg-violet-100 text-violet-950 border-2 border-violet-300 hover:bg-violet-200', badge: 'bg-violet-100 text-violet-950 border border-violet-300' }
     };
-
-    const CATEGORIES = ['খাবার ও মুদি', 'সব পণ্য', 'পোশাক ও ফ্যাশন', 'ঘর ও গৃহস্থালী', 'ইলেকট্রনিক্স ও গ্যাজেট'];
+    const CATEGORIES = ['সব পণ্য', 'খাবার ও মুদি', 'পোশাক ও ফ্যাশন', 'ঘর ও গৃহস্থালী', 'ইলেকট্রনিক্স ও গ্যাজেট'];
 
     const I18N = {
       bn: {
-        brandBadge: 'হাট',
-        brandTitle: 'জীবনের হাট',
-        brandSubtitle: 'খাঁটি পণ্য, আস্থার বাজার',
-        langBtnText: 'English',
-        cartBtnText: 'আমার কার্ট',
-        searchPlaceholder: 'পণ্য খুঁজুন (যেমন: মধু বা Honey, পেঁয়াজ বা Onion)...',
-        clearSearchBtn: 'ক্লিয়ার',
-        heroTitle: 'জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার। জীবনে নিশ্চিন্তে কেনাকাটা করুন।',
-        heroDesc: 'আমরা মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে সরবরাহ করি। ভালো পণ্য, ১০০% পিওর ও ১০০% হালাল পণ্যের নিশ্চয়তায় প্রতিদিন আপনার পাশে। ডেলিভারি চার্জ পণ্য ও ওজনভেদে কম-বেশি হতে পারে (ভিত্তি চার্জ: ঢাকায় ৳ ৮০, বাইরে ৳ ১৬০) | পেমেন্ট: <strong class="text-amber-300">01719326051</strong> | হেল্পলাইন: <strong class="text-amber-300">01811200048</strong>',
-        trait1: '✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে',
-        trait2: '✔ ১০০% পিওর ও ভালো পণ্য',
-        trait3: '✔ ১০০% হালাল পণ্য',
-        trait4: '✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা',
-        heroFoodBtn: '🍯 খাবার ও মুদি দেখুন',
-        heroCartBtn: '🛒 কার্ট চেক করুন',
-        bottomPolicyTitle: '📦 ডেলিভারি চার্জ ও নীতিমালা',
-        bottomPolicyBody: `
-          <p>• <strong>পণ্য ও ওজনভেদে ডেলিভারি চার্জ কম-বেশি হতে পারে:</strong> ভিত্তি ডেলিভারি চার্জ ঢাকার ভেতরে <strong>৳ ৮০</strong> এবং ঢাকার বাইরে <strong>৳ ১৬০</strong>। তবে পণ্যের ধরন, পরিমাণ ও ওজন (কেজি/গ্রাম/লিটার) ভেদে চার্জ কম বা বেশি হতে পারে।</p>
-          <p>• <strong>অটোমেটিক হিসাব:</strong> ১ কেজি/লিটার পর্যন্ত ভিত্তি চার্জ প্রযোজ্য; এর বেশি ওজন হলে প্রতি অতিরিক্ত কেজিতে ঢাকায় <strong>+৳ ২০</strong> এবং ঢাকার বাইরে <strong>+৳ ৩০</strong> অটো যোগ হয়। খুব হালকা/ছোট পণ্যে প্রয়োজন অনুযায়ী সমন্বয় হতে পারে।</p>
-          <p>• অর্ডার কনফার্ম করার আগে কাস্টমার ইচ্ছা করলে ডেলিভারি চার্জ ছাড়াও নিজের ইচ্ছামতো অতিরিক্ত টাকা অগ্রিম দিতে পারবেন এবং বাকি টাকা ডেলিভারিতে রাখতে পারবেন; বিকাশ/নগদ নম্বর: <strong>01719326051</strong>।</p>
-          <p>• মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে, ১০০% পিওর ও ১০০% হালাল পণ্যের নিশ্চয়তা। সহায়তা: <strong>01811200048</strong>।</p>
-        `,
-        officeSectionTitle: '🏢 অফিস ও ঠিকানা',
-        officeAddressText: 'প্রধান অফিস: নাটোর, বাংলাদেশ। সারাদেশে কুরিয়ার ও হোম ডেলিভারি সুবিধা রয়েছে।',
-        officeHoursText: 'গ্রাহক সেবা সময়: প্রতিদিন সকাল ৯টা – রাত ১০টা | হেল্পলাইন: 01811200048',
-        paymentSectionTitle: '💳 পেমেন্টের মাধ্যম',
-        paymentMethodsText: 'বিকাশ ও নগদ (Send Money / Payment): <strong>01719326051</strong>। অর্ডার কনফার্ম করার আগে ডেলিভারি চার্জ ছাড়াও নিজের ইচ্ছামতো যেকোনো পরিমাণ অগ্রিম টাকা দেওয়া যাবে।',
-        paymentHelplineText: 'পেমেন্ট বা TrxID সংক্রান্ত সহায়তা: 01811200048',
-        sellerTitle: '🛠️ দোকানদার মোড — নতুন পণ্য যোগ করুন',
-        sellerSubtitle: 'শুধু একটি নাম লিখলেই চলবে; যোগ করলে স্বয়ংক্রিয়ভাবে প্রোডাক্ট কার্ড ও ওজন/পরিমাণ অনুযায়ী ডেলিভারি হিসাব তৈরি হবে।',
-        codOn: 'COD: চালু (ON)',
-        codOff: 'COD: বন্ধ (OFF)',
-        resetDefaultProdBtn: '🔄 ডিফল্ট পণ্য রিসেট',
-        resetConfirmMsg: 'আপনি কি সব পণ্য ডিফল্ট তালিকায় রিসেট করতে চান?',
-        viewOrdersBtn: '📋 অর্ডার তালিকা দেখুন',
-        lockSellerBtn: 'লক করুন',
-        lblProdName: 'পণ্যের নাম *',
-        newProdNamePlaceholder: 'যেমন: সুন্দরবনের মধু বা পেঁয়াজ',
-        lblProdCategory: 'ক্যাটাগরি *',
-        lblProdPrice: 'পণ্যের মূল্য (৳) *',
-        newProdPricePlaceholder: 'যেমন: 650',
-        lblProdPackaging: 'প্যাকেজিং / পরিমাণ (ওজন)',
-        newProdPackagingPlaceholder: 'যেমন: ৫০০ গ্রাম / ১ কেজি / ৫ কেজি / ১ লিটার',
-        lblProdCustomDelivery: 'নির্দিষ্ট ডেলিভারি চার্জ (ঐচ্ছিক ৳)',
-        newProdCustomDeliveryPlaceholder: 'ফাঁকা রাখলে ওজন ও পরিমাণ অনুযায়ী অটো হবে',
-        lblProdDesc: 'পণ্যের সংক্ষিপ্ত বিবরণ',
-        newProdDescPlaceholder: 'যেমন: খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য',
-        lblProdImageFile: 'পণ্যের ছবি আপলোড করুন',
-        cancelAddProdBtn: 'বাতিল করুন',
-        addProdBtn: 'দোকানে যোগ করুন',
-        packagingPrefix: 'পরিমাণ',
-        weightPrefix: 'ওজন',
-        autoChargePrefix: 'অটো ডেলিভারি',
-        customChargePrefix: 'নির্দিষ্ট ডেলিভারি',
-        deleteBtn: 'ডিলিট',
-        addToCartBtn: 'কার্টে যোগ করুন',
-        addedToCartBtn: '✔ কার্টে যোগ হয়েছে',
-        noProducts: 'কোনো পণ্য পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।',
-        productCountSuffix: 'টি পণ্য',
-        searchResultPrefix: 'সার্চ ফলাফল',
-        zoneHeading: 'ডেলিভারি এলাকা নির্বাচন করুন (ওজন ও পণ্যভেদে অটো হিসাব):',
-        zoneInsideTitle: 'ঢাকার ভেতরে',
-        zoneInsideRate: 'ভিত্তি ৳ ৮০ (ওজনভেদে কম/বেশি)',
-        zoneOutsideTitle: 'ঢাকার বাইরে',
-        zoneOutsideRate: 'ভিত্তি ৳ ১৬০ (ওজনভেদে কম/বেশি)',
-        subtotalLabel: 'পণ্যের মূল্য:',
-        deliveryLabel: 'অটো ডেলিভারি চার্জ (ওজন/পণ্যভেদে):',
-        grandTotalLabel: 'সর্বমোট বিল:',
-        advancePaidSummaryLabel: 'কাস্টমার অগ্রিম দিচ্ছেন:',
-        codDueLabel: 'বাকি / ডেলিভারির সময় হাতে দেবেন:',
-        advanceAmountLabel: 'কাস্টমার ইচ্ছামতো কত টাকা অগ্রিম দিচ্ছেন (৳) *',
-        advanceHintBadge: 'ডেলিভারি চার্জ ছাড়াও বেশি দেওয়া যাবে',
-        advanceAmountPlaceholder: 'যেমন: 300 বা 500 (বাকি টাকা ডেলিভারিতে)',
-        presetDeliveryBtn: 'শুধু ডেলিভারি চার্জ',
-        presetHalfBtn: 'অর্ধেক বিল',
-        presetFullBtn: 'পূর্ণ বিল',
-        custNameLabel: 'আপনার নাম *',
-        custNamePlaceholder: 'মোঃ আশরাফুল আলম (জীবন)',
-        custPhoneLabel: 'মোবাইল নম্বর *',
-        custPhonePlaceholder: '01XXXXXXXXX',
-        custAddressLabel: 'সম্পূর্ণ ঠিকানা *',
-        custAddressPlaceholder: 'বাড়ি/হোল্ডিং, রোড, থানা, জেলা',
-        payMethodLabel: 'পেমেন্ট মাধ্যম',
-        bkashOption: 'বিকাশ (01719326051)',
-        nagadOption: 'নগদ (01719326051)',
-        payMethodBkashLabel: 'বিকাশ',
-        payMethodNagadLabel: 'নগদ',
-        trxIdLabel: 'পেমেন্ট TrxID *',
-        trxIdPlaceholder: 'যেমন: 9X7A6B5C',
-        emptyCart: 'আপনার কার্ট খালি আছে।',
-        cartAlertEmpty: 'আগে কার্টে অন্তত একটি পণ্য যোগ করুন।',
-        pinPrompt: 'দোকানদার মোড পিন দিন:',
-        wrongPin: 'ভুল পিন!',
-        pinBtn: '📌 পিন করে রাখুন',
-        unpinBtn: '📍 আনপিন করুন',
-        pinnedBadge: '📌 পিন করা',
-        trxVerifiedBadge: '✅ TrxID যাচাইকৃত',
-        trxUnverifiedBadge: '⏳ TrxID পেন্ডিং',
-        verifyTrxBtn: '✔ TrxID যাচাই করুন',
-        unverifyTrxBtn: '↩ যাচাই বাতিল',
-        cancelledBadge: '❌ বাতিলকৃত',
-        cancelOrderBtn: '❌ বাতিল করুন',
-        restoreOrderBtn: '↩ সক্রিয় করুন',
-        cancelOrderConfirm: 'আপনি কি এই অর্ডারটি বাতিল (Cancel) করতে চান?',
-        printReceiptBtn: 'প্রিন্ট করুন',
-        closeReceiptBtn: 'বন্ধ করুন',
-        ordersModalTitle: '📋 কাস্টমার অর্ডার তালিকা',
-        noOrders: 'এখনও কোনো অর্ডার জমা হয়নি।',
-        footerBrand: 'জীবনের হাট (Jiboner Hat)',
+        langBtnText: 'English', cartBtnText: 'আমার কার্ট', searchPlaceholder: 'পণ্য খুঁজুন (যেমন: মধু বা Honey, পেঁয়াজ বা Onion)...', clearSearchBtn: 'ক্লিয়ার',
+        bottomPolicyTitle: '📦 ডেলিভারি চার্জ ও নীতিমালা', officeSectionTitle: '🏢 অফিস ও ঠিকানা', officeAddressText: 'প্রধান অফিস: নাটোর, বাংলাদেশ। সারাদেশে কুরিয়ার ও হোম ডেলিভারি সুবিধা রয়েছে।',
+        officeHoursText: 'গ্রাহক সেবা সময়: প্রতিদিন সকাল ৯টা – রাত ১০টা | হেল্পলাইন: 01811200048', paymentSectionTitle: '💳 পেমেন্টের মাধ্যম',
+        paymentMethodsText: 'বিকাশ ও নগদ (Send Money / Payment): <strong>01719326051</strong>।', paymentHelplineText: 'পেমেন্ট বা TrxID সংক্রান্ত সহায়তা: 01811200048',
+        sellerTitle: '🛠️ দোকানদার মোড — নতুন পণ্য যোগ করুন', sellerSubtitle: 'নতুন পণ্য যোগ করলে সেটি সবার আগে (প্রথমে) দেখাবে এবং আগেরগুলো নিচে ক্রমানুসারে থাকবে।',
+        codOn: 'COD: চালু (ON)', codOff: 'COD: বন্ধ (OFF)', resetDefaultProdBtn: '🔄 ডিফল্ট পণ্য ফেরান', resetConfirmMsg: 'আপনি কি ডিফল্ট পণ্য তালিকা রিসেট করতে চান?',
+        viewOrdersBtn: '📋 অর্ডার তালিকা দেখুন', lockSellerBtn: 'লক করুন', lblProdName: 'পণ্যের নাম *', newProdNamePlaceholder: 'যেমন: সুন্দরবনের মধু বা পেঁয়াজ',
+        lblProdCategory: 'ক্যাটাগরি *', lblProdPrice: 'পণ্যের মূল্য (৳) *', newProdPricePlaceholder: 'যেমন: 650', lblProdPackaging: 'প্যাকেজিং / পরিমাণ (ওজন)',
+        newProdPackagingPlaceholder: 'যেমন: ৫০০ গ্রাম / ১.৫ কেজি / ৫ কেজি / ১ লিটার', lblProdCustomDelivery: 'নির্দিষ্ট ডেলিভারি চার্জ (ঐচ্ছিক ৳)',
+        newProdCustomDeliveryPlaceholder: 'ফাঁকা রাখলে ওজন ও পরিমাণ অনুযায়ী অটো হবে', lblProdDesc: 'পণ্যের সংক্ষিপ্ত বিবরণ', newProdDescPlaceholder: 'যেমন: খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য',
+        lblProdImageFile: 'পণ্যের ছবি আপলোড করুন', cancelAddProdBtn: 'বাতিল করুন', addProdBtn: 'দোকানে যোগ করুন', packagingPrefix: 'পরিমাণ', weightPrefix: 'ওজন',
+        autoChargePrefix: 'অটো ডেলিভারি', customChargePrefix: 'নির্দিষ্ট ডেলিভারি', deleteBtn: 'ডিলিট', addToCartBtn: 'কার্টে যোগ করুন', addedToCartBtn: '✔ কার্টে যোগ হয়েছে',
+        noProducts: 'কোনো পণ্য পাওয়া যায়নি।', productCountSuffix: 'টি পণ্য', searchResultPrefix: 'সার্চ ফলাফল', zoneHeading: 'ডেলিভারি এলাকা নির্বাচন করুন (ওজন ও পণ্যভেদে অটো হিসাব):',
+        zoneInsideTitle: 'ঢাকার ভেতরে', zoneInsideRate: 'ভিত্তি ৳ ৮০ (ওজনভেদে কম/বেশি)', zoneOutsideTitle: 'ঢাকার বাইরে', zoneOutsideRate: 'ভিত্তি ৳ ১৬০ (ওজনভেদে কম/বেশি)',
+        subtotalLabel: 'পণ্যের মূল্য:', deliveryLabel: 'অটো ডেলিভারি চার্জ (ওজন/পণ্যভেদে):', grandTotalLabel: 'সর্বমোট বিল:', advancePaidSummaryLabel: 'কাস্টমার অগ্রিম দিচ্ছেন:',
+        codDueLabel: 'বাকি / ডেলিভারির সময় হাতে দেবেন:', advanceAmountLabel: 'কাস্টমার ইচ্ছামতো কত টাকা অগ্রিম দিচ্ছেন (৳) *', advanceHintBadge: 'ডেলিভারি চার্জ ছাড়াও বেশি দেওয়া যাবে',
+        advanceAmountPlaceholder: 'যেমন: 300 বা 500 (বাকি টাকা ডেলিভারিতে)', presetDeliveryBtn: 'শুধু ডেলিভারি চার্জ', presetHalfBtn: 'অর্ধেক বিল', presetFullBtn: 'পূর্ণ বিল',
+        custNameLabel: 'আপনার নাম *', custNamePlaceholder: 'মোঃ আশরাফুল আলম (জীবন)', custPhoneLabel: 'মোবাইল নম্বর *', custPhonePlaceholder: '01XXXXXXXXX',
+        custAddressLabel: 'সম্পূর্ণ ঠিকানা *', custAddressPlaceholder: 'বাড়ি/হোল্ডিং, রোড, থানা, জেলা', payMethodLabel: 'পেমেন্ট মাধ্যম',
+        bkashOption: 'বিকাশ (01719326051)', nagadOption: 'নগদ (01719326051)', payMethodBkashLabel: 'বিকাশ', payMethodNagadLabel: 'নগদ',
+        trxIdLabel: 'পেমেন্ট TrxID *', trxIdPlaceholder: 'যেমন: 9X7A6B5C', emptyCart: 'আপনার কার্ট খালি আছে।', cartAlertEmpty: 'আগে কার্টে অন্তত একটি পণ্য যোগ করুন।',
+        pinPrompt: 'দোকানদার মোড পিন দিন:', wrongPin: 'ভুল পিন!', pinBtn: '📌 পিন করে রাখুন', unpinBtn: '📍 আনপিন করুন',
+        verifyTrxBtn: '✔ TrxID যাচাই করুন', unverifyTrxBtn: '↩ যাচাই বাতিল', cancelOrderBtn: '❌ বাতিল করুন', restoreOrderBtn: '↩ সক্রিয় করুন',
+        cancelOrderConfirm: 'আপনি কি এই অর্ডারটি বাতিল করতে চান?', printReceiptBtn: 'প্রিন্ট করুন', closeReceiptBtn: 'আপনার অর্ডার কনফার্ম হয়ে গেছে',
+        ordersModalTitle: '📋 কাস্টমার অর্ডার তালিকা', noOrders: 'এখনও কোনো অর্ডার জমা হয়নি।', footerBrand: 'জীবনের হাট (Jiboner Hat)',
         footerContact: 'অফিশিয়াল হেল্পলাইন: <strong class="text-amber-400">01811200048</strong> | বিকাশ/নগদ: <strong class="text-amber-400">01719326051</strong>',
-        sellerModeBtn: 'দোকানদার মোড (PIN)',
-        codDrawerTitle: '🛒 কার্ট ও ক্যাশ অন ডেলিভারি (COD)',
-        codDrawerSub: 'ডেলিভারি চার্জ ছাড়াও ইচ্ছামতো অগ্রিম দিয়ে অর্ডার ও প্রিন্ট করুন',
-        prepaidDrawerTitle: '🛒 কার্ট ও চেকআউট (অগ্রিম পেমেন্ট)',
-        prepaidDrawerSub: 'ক্যাশ অন ডেলিভারি বর্তমানে বন্ধ — ইচ্ছামতো অগ্রিম দিয়ে অর্ডার করুন',
-        codConfirmBtn: 'ক্যাশ অন ডেলিভারি অর্ডার কনফার্ম ও প্রিন্ট করুন',
-        prepaidConfirmBtn: 'অর্ডার কনফার্ম ও প্রিন্ট করুন'
+        sellerModeBtn: 'দোকানদার মোড (PIN)', codDrawerTitle: '🛒 কার্ট ও ক্যাশ অন ডেলিভারি (COD)', codDrawerSub: 'ডেলিভারি চার্জ ছাড়াও ইচ্ছামতো অগ্রিম দিয়ে অর্ডার ও প্রিন্ট করুন',
+        prepaidDrawerTitle: '🛒 কার্ট ও চেকআউট (অগ্রিম পেমেন্ট)', prepaidDrawerSub: 'ক্যাশ অন ডেলিভারি বর্তমানে বন্ধ — ইচ্ছামতো অগ্রিম দিয়ে অর্ডার করুন',
+        codConfirmBtn: 'ক্যাশ অন ডেলিভারি অর্ডার কনফার্ম ও প্রিন্ট করুন', prepaidConfirmBtn: 'অর্ডার কনফার্ম ও প্রিন্ট করুন'
       },
       en: {
-        brandBadge: 'HAT',
-        brandTitle: 'Jiboner Hat',
-        brandSubtitle: 'Pure Products, Trusted Market',
-        langBtnText: 'বাংলা',
-        cartBtnText: 'My Cart',
-        searchPlaceholder: 'Search products (e.g., Honey, Onion, Mustard Oil, Rice)...',
-        clearSearchBtn: 'Clear',
-        heroTitle: 'Jiboner Hat — Pure Products, Trusted Market. Shop with peace of mind in life.',
-        heroDesc: 'We provide quality varied products at fair prices. Good quality, 100% pure and 100% Halal products you can trust. Delivery charge may vary by product & weight (Base: ৳80 Inside Dhaka, ৳160 Outside Dhaka) | Payment: <strong class="text-amber-300">01719326051</strong> | Helpline: <strong class="text-amber-300">01811200048</strong>',
-        trait1: '✔ Quality varied products at fair prices',
-        trait2: '✔ 100% Pure & good quality products',
-        trait3: '✔ 100% Halal products',
-        trait4: '✔ Reliable delivery & customer care',
-        heroFoodBtn: '🍯 View Food & Grocery',
-        heroCartBtn: '🛒 Check Cart',
-        bottomPolicyTitle: '📦 Delivery Charge & Policy',
-        bottomPolicyBody: `
-          <p>• <strong>Delivery charge may vary by product & weight:</strong> Base delivery charge is <strong>৳80</strong> Inside Dhaka and <strong>৳160</strong> Outside Dhaka, but charges may be lower or higher depending on product type, quantity, and weight (kg/g/L).</p>
-          <p>• <strong>Automatic calculation:</strong> Up to 1 kg/L uses base charge; above 1 kg, <strong>+৳20/kg</strong> Inside Dhaka and <strong>+৳30/kg</strong> Outside Dhaka is added automatically. Very light/small items may be adjusted accordingly.</p>
-          <p>• Before confirming an order, customers can optionally pay extra advance money beyond the delivery charge as desired and keep the remaining due for delivery; bKash/Nagad: <strong>01719326051</strong>.</p>
-          <p>• Quality varied products at fair prices, 100% pure & 100% Halal assurance. Support: <strong>01811200048</strong>.</p>
-        `,
-        officeSectionTitle: '🏢 Office & Address',
-        officeAddressText: 'Main Office: Natore, Bangladesh. Courier and home delivery available nationwide.',
-        officeHoursText: 'Customer Care Hours: Daily 9:00 AM – 10:00 PM | Helpline: 01811200048',
-        paymentSectionTitle: '💳 Payment Methods',
-        paymentMethodsText: 'bKash & Nagad (Send Money / Payment): <strong>01719326051</strong>. Enter any custom advance amount (including extra beyond delivery charge) before confirming.',
-        paymentHelplineText: 'Payment or TrxID Support: 01811200048',
-        sellerTitle: '🛠️ Seller Mode — Add New Product',
-        sellerSubtitle: 'Writing just one product name is enough; adding automatically generates a product card & weight/quantity delivery calculation.',
-        codOn: 'COD: ON',
-        codOff: 'COD: OFF',
-        resetDefaultProdBtn: '🔄 Reset Default Products',
-        resetConfirmMsg: 'Reset all products back to the default list?',
-        viewOrdersBtn: '📋 View Orders',
-        lockSellerBtn: 'Lock',
-        lblProdName: 'Product Name *',
-        newProdNamePlaceholder: 'e.g., Sundarbans Honey or Onion',
-        lblProdCategory: 'Category *',
-        lblProdPrice: 'Price (৳) *',
-        newProdPricePlaceholder: 'e.g., 650',
-        lblProdPackaging: 'Packaging / Quantity (Weight)',
-        newProdPackagingPlaceholder: 'e.g., 500g / 1kg / 5kg / 1L',
-        lblProdCustomDelivery: 'Fixed Delivery Charge (Optional ৳)',
-        newProdCustomDeliveryPlaceholder: 'Leave blank for auto weight/quantity charge',
-        lblProdDesc: 'Short Description',
-        newProdDescPlaceholder: 'e.g., Pure, quality & 100% Halal product',
-        lblProdImageFile: 'Upload Product Image',
-        cancelAddProdBtn: 'Cancel',
-        addProdBtn: 'Add to Store',
-        packagingPrefix: 'Qty',
-        weightPrefix: 'Weight',
-        autoChargePrefix: 'Auto Delivery',
-        customChargePrefix: 'Fixed Delivery',
-        deleteBtn: 'Delete',
-        addToCartBtn: 'Add to Cart',
-        addedToCartBtn: '✔ Added to Cart',
-        noProducts: 'No products found. Try another search term.',
-        productCountSuffix: 'items',
-        searchResultPrefix: 'Search Results',
-        zoneHeading: 'Select Delivery Zone (Auto calculated by product & weight):',
-        zoneInsideTitle: 'Inside Dhaka',
-        zoneInsideRate: 'Base ৳80 (Varies by weight)',
-        zoneOutsideTitle: 'Outside Dhaka',
-        zoneOutsideRate: 'Base ৳160 (Varies by weight)',
-        subtotalLabel: 'Product Price:',
-        deliveryLabel: 'Auto Delivery Charge (By product/weight):',
-        grandTotalLabel: 'Grand Total:',
-        advancePaidSummaryLabel: 'Customer Advance Paying:',
-        codDueLabel: 'Remaining / Due on Delivery:',
-        advanceAmountLabel: 'Custom Advance Amount Paying (৳) *',
-        advanceHintBadge: 'Can pay extra beyond delivery charge',
-        advanceAmountPlaceholder: 'e.g., 300 or 500 (rest due on delivery)',
-        presetDeliveryBtn: 'Delivery Charge Only',
-        presetHalfBtn: 'Half Bill',
-        presetFullBtn: 'Full Bill',
-        custNameLabel: 'Your Name *',
-        custNamePlaceholder: 'e.g., Ashraful Alam (Jibon)',
-        custPhoneLabel: 'Mobile Number *',
-        custPhonePlaceholder: '01XXXXXXXXX',
-        custAddressLabel: 'Full Address *',
-        custAddressPlaceholder: 'House/Holding, Road, Thana, District',
-        payMethodLabel: 'Payment Method',
-        bkashOption: 'bKash (01719326051)',
-        nagadOption: 'Nagad (01719326051)',
-        payMethodBkashLabel: 'bKash',
-        payMethodNagadLabel: 'Nagad',
-        trxIdLabel: 'Payment TrxID *',
-        trxIdPlaceholder: 'e.g., 9X7A6B5C',
-        emptyCart: 'Your cart is empty.',
-        cartAlertEmpty: 'Please add at least one product to the cart first.',
-        pinPrompt: 'Enter Seller Mode PIN:',
-        wrongPin: 'Incorrect PIN!',
-        pinBtn: '📌 Pin Order',
-        unpinBtn: '📍 Unpin Order',
-        pinnedBadge: '📌 Pinned',
-        trxVerifiedBadge: '✅ TrxID Verified',
-        trxUnverifiedBadge: '⏳ TrxID Pending',
-        verifyTrxBtn: '✔ Verify TrxID',
-        unverifyTrxBtn: '↩ Unverify',
-        cancelledBadge: '❌ Cancelled',
-        cancelOrderBtn: '❌ Cancel',
-        restoreOrderBtn: '↩ Restore',
-        cancelOrderConfirm: 'Are you sure you want to cancel this order?',
-        printReceiptBtn: 'Print',
-        closeReceiptBtn: 'Close',
-        ordersModalTitle: '📋 Customer Orders List',
-        noOrders: 'No orders placed yet.',
-        footerBrand: 'Jiboner Hat (জীবনের হাট)',
-        footerContact: 'Official Helpline: <strong class="text-amber-400">01811200048</strong> | bKash/Nagad: <strong class="text-amber-400">01719326051</strong>',
-        sellerModeBtn: 'Seller Mode (PIN)',
-        codDrawerTitle: '🛒 Cart & Cash on Delivery (COD)',
-        codDrawerSub: 'Pay custom advance (even extra beyond delivery) & print order',
-        prepaidDrawerTitle: '🛒 Cart & Checkout (Advance Payment)',
-        prepaidDrawerSub: 'Cash on Delivery is currently OFF — pay custom advance & print',
-        codConfirmBtn: 'Confirm & Print Cash on Delivery Order',
-        prepaidConfirmBtn: 'Confirm & Print Order'
+        langBtnText: 'বাংলা', cartBtnText: 'My Cart', searchPlaceholder: 'Search products...', clearSearchBtn: 'Clear',
+        bottomPolicyTitle: '📦 Delivery Charge & Policy', officeSectionTitle: '🏢 Office & Address', officeAddressText: 'Main Office: Natore, Bangladesh.',
+        officeHoursText: 'Helpline: 01811200048', paymentSectionTitle: '💳 Payment Methods', paymentMethodsText: 'bKash & Nagad: <strong>01719326051</strong>.',
+        paymentHelplineText: 'Support: 01811200048', sellerTitle: '🛠️ Seller Mode — Add New Product', sellerSubtitle: 'Newly added products appear first at the top.',
+        codOn: 'COD: ON', codOff: 'COD: OFF', resetDefaultProdBtn: '🔄 Restore Default Products', resetConfirmMsg: 'Reset to default product list?',
+        viewOrdersBtn: '📋 View Orders', lockSellerBtn: 'Lock', lblProdName: 'Product Name *', newProdNamePlaceholder: 'e.g., Honey',
+        lblProdCategory: 'Category *', lblProdPrice: 'Price (৳) *', newProdPricePlaceholder: 'e.g., 650', lblProdPackaging: 'Packaging / Weight',
+        newProdPackagingPlaceholder: 'e.g., 500g / 1kg', lblProdCustomDelivery: 'Fixed Delivery Charge (৳)', newProdCustomDeliveryPlaceholder: 'Optional',
+        lblProdDesc: 'Description', newProdDescPlaceholder: 'Optional', lblProdImageFile: 'Upload Image', cancelAddProdBtn: 'Cancel', addProdBtn: 'Add to Store',
+        packagingPrefix: 'Qty', weightPrefix: 'Weight', autoChargePrefix: 'Auto Delivery', customChargePrefix: 'Fixed Delivery', deleteBtn: 'Delete',
+        addToCartBtn: 'Add to Cart', addedToCartBtn: '✔ Added to Cart', noProducts: 'No products found.', productCountSuffix: 'items',
+        searchResultPrefix: 'Search Results', zoneHeading: 'Select Delivery Zone:', zoneInsideTitle: 'Inside Dhaka', zoneInsideRate: 'Base ৳80',
+        zoneOutsideTitle: 'Outside Dhaka', zoneOutsideRate: 'Base ৳160', subtotalLabel: 'Subtotal:', deliveryLabel: 'Delivery Charge:',
+        grandTotalLabel: 'Grand Total:', advancePaidSummaryLabel: 'Advance Paying:', codDueLabel: 'Due on Delivery:', advanceAmountLabel: 'Advance Amount (৳) *',
+        advanceHintBadge: 'Custom advance allowed', advanceAmountPlaceholder: 'e.g., 300', presetDeliveryBtn: 'Delivery Only', presetHalfBtn: 'Half Bill',
+        presetFullBtn: 'Full Bill', custNameLabel: 'Your Name *', custNamePlaceholder: 'Name', custPhoneLabel: 'Mobile *', custPhonePlaceholder: '01XXXXXXXXX',
+        custAddressLabel: 'Address *', custAddressPlaceholder: 'Full Address', payMethodLabel: 'Payment Method', bkashOption: 'bKash (01719326051)',
+        nagadOption: 'Nagad (01719326051)', payMethodBkashLabel: 'bKash', payMethodNagadLabel: 'Nagad', trxIdLabel: 'TrxID *', trxIdPlaceholder: 'e.g., 9X7A6B5C',
+        emptyCart: 'Cart is empty.', cartAlertEmpty: 'Add a product first.', pinPrompt: 'Enter Seller PIN:', wrongPin: 'Incorrect PIN!',
+        pinBtn: '📌 Pin', unpinBtn: '📍 Unpin', verifyTrxBtn: '✔ Verify', unverifyTrxBtn: '↩ Unverify', cancelOrderBtn: '❌ Cancel', restoreOrderBtn: '↩ Restore',
+        cancelOrderConfirm: 'Cancel this order?', printReceiptBtn: 'Print', closeReceiptBtn: 'আপনার অর্ডার কনফার্ম হয়ে গেছে',
+        ordersModalTitle: '📋 Orders List', noOrders: 'No orders yet.', footerBrand: 'Jiboner Hat (জীবনের হাট)',
+        footerContact: 'Helpline: <strong class="text-amber-400">01811200048</strong>', sellerModeBtn: 'Seller Mode (PIN)',
+        codDrawerTitle: '🛒 Cart & COD', codDrawerSub: 'Pay advance & confirm', prepaidDrawerTitle: '🛒 Cart & Checkout',
+        prepaidDrawerSub: 'Advance payment required', codConfirmBtn: 'Confirm & Print Order', prepaidConfirmBtn: 'Confirm & Print Order'
       }
     };
 
-    let lang = 'bn';
-    let activeCategory = 'খাবার ও মুদি';
-    let searchQuery = '';
-    let deliveryZone = 'inside';
-    let codEnabled = true;
-    let activeReceiptOrderCode = null;
-    let uploadedProductImageData = '';
-    let selectedProductImageFile = null;
-    let customAdvanceInputValue = null;
-    let recentlyAddedProductId = null;
-    let recentlyAddedTimer = null;
-    let cart = [];
-    let products = [];
+    let lang = 'bn', activeCategory = 'সব পণ্য', searchQuery = '', deliveryZone = 'inside', codEnabled = true;
+    let activeReceiptOrderCode = null, uploadedProductImageData = '', selectedProductImageFile = null;
+    let customAdvanceInputValue = null, recentlyAddedProductId = null, recentlyAddedTimer = null;
+    let cart = [], products = [];
 
-    function t(key) {
-      return I18N[lang][key] ?? I18N.bn[key] ?? '';
-    }
-
-    function normalizeDigits(str) {
-      const bnDigits = '০১২৩৪৫৬৭৮৯';
-      return String(str || '').replace(/[০-৯]/g, d => String(bnDigits.indexOf(d)));
-    }
-
-    function formatMoney(amount) {
-      const num = Math.round(Number(amount || 0));
-      return lang === 'bn' ? `৳ ${num.toLocaleString('bn-BD')}` : `৳${num.toLocaleString('en-US')}`;
-    }
-
-    function getCategoryDisplayName(catKey) {
-      return CATEGORY_LABELS[catKey] ? CATEGORY_LABELS[catKey][lang] : catKey;
-    }
-
-    function getProductTitleByLang(prod) {
-      if (!prod) return '';
-      const raw = lang === 'en'
-        ? (prod.name_en || prod.name_bn || '')
-        : (prod.name_bn || prod.name_en || '');
-      return translateSmartText(raw, lang);
-    }
-
-    function getProductDescByLang(prod) {
-      if (!prod) return '';
-      const raw = lang === 'en'
-        ? (prod.description_en || prod.description_bn || prod.description || '')
-        : (prod.description_bn || prod.description_en || prod.description || '');
-      return translateSmartText(raw, lang);
-    }
-
+    function t(key) { return I18N[lang][key] ?? I18N.bn[key] ?? ''; }
+    function normalizeDigits(str) { const bnDigits = '০১২৩৪৫৬৭৮৯'; return String(str || '').replace(/[০-৯]/g, d => String(bnDigits.indexOf(d))); }
+    function formatMoney(amount) { const num = Math.round(Number(amount || 0)); return lang === 'bn' ? `৳ ${num.toLocaleString('bn-BD')}` : `৳${num.toLocaleString('en-US')}`; }
+    function getCategoryDisplayName(catKey) { return CATEGORY_LABELS[catKey] ? CATEGORY_LABELS[catKey][lang] : catKey; }
+    function getCategoryStyle(catKey) { return CATEGORY_STYLES[catKey] || { btnActive: 'bg-emerald-700 text-white', btnIdle: 'bg-white text-slate-800', badge: 'bg-slate-100 text-slate-800' }; }
+    function getProductTitleByLang(prod) { return translateSmartText(lang === 'en' ? (prod.name_en || prod.name_bn || '') : (prod.name_bn || prod.name_en || ''), lang); }
+    function getProductDescByLang(prod) { return translateSmartText(lang === 'en' ? (prod.description_en || prod.description_bn || '') : (prod.description_bn || prod.description_en || ''), lang); }
     function getProductPackagingByLang(prod) {
-      if (!prod) return '';
-      if (lang === 'en') {
-        if (prod.packaging_en) return translateSmartText(prod.packaging_en, 'en');
-        const raw = String(prod.packaging_bn || prod.packaging || prod.unit_label || '').trim();
-        if (PACKAGING_EN_MAP[raw]) return PACKAGING_EN_MAP[raw];
-        return buildBilingualPackagingPair(raw).en;
-      }
-      if (prod.packaging_bn) return translateSmartText(prod.packaging_bn, 'bn');
-      const raw = String(prod.packaging_en || prod.packaging || prod.unit_label || '').trim();
-      const lower = raw.toLowerCase();
-      if (PACKAGING_BN_MAP[lower]) return PACKAGING_BN_MAP[lower];
-      return buildBilingualPackagingPair(raw).bn;
+      if (lang === 'en') return prod.packaging_en ? translateSmartText(prod.packaging_en, 'en') : (PACKAGING_EN_MAP[String(prod.packaging_bn || '').trim()] || buildBilingualPackagingPair(prod.packaging_bn || '').en);
+      return prod.packaging_bn ? translateSmartText(prod.packaging_bn, 'bn') : (PACKAGING_BN_MAP[String(prod.packaging_en || '').toLowerCase()] || buildBilingualPackagingPair(prod.packaging_en || '').bn);
     }
-
-    function getPaymentMethodLabel(method) {
-      const m = String(method || '').toLowerCase();
-      if (m.includes('nagad') || m.includes('নগদ')) {
-        return t('payMethodNagadLabel');
-      }
-      return t('payMethodBkashLabel');
-    }
+    function getPaymentMethodLabel(method) { return (String(method || '').toLowerCase().includes('nagad') || String(method || '').includes('নগদ')) ? t('payMethodNagadLabel') : t('payMethodBkashLabel'); }
 
     function parseWeightStringToKg(input) {
       const raw = normalizeDigits(String(input || '')).trim().toLowerCase();
       if (!raw) return 0;
-
-      if (/দেড়/.test(raw) && /(কেজি|kg|কিলো|লিটার|l)/.test(raw)) return 1.5;
-      if (/আধা/.test(raw) && /(কেজি|kg|কিলো|লিটার|l)/.test(raw)) return 0.5;
-
+      if (/(দেড়|দেড়)/.test(raw) && /(কেজি|kg|কিলো|লিটার|l)/.test(raw)) return 1.5;
       const kgMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:কেজি|kg|kgs|কিলো)/);
       if (kgMatch) return parseFloat(kgMatch[1]) || 0;
-
       const gramMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:গ্রাম|gm|grams|gram)\b/) || raw.match(/(\d+(?:\.\d+)?)\s*g\b/);
       if (gramMatch) return (parseFloat(gramMatch[1]) || 0) / 1000;
-
       const literMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:লিটার|liter|litre|liters|litres)\b/) || raw.match(/(\d+(?:\.\d+)?)\s*l\b/);
       if (literMatch) return parseFloat(literMatch[1]) || 0;
-
-      const mlMatch = raw.match(/(\d+(?:\.\d+)?)\s*(?:মিলি|ml)\b/);
-      if (mlMatch) return (parseFloat(mlMatch[1]) || 0) / 1000;
-
       return 0;
     }
 
     function inferUnitWeightKg(product) {
       if (!product) return 0;
-
-      const packSource = String(product.packaging_bn || product.packaging_en || product.packaging || product.unit_label || '').trim();
-      if (packSource) {
-        const parsedPack = parseWeightStringToKg(packSource);
-        if (parsedPack > 0) return parsedPack;
-      }
-
-      if (typeof product.weightKg === 'number' && !Number.isNaN(product.weightKg) && product.weightKg > 0) {
-        return product.weightKg;
-      }
-
-      const rawText = `${product.name_bn || ''} ${product.name_en || ''}`;
-      const parsedName = parseWeightStringToKg(rawText);
-      if (parsedName > 0) return parsedName;
-
-      return 0;
+      const packSource = String(product.packaging_bn || product.packaging_en || product.unit_label || '').trim();
+      if (packSource) { const p = parseWeightStringToKg(packSource); if (p > 0) return p; }
+      if (typeof product.weightKg === 'number' && product.weightKg > 0) return product.weightKg;
+      return parseWeightStringToKg(`${product.name_bn || ''} ${product.name_en || ''}`);
     }
 
     function formatExactWeightDisplay(product, unitWt) {
       const langPack = getProductPackagingByLang(product);
-      if (langPack) {
-        return langPack;
-      }
-
-      const customText = String(
-        product.unit_label ||
-        product.packaging_bn ||
-        product.packaging_en ||
-        product.packaging ||
-        ''
-      ).trim();
-
-      if (customText) {
-        return translateSmartText(customText, lang);
-      }
-
-      if (unitWt > 0) {
-        if (unitWt < 1) {
-          const grams = Math.round(unitWt * 1000);
-          return lang === 'bn' ? `${toBanglaDigitsStr(grams)} গ্রাম` : `${grams}g`;
-        }
-        return lang === 'bn' ? `${toBanglaDigitsStr(unitWt)} কেজি` : `${unitWt}kg`;
-      }
-
+      if (langPack) return langPack;
+      if (unitWt > 0) return unitWt < 1 ? `${Math.round(unitWt * 1000)}g` : `${unitWt}kg`;
       return lang === 'bn' ? 'নির্ধারিত নয়' : 'Not set';
     }
 
     function calculateAutoDeliveryDetails(cartItems, zone) {
       const baseCharge = zone === 'outside' ? 160 : 80;
       const perExtraKgCharge = zone === 'outside' ? 30 : 20;
-
-      if (!Array.isArray(cartItems) || cartItems.length === 0) {
-        return {
-          totalCharge: baseCharge,
-          totalWeightKg: 0,
-          extraKg: 0,
-          baseCharge,
-          perExtraKgCharge
-        };
-      }
-
-      let totalWeightKg = 0;
-      let fixedDeliverySum = 0;
-      let hasFixedCharge = false;
-
+      if (!Array.isArray(cartItems) || cartItems.length === 0) return { totalCharge: baseCharge, totalWeightKg: 0, extraKg: 0, baseCharge, perExtraKgCharge };
+      let totalWeightKg = 0, fixedDeliverySum = 0, hasFixedCharge = false;
       for (const item of cartItems) {
         const qty = Number(item.qty || 1);
-        if (typeof item.customDeliveryCharge === 'number' && !Number.isNaN(item.customDeliveryCharge) && item.customDeliveryCharge > 0) {
-          fixedDeliverySum += item.customDeliveryCharge * qty;
-          hasFixedCharge = true;
-        } else {
-          totalWeightKg += inferUnitWeightKg(item) * qty;
-        }
+        if (typeof item.customDeliveryCharge === 'number' && item.customDeliveryCharge > 0) { fixedDeliverySum += item.customDeliveryCharge * qty; hasFixedCharge = true; }
+        else totalWeightKg += inferUnitWeightKg(item) * qty;
       }
-
       const roundedWeight = Number(totalWeightKg.toFixed(2));
       const extraKg = roundedWeight > 1 ? Math.ceil(roundedWeight - 1) : 0;
-      const weightBasedCharge = baseCharge + (extraKg * perExtraKgCharge);
-      const totalCharge = hasFixedCharge ? (fixedDeliverySum + (extraKg * perExtraKgCharge)) : weightBasedCharge;
-
-      return {
-        totalCharge,
-        totalWeightKg: roundedWeight,
-        extraKg,
-        baseCharge,
-        perExtraKgCharge
-      };
+      const totalCharge = hasFixedCharge ? (fixedDeliverySum + extraKg * perExtraKgCharge) : (baseCharge + extraKg * perExtraKgCharge);
+      return { totalCharge, totalWeightKg: roundedWeight, extraKg, baseCharge, perExtraKgCharge };
     }
 
-    function getDefaultAdvanceAmount(deliveryCharge, grandTotal) {
-      if (cart.length === 0) return 0;
-      return codEnabled ? deliveryCharge : grandTotal;
-    }
-
+    function getDefaultAdvanceAmount(deliveryCharge, grandTotal) { return cart.length === 0 ? 0 : (codEnabled ? deliveryCharge : grandTotal); }
     function getCurrentAdvanceAmount(deliveryCharge, grandTotal) {
       if (cart.length === 0) return 0;
-      if (customAdvanceInputValue !== null && !Number.isNaN(customAdvanceInputValue)) {
-        return Math.max(0, Math.min(grandTotal, customAdvanceInputValue));
-      }
+      if (customAdvanceInputValue !== null && !Number.isNaN(customAdvanceInputValue)) return Math.max(0, Math.min(grandTotal, customAdvanceInputValue));
       return getDefaultAdvanceAmount(deliveryCharge, grandTotal);
     }
 
     function setQuickAdvancePreset(preset) {
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const delivery = getDeliveryCharge();
-      const grandTotal = subtotal + delivery;
+      const grandTotal = subtotal + getDeliveryCharge();
       if (cart.length === 0) return;
-
-      if (preset === 'delivery') {
-        customAdvanceInputValue = Math.min(grandTotal, delivery);
-      } else if (preset === 'half') {
-        customAdvanceInputValue = Math.round(grandTotal / 2);
-      } else if (preset === 'full') {
-        customAdvanceInputValue = grandTotal;
-      }
+      if (preset === 'delivery') customAdvanceInputValue = Math.min(grandTotal, getDeliveryCharge());
+      else if (preset === 'half') customAdvanceInputValue = Math.round(grandTotal / 2);
+      else if (preset === 'full') customAdvanceInputValue = grandTotal;
       updateAdvanceAndDueDisplay(true);
     }
 
     function handleAdvanceAmountInput() {
       const raw = normalizeDigits(document.getElementById('advanceAmountInput').value.trim());
-      if (raw === '') {
-        customAdvanceInputValue = 0;
-      } else {
-        const parsed = parseFloat(raw);
-        customAdvanceInputValue = Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
-      }
+      customAdvanceInputValue = raw === '' ? 0 : Math.max(0, parseFloat(raw) || 0);
       updateAdvanceAndDueDisplay(false);
     }
 
     function updateAdvanceAndDueDisplay(syncInputValue = true) {
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const delivery = getDeliveryCharge();
-      const grandTotal = subtotal + delivery;
-      const advancePaid = getCurrentAdvanceAmount(delivery, grandTotal);
-      const dueAmount = Math.max(0, grandTotal - advancePaid);
-
+      const grandTotal = subtotal + getDeliveryCharge();
+      const advancePaid = getCurrentAdvanceAmount(getDeliveryCharge(), grandTotal);
       const advInput = document.getElementById('advanceAmountInput');
-      if (advInput && syncInputValue) {
-        advInput.value = cart.length === 0 ? 0 : Math.round(advancePaid);
-      }
-
+      if (advInput && syncInputValue) advInput.value = cart.length === 0 ? 0 : Math.round(advancePaid);
       document.getElementById('advancePaidSummaryText').textContent = formatMoney(advancePaid);
-      document.getElementById('codDueText').textContent = formatMoney(dueAmount);
+      document.getElementById('codDueText').textContent = formatMoney(Math.max(0, grandTotal - advancePaid));
     }
 
     function applyLanguageToPage() {
       const shopContent = getShopContent();
       document.documentElement.lang = lang;
       document.title = lang === 'bn' ? 'জীবনের হাট | Jiboner Hat' : 'Jiboner Hat | জীবনের হাট';
-
-      const logoAlt = lang === 'bn' ? 'জীবনের হাট লোগো' : 'Jiboner Hat Logo';
-      const fallbackBadge = t('brandBadge');
-      document.getElementById('brandBadge').innerHTML = `<img src="./jiboner-hat-logo.svg" alt="${logoAlt}" class="w-full h-full object-contain" onerror="this.style.display='none'; if (this.parentElement) this.parentElement.textContent='${fallbackBadge}';" />`;
-      document.getElementById('brandTitle').textContent = t('brandTitle');
-      document.getElementById('brandSubtitle').textContent = t('brandSubtitle');
+      renderBrandLogo();
       document.getElementById('langBtnText').textContent = t('langBtnText');
       document.getElementById('cartBtnText').textContent = t('cartBtnText');
       document.getElementById('searchInput').placeholder = t('searchPlaceholder');
       document.getElementById('clearSearchBtn').textContent = t('clearSearchBtn');
+
+      const badgeEl = document.getElementById('heroBadge');
+      const badgeText = lang === 'bn' ? shopContent.heroBadgeBn : translateSmartText(shopContent.heroBadgeBn, 'en');
+      badgeEl.textContent = badgeText;
+      badgeEl.classList.toggle('hidden', badgeText.trim() === '');
+
       document.getElementById('heroTitle').textContent = lang === 'bn' ? shopContent.heroTitleBn : translateSmartText(shopContent.heroTitleBn, 'en');
       document.getElementById('heroDesc').innerHTML = lang === 'bn' ? shopContent.heroDescBn : translateSmartText(shopContent.heroDescBn, 'en');
-      document.getElementById('trait1').textContent = t('trait1');
-      document.getElementById('trait2').textContent = t('trait2');
-      document.getElementById('trait3').textContent = t('trait3');
-      document.getElementById('trait4').textContent = t('trait4');
-      document.getElementById('heroFoodBtn').textContent = t('heroFoodBtn');
-      document.getElementById('heroCartBtn').textContent = t('heroCartBtn');
+
+      ['trait1', 'trait2', 'trait3', 'trait4'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        const txt = lang === 'bn' ? (shopContent.traitsBn[idx] ?? '') : translateSmartText(shopContent.traitsBn[idx] ?? '', 'en');
+        el.textContent = txt;
+        el.classList.toggle('hidden', txt.trim() === '');
+      });
 
       document.getElementById('bottomPolicyTitle').textContent = t('bottomPolicyTitle');
-      document.getElementById('bottomPolicyBody').innerHTML = shopContent.policyPointsBn
-        .map(pt => `<p>• ${lang === 'bn' ? pt : translateSmartText(pt, 'en')}</p>`)
-        .join('');
-
+      document.getElementById('bottomPolicyBody').innerHTML = shopContent.policyPointsBn.map(pt => `<p>• ${lang === 'bn' ? pt : translateSmartText(pt, 'en')}</p>`).join('');
       document.getElementById('officeSectionTitle').textContent = t('officeSectionTitle');
       document.getElementById('officeAddressText').innerHTML = t('officeAddressText');
       document.getElementById('officeHoursText').innerHTML = t('officeHoursText');
-
       document.getElementById('paymentSectionTitle').textContent = t('paymentSectionTitle');
       document.getElementById('paymentMethodsText').innerHTML = t('paymentMethodsText');
       document.getElementById('paymentHelplineText').innerHTML = t('paymentHelplineText');
@@ -1807,7 +1175,6 @@
       document.getElementById('resetDefaultProdBtn').textContent = t('resetDefaultProdBtn');
       document.getElementById('viewOrdersBtn').textContent = t('viewOrdersBtn');
       document.getElementById('lockSellerBtn').textContent = t('lockSellerBtn');
-
       document.getElementById('lblProdName').textContent = t('lblProdName');
       document.getElementById('newProdName').placeholder = t('newProdNamePlaceholder');
       document.getElementById('lblProdCategory').textContent = t('lblProdCategory');
@@ -1822,11 +1189,7 @@
       document.getElementById('lblProdImageFile').textContent = t('lblProdImageFile');
       document.getElementById('cancelAddProdBtn').textContent = t('cancelAddProdBtn');
       document.getElementById('addProdBtn').textContent = t('addProdBtn');
-
-      const catSelect = document.getElementById('newProdCategory');
-      Array.from(catSelect.options).forEach(opt => {
-        opt.textContent = getCategoryDisplayName(opt.value);
-      });
+      Array.from(document.getElementById('newProdCategory').options).forEach(opt => { opt.textContent = getCategoryDisplayName(opt.value); });
 
       document.getElementById('zoneHeading').textContent = t('zoneHeading');
       document.getElementById('zoneInsideTitle').textContent = t('zoneInsideTitle');
@@ -1844,7 +1207,6 @@
       document.getElementById('presetDeliveryBtn').textContent = t('presetDeliveryBtn');
       document.getElementById('presetHalfBtn').textContent = t('presetHalfBtn');
       document.getElementById('presetFullBtn').textContent = t('presetFullBtn');
-
       document.getElementById('custNameLabel').textContent = t('custNameLabel');
       document.getElementById('custName').placeholder = t('custNamePlaceholder');
       document.getElementById('custPhoneLabel').textContent = t('custPhoneLabel');
@@ -1852,35 +1214,20 @@
       document.getElementById('custAddressLabel').textContent = t('custAddressLabel');
       document.getElementById('custAddress').placeholder = t('custAddressPlaceholder');
       document.getElementById('payMethodLabel').textContent = t('payMethodLabel');
-
       const paySelect = document.getElementById('payMethod');
-      if (paySelect.options.length >= 2) {
-        paySelect.options[0].textContent = t('bkashOption');
-        paySelect.options[1].textContent = t('nagadOption');
-      }
-
+      if (paySelect.options.length >= 2) { paySelect.options[0].textContent = t('bkashOption'); paySelect.options[1].textContent = t('nagadOption'); }
       document.getElementById('trxIdLabel').textContent = t('trxIdLabel');
       document.getElementById('trxIdInput').placeholder = t('trxIdPlaceholder');
-
       document.getElementById('printReceiptBtn').textContent = t('printReceiptBtn');
       document.getElementById('closeReceiptBtn').textContent = t('closeReceiptBtn');
       document.getElementById('ordersModalTitle').textContent = t('ordersModalTitle');
-
       document.getElementById('footerBrand').textContent = t('footerBrand');
       document.getElementById('footerContact').innerHTML = t('footerContact');
       document.getElementById('sellerModeBtn').textContent = t('sellerModeBtn');
 
-      updatePinButtonLabel();
-      updateCodUI();
-      updateOrderBadgeUI();
-      renderCategories();
-      renderProducts();
-      renderCartItems();
-      renderCartSummary();
-      renderMessagesUI();
-      if (!document.getElementById('ordersModal').classList.contains('hidden')) {
-        openOrdersModal();
-      }
+      updatePinButtonLabel(); updateCodUI(); updateOrderBadgeUI();
+      renderCategories(); renderProducts(); renderCartItems(); renderCartSummary(); renderMessagesUI();
+      if (!document.getElementById('ordersModal').classList.contains('hidden')) openOrdersModal();
     }
 
     function loadCodSetting() {
@@ -1893,57 +1240,19 @@
       codEnabled = !codEnabled;
       localStorage.setItem(STORAGE_COD_ENABLED_KEY, String(codEnabled));
       customAdvanceInputValue = null;
-      updateCodUI();
-      renderCartSummary();
+      updateCodUI(); renderCartSummary();
     }
 
     function updateCodUI() {
       const toggleBtn = document.getElementById('codToggleBtn');
       if (toggleBtn) {
-        if (codEnabled) {
-          toggleBtn.textContent = t('codOn');
-          toggleBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition';
-        } else {
-          toggleBtn.textContent = t('codOff');
-          toggleBtn.className = 'bg-slate-700 hover:bg-slate-800 text-amber-300 px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition';
-        }
+        toggleBtn.textContent = codEnabled ? t('codOn') : t('codOff');
+        toggleBtn.className = codEnabled ? 'bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition' : 'bg-slate-700 hover:bg-slate-800 text-amber-300 px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition';
       }
-
-      const heroBadge = document.getElementById('heroBadge');
-      const drawerTitle = document.getElementById('drawerTitle');
-      const drawerSubtitle = document.getElementById('drawerSubtitle');
-      const paymentInstructionBox = document.getElementById('paymentInstructionBox');
-      const confirmOrderBtn = document.getElementById('confirmOrderBtn');
-
-      if (heroBadge) heroBadge.textContent = t('brandTitle') + ' • ' + t('brandSubtitle');
-
-      if (codEnabled) {
-        drawerTitle.textContent = t('codDrawerTitle');
-        drawerSubtitle.textContent = t('codDrawerSub');
-        paymentInstructionBox.innerHTML = lang === 'bn'
-          ? `
-            <p class="font-bold">ক্যাশ অন ডেলিভারি নিয়ম: ডেলিভারি চার্জ ছাড়াও ইচ্ছামতো অতিরিক্ত টাকা অগ্রিম দিতে পারেন; বিকাশ / নগদ নম্বর — <span class="text-sm underline">01719326051</span></p>
-            <p>বাকি টাকা পণ্য হাতে পাওয়ার পর ডেলিভারিম্যানকে দেবেন। অর্ডার কনফার্ম হলে রিসিট অটো প্রিন্ট হবে। হেল্পলাইন: <strong>01811200048</strong></p>
-          `
-          : `
-            <p class="font-bold">Cash on Delivery Rule: You can pay extra advance beyond the delivery charge as desired; bKash / Nagad — <span class="text-sm underline">01719326051</span></p>
-            <p>Pay the remaining due upon receiving your parcel. Receipt auto-prints upon order confirmation. Helpline: <strong>01811200048</strong></p>
-          `;
-        confirmOrderBtn.textContent = t('codConfirmBtn');
-      } else {
-        drawerTitle.textContent = t('prepaidDrawerTitle');
-        drawerSubtitle.textContent = t('prepaidDrawerSub');
-        paymentInstructionBox.innerHTML = lang === 'bn'
-          ? `
-            <p class="font-bold">অগ্রিম পেমেন্ট নিয়ম: নিজের ইচ্ছামতো অগ্রিম টাকার পরিমাণ লিখে বিকাশ / নগদ নম্বরে পাঠান — <span class="text-sm underline">01719326051</span></p>
-            <p>পেমেন্ট সম্পন্ন করে নিচে TrxID দিন। অর্ডার কনফার্ম হলে রিসিট অটো প্রিন্ট হবে। হেল্পলাইন: <strong>01811200048</strong></p>
-          `
-          : `
-            <p class="font-bold">Advance Payment Rule: Enter your desired advance amount and send to bKash / Nagad — <span class="text-sm underline">01719326051</span></p>
-            <p>Complete payment and enter your TrxID below. Receipt auto-prints upon order confirmation. Helpline: <strong>01811200048</strong></p>
-          `;
-        confirmOrderBtn.textContent = t('prepaidConfirmBtn');
-      }
+      document.getElementById('drawerTitle').textContent = codEnabled ? t('codDrawerTitle') : t('prepaidDrawerTitle');
+      document.getElementById('drawerSubtitle').textContent = codEnabled ? t('codDrawerSub') : t('prepaidDrawerSub');
+      document.getElementById('paymentInstructionBox').innerHTML = `<p class="font-bold">বিকাশ / নগদ নম্বর — <span class="text-sm underline">01719326051</span></p><p>হেল্পলাইন: <strong>01811200048</strong></p>`;
+      document.getElementById('confirmOrderBtn').textContent = codEnabled ? t('codConfirmBtn') : t('prepaidConfirmBtn');
     }
 
     function loadProducts() {
@@ -1952,50 +1261,20 @@
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const mapped = parsed
-              .filter(p => !deletedSet.has(String(p.id)))
-              .map((p, i) => {
-                const namePair = buildBilingualProductFields(p.name_bn || p.name_en || '', p.name_en);
-                const descPair = buildBilingualProductFields(p.description_bn || p.description_en || p.description || '', p.description_en);
-                const packPair = buildBilingualPackagingPair(p.packaging_bn || p.packaging || p.unit_label || '', p.packaging_en);
-                const baseRank = Number(p.sortOrder || p.addedAt || (parsed.length - i));
-                return {
-                  ...p,
-                  name_bn: namePair.bn,
-                  name_en: namePair.en,
-                  description_bn: descPair.bn,
-                  description_en: descPair.en,
-                  packaging_bn: packPair.bn,
-                  packaging_en: packPair.en,
-                  unit_label: packPair.bn || p.unit_label || '',
-                  addedAt: p.addedAt || baseRank,
-                  sortOrder: baseRank
-                };
-              });
-            products = sortProductsLatestFirst(mapped);
-            return;
-          }
+          if (Array.isArray(parsed) && parsed.length > 0) { products = sortProductsLatestFirst(parsed.filter(p => !deletedSet.has(String(p.id)))); return; }
         } catch (e) {}
       }
-      products = sortProductsLatestFirst(
-        DEFAULT_PRODUCTS
-          .filter(p => !deletedSet.has(String(p.id)))
-          .map(p => ({ ...p }))
-      );
-      localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(products));
+      products = sortProductsLatestFirst(DEFAULT_PRODUCTS.filter(p => !deletedSet.has(String(p.id))));
+      saveProducts();
     }
 
-    function saveProducts() {
-      localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(sortProductsLatestFirst(products)));
-    }
+    function saveProducts() { localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(sortProductsLatestFirst(products))); }
 
     function resetDefaultProducts() {
       if (!confirm(t('resetConfirmMsg'))) return;
       localStorage.removeItem(STORAGE_DELETED_IDS_KEY);
-      products = sortProductsLatestFirst(DEFAULT_PRODUCTS.map(p => ({ ...p })));
-      saveProducts();
-      renderProducts();
+      products = sortProductsLatestFirst([...DEFAULT_PRODUCTS]);
+      saveProducts(); renderProducts();
     }
 
     function expandSynonyms(term) {
@@ -2003,9 +1282,7 @@
       if (!q) return [];
       const terms = new Set([q]);
       for (const group of SYNONYM_GROUPS) {
-        if (group.some(word => word.toLowerCase().includes(q) || q.includes(word.toLowerCase()))) {
-          group.forEach(w => terms.add(w.toLowerCase()));
-        }
+        if (group.some(w => w.toLowerCase().includes(q) || q.includes(w.toLowerCase()))) group.forEach(w => terms.add(w.toLowerCase()));
       }
       return Array.from(terms);
     }
@@ -2013,39 +1290,15 @@
     function matchesSearch(product, query) {
       if (!query.trim()) return true;
       const expanded = expandSynonyms(query);
-      const haystack = [
-        product.name_bn || '',
-        product.name_en || '',
-        product.category || '',
-        product.packaging_bn || '',
-        product.packaging_en || '',
-        product.packaging || '',
-        product.unit_label || '',
-        product.description_bn || '',
-        product.description_en || '',
-        product.description || '',
-        ...(product.keywords || [])
-      ].join(' ').toLowerCase();
-
+      const haystack = [product.name_bn, product.name_en, product.category, product.packaging_bn, product.description_bn, ...(product.keywords || [])].join(' ').toLowerCase();
       return expanded.some(token => haystack.includes(token));
     }
 
     function renderCategories() {
-      const bar = document.getElementById('categoryBar');
-      bar.innerHTML = CATEGORIES.map(cat => {
+      document.getElementById('categoryBar').innerHTML = CATEGORIES.map(cat => {
         const active = activeCategory === cat;
-        return `
-          <button
-            onclick="filterByCategory('${cat}')"
-            class="px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition ${
-              active
-                ? 'bg-emerald-700 text-white shadow'
-                : 'bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200'
-            }"
-          >
-            ${getCategoryDisplayName(cat)}
-          </button>
-        `;
+        const style = getCategoryStyle(cat);
+        return `<button onclick="filterByCategory('${cat}')" class="px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition ${active ? style.btnActive : style.btnIdle}">${getCategoryDisplayName(cat)}</button>`;
       }).join('');
     }
 
@@ -2055,80 +1308,44 @@
       const countLabel = document.getElementById('productCountLabel');
       const isSellerUnlocked = sessionStorage.getItem('jh_seller_unlocked') === '1';
 
-      heading.textContent = searchQuery.trim()
-        ? `${t('searchResultPrefix')}: "${searchQuery.trim()}"`
-        : getCategoryDisplayName(activeCategory);
-
-      const filtered = sortProductsLatestFirst(
-        products.filter(p => {
-          const catMatch = searchQuery.trim() ? true : (activeCategory === 'সব পণ্য' || p.category === activeCategory);
-          return catMatch && matchesSearch(p, searchQuery);
-        })
-      );
-
+      heading.textContent = searchQuery.trim() ? `${t('searchResultPrefix')}: "${searchQuery.trim()}"` : getCategoryDisplayName(activeCategory);
+      const filtered = sortProductsLatestFirst(products.filter(p => (searchQuery.trim() ? true : (activeCategory === 'সব পণ্য' || p.category === activeCategory)) && matchesSearch(p, searchQuery)));
       countLabel.textContent = `${lang === 'bn' ? toBanglaDigitsStr(filtered.length) : filtered.length} ${t('productCountSuffix')}`;
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl p-8 text-center border text-slate-500">
-            ${t('noProducts')}
-          </div>
-        `;
-        return;
-      }
+      if (filtered.length === 0) { grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border text-slate-500">${t('noProducts')}</div>`; return; }
 
       grid.innerHTML = filtered.map(p => {
         const displayTitle = getProductTitleByLang(p);
         const displayDesc = getProductDescByLang(p);
         const displayPack = getProductPackagingByLang(p);
         const displayCat = getCategoryDisplayName(p.category);
+        const catBadgeStyle = getCategoryStyle(p.category).badge;
         const unitWt = inferUnitWeightKg(p);
-
         const displayUnit = formatExactWeightDisplay(p, unitWt);
-        const hasCustomCharge = typeof p.customDeliveryCharge === 'number' && !Number.isNaN(p.customDeliveryCharge) && p.customDeliveryCharge > 0;
-        const sampleDelivery = hasCustomCharge
-          ? p.customDeliveryCharge
-          : calculateAutoDeliveryDetails([{ ...p, qty: 1 }], deliveryZone).totalCharge;
-        const chargePrefixText = hasCustomCharge ? t('customChargePrefix') : t('autoChargePrefix');
+        const hasCustomCharge = typeof p.customDeliveryCharge === 'number' && p.customDeliveryCharge > 0;
+        const sampleDelivery = hasCustomCharge ? p.customDeliveryCharge : calculateAutoDeliveryDetails([{ ...p, qty: 1 }], deliveryZone).totalCharge;
         const isJustAdded = recentlyAddedProductId === p.id;
-        const addBtnLabel = isJustAdded ? t('addedToCartBtn') : t('addToCartBtn');
-        const addBtnStyle = isJustAdded
-          ? 'bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold'
-          : 'bg-emerald-700 hover:bg-emerald-800 text-white font-semibold';
         const safeId = String(p.id).replace(/'/g, "\\'");
         const mediaHtml = p.image_url
-          ? `<img src="${p.image_url}" alt="${displayTitle}" class="w-full h-40 object-cover rounded-xl mb-3" onerror="this.outerHTML='<div class=\\'w-full h-40 rounded-xl bg-emerald-50 flex items-center justify-center text-5xl mb-3\\'>${p.emoji || '🛍️'}</div>';" />`
-          : `<div class="w-full h-40 rounded-xl bg-emerald-50 flex items-center justify-center text-5xl mb-3">${p.emoji || '🛍️'}</div>`;
+          ? `<img src="${p.image_url}" alt="${displayTitle}" class="w-full h-40 object-cover rounded-xl mb-3" onerror="this.outerHTML='<div class=\\'w-full h-40 rounded-xl bg-amber-50 flex items-center justify-center text-5xl mb-3\\'>${p.emoji || '🛍️'}</div>';" />`
+          : `<div class="w-full h-40 rounded-xl bg-amber-50 flex items-center justify-center text-5xl mb-3">${p.emoji || '🛍️'}</div>`;
 
         return `
           <div onclick="handleProductView('${safeId}')" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
             <div>
               ${mediaHtml}
               <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                <span class="inline-block text-[11px] font-semibold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
-                  ${displayCat}
-                </span>
-                ${displayPack ? `
-                  <span class="inline-block text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">
-                    ${t('packagingPrefix')}: ${displayPack}
-                  </span>
-                ` : ''}
+                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${catBadgeStyle}">${displayCat}</span>
+                ${displayPack ? `<span class="inline-block text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">${t('packagingPrefix')}: ${displayPack}</span>` : ''}
               </div>
               <h4 class="font-bold text-slate-900 text-base leading-snug">${displayTitle}</h4>
               ${displayDesc ? `<p class="text-xs text-slate-600 mt-1 line-clamp-2">${displayDesc}</p>` : ''}
-              <p class="text-xs text-slate-500 mt-1.5">${t('weightPrefix')}: <strong>${displayUnit}</strong> • ${chargePrefixText}: <strong>${formatMoney(sampleDelivery)}</strong></p>
+              <p class="text-xs text-slate-500 mt-1.5">${t('weightPrefix')}: <strong>${displayUnit}</strong> • ${hasCustomCharge ? t('customChargePrefix') : t('autoChargePrefix')}: <strong>${formatMoney(sampleDelivery)}</strong></p>
               <p class="text-emerald-700 font-bold text-lg mt-1.5">${formatMoney(p.price)}</p>
             </div>
-
             <div class="mt-4 flex items-center gap-2">
-              <button onclick="event.stopPropagation(); addToCart('${safeId}')" class="flex-1 ${addBtnStyle} py-2 rounded-xl text-sm transition">
-                ${addBtnLabel}
-              </button>
-              ${isSellerUnlocked ? `
-                <button onclick="event.stopPropagation(); deleteProduct('${safeId}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold px-3 py-2 rounded-xl text-xs">
-                  ${t('deleteBtn')}
-                </button>
-              ` : ''}
+              <button onclick="event.stopPropagation(); addToCart('${safeId}')" class="flex-1 ${isJustAdded ? 'bg-amber-400 text-emerald-950 font-bold' : 'bg-emerald-700 hover:bg-emerald-800 text-white font-semibold'} py-2 rounded-xl text-sm transition">${isJustAdded ? t('addedToCartBtn') : t('addToCartBtn')}</button>
+              ${isSellerUnlocked ? `<button onclick="event.stopPropagation(); deleteProduct('${safeId}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold px-3 py-2 rounded-xl text-xs">${t('deleteBtn')}</button>` : ''}
             </div>
           </div>
         `;
@@ -2140,228 +1357,90 @@
       const box = document.getElementById('autocompleteBox');
       searchQuery = input.value;
       renderProducts();
-
       const q = searchQuery.trim();
-      if (!q) {
-        box.classList.add('hidden');
-        return;
-      }
-
+      if (!q) { box.classList.add('hidden'); return; }
       const matches = products.filter(p => matchesSearch(p, q)).slice(0, 6);
-      if (matches.length === 0) {
-        box.classList.add('hidden');
-        return;
-      }
-
-      box.innerHTML = matches.map(m => {
-        const mainTitle = getProductTitleByLang(m);
-        const packText = getProductPackagingByLang(m);
-        const packInfo = packText ? ` (${packText})` : '';
-        return `
-          <button
-            type="button"
-            onclick="selectAutocomplete('${mainTitle.replace(/'/g, "\\'")}')"
-            class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 flex items-center justify-between border-b last:border-b-0 text-sm"
-          >
-            <span>${m.emoji || '🛍️'} <strong>${mainTitle}</strong> <span class="text-xs text-slate-500">${packInfo}</span></span>
-            <span class="font-bold text-emerald-700">${formatMoney(m.price)}</span>
-          </button>
-        `;
-      }).join('');
+      if (matches.length === 0) { box.classList.add('hidden'); return; }
+      box.innerHTML = matches.map(m => `<button type="button" onclick="selectAutocomplete('${getProductTitleByLang(m).replace(/'/g, "\\'")}')" class="w-full text-left px-4 py-2.5 hover:bg-amber-50 flex items-center justify-between border-b last:border-b-0 text-sm"><span>${m.emoji || '🛍️'} <strong>${getProductTitleByLang(m)}</strong></span><span class="font-bold text-emerald-700">${formatMoney(m.price)}</span></button>`).join('');
       box.classList.remove('hidden');
     }
 
-    function selectAutocomplete(name) {
-      document.getElementById('searchInput').value = name;
-      searchQuery = name;
-      document.getElementById('autocompleteBox').classList.add('hidden');
-      renderProducts();
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      searchQuery = '';
-      document.getElementById('autocompleteBox').classList.add('hidden');
-      renderProducts();
-    }
-
-    function filterByCategory(cat) {
-      activeCategory = cat;
-      searchQuery = '';
-      document.getElementById('searchInput').value = '';
-      renderCategories();
-      renderProducts();
-    }
-
-    function toggleLang() {
-      lang = lang === 'bn' ? 'en' : 'bn';
-      applyLanguageToPage();
-    }
-
-    function getDeliveryCharge() {
-      return calculateAutoDeliveryDetails(cart, deliveryZone).totalCharge;
-    }
+    function selectAutocomplete(name) { document.getElementById('searchInput').value = name; searchQuery = name; document.getElementById('autocompleteBox').classList.add('hidden'); renderProducts(); }
+    function clearSearch() { document.getElementById('searchInput').value = ''; searchQuery = ''; document.getElementById('autocompleteBox').classList.add('hidden'); renderProducts(); }
+    function filterByCategory(cat) { activeCategory = cat; searchQuery = ''; document.getElementById('searchInput').value = ''; renderCategories(); renderProducts(); }
+    function toggleLang() { lang = lang === 'bn' ? 'en' : 'bn'; applyLanguageToPage(); }
+    function getDeliveryCharge() { return calculateAutoDeliveryDetails(cart, deliveryZone).totalCharge; }
 
     function setDeliveryZone(zone) {
       deliveryZone = zone;
-      const insideRadio = document.querySelector('input[name="deliveryZone"][value="inside"]');
-      const outsideRadio = document.querySelector('input[name="deliveryZone"][value="outside"]');
-      const insideLabel = document.getElementById('zoneInsideLabel');
-      const outsideLabel = document.getElementById('zoneOutsideLabel');
-
-      if (zone === 'outside') {
-        outsideRadio.checked = true;
-        outsideLabel.className = 'cursor-pointer border-2 border-emerald-600 bg-emerald-50 rounded-xl p-2.5 text-center transition';
-        insideLabel.className = 'cursor-pointer border-2 border-slate-200 bg-white rounded-xl p-2.5 text-center transition';
-      } else {
-        insideRadio.checked = true;
-        insideLabel.className = 'cursor-pointer border-2 border-emerald-600 bg-emerald-50 rounded-xl p-2.5 text-center transition';
-        outsideLabel.className = 'cursor-pointer border-2 border-slate-200 bg-white rounded-xl p-2.5 text-center transition';
-      }
-      renderProducts();
-      renderCartSummary();
+      document.querySelector(`input[name="deliveryZone"][value="${zone}"]`).checked = true;
+      document.getElementById('zoneInsideLabel').className = `cursor-pointer border-2 ${zone === 'inside' ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white'} rounded-xl p-2.5 text-center transition`;
+      document.getElementById('zoneOutsideLabel').className = `cursor-pointer border-2 ${zone === 'outside' ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white'} rounded-xl p-2.5 text-center transition`;
+      renderProducts(); renderCartSummary();
     }
 
     function addToCart(productId) {
       const targetId = String(productId);
       const prod = products.find(p => String(p.id) === targetId);
       if (!prod) return;
-
       showProductWelcomeMessage(prod);
-
       const existing = cart.find(item => String(item.id) === targetId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          id: prod.id,
-          name_bn: prod.name_bn,
-          name_en: prod.name_en || prod.name_bn,
-          packaging_bn: prod.packaging_bn || prod.packaging || prod.unit_label || '',
-          packaging_en: prod.packaging_en || getProductPackagingByLang({ ...prod, packaging_en: '' }),
-          unit_label: prod.unit_label || prod.packaging_bn || '',
-          weightKg: inferUnitWeightKg(prod),
-          customDeliveryCharge: prod.customDeliveryCharge ?? null,
-          price: Number(prod.price) || 0,
-          qty: 1
-        });
-      }
-
-      customAdvanceInputValue = null;
-      recentlyAddedProductId = prod.id;
-      updateCartBadge();
-      renderCartItems();
-      renderCartSummary();
-      renderProducts();
-
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name_bn: prod.name_bn, name_en: prod.name_en || prod.name_bn, packaging_bn: prod.packaging_bn || '', packaging_en: prod.packaging_en || '', unit_label: prod.unit_label || '', weightKg: inferUnitWeightKg(prod), customDeliveryCharge: prod.customDeliveryCharge ?? null, price: Number(prod.price) || 0, qty: 1 });
+      customAdvanceInputValue = null; recentlyAddedProductId = prod.id;
+      updateCartBadge(); renderCartItems(); renderCartSummary(); renderProducts();
       if (recentlyAddedTimer) clearTimeout(recentlyAddedTimer);
-      recentlyAddedTimer = setTimeout(() => {
-        recentlyAddedProductId = null;
-        renderProducts();
-      }, 900);
+      recentlyAddedTimer = setTimeout(() => { recentlyAddedProductId = null; renderProducts(); }, 900);
     }
 
     function changeQty(productId, delta) {
-      const targetId = String(productId);
-      const idx = cart.findIndex(item => String(item.id) === targetId);
+      const idx = cart.findIndex(item => String(item.id) === String(productId));
       if (idx === -1) return;
       cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
       customAdvanceInputValue = null;
-      updateCartBadge();
-      renderCartItems();
-      renderCartSummary();
+      updateCartBadge(); renderCartItems(); renderCartSummary();
     }
 
-    function updateCartBadge() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cartCount').textContent = lang === 'bn' ? toBanglaDigitsStr(totalQty) : totalQty;
-    }
+    function updateCartBadge() { document.getElementById('cartCount').textContent = lang === 'bn' ? toBanglaDigitsStr(cart.reduce((s, i) => s + i.qty, 0)) : cart.reduce((s, i) => s + i.qty, 0); }
 
     function renderCartItems() {
       const container = document.getElementById('cartItemsContainer');
-      if (cart.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500 bg-slate-50 p-4 rounded-xl text-center">${t('emptyCart')}</p>`;
-        return;
-      }
-      container.innerHTML = cart.map(item => {
-        const itemName = getProductTitleByLang(item);
-        const itemPack = getProductPackagingByLang(item);
-        const packLabel = itemPack ? ` • ${itemPack}` : '';
-        const itemWtNum = (inferUnitWeightKg(item) * item.qty).toFixed(2);
-        const itemWt = lang === 'bn' ? toBanglaDigitsStr(itemWtNum) : itemWtNum;
-        const qtyDisplay = lang === 'bn' ? toBanglaDigitsStr(item.qty) : item.qty;
-        const safeItemId = String(item.id).replace(/'/g, "\\'");
-        return `
+      container.innerHTML = cart.length === 0
+        ? `<p class="text-sm text-slate-500 bg-slate-50 p-4 rounded-xl text-center">${t('emptyCart')}</p>`
+        : cart.map(item => `
           <div class="flex items-center justify-between bg-slate-50 border rounded-xl p-3">
-            <div>
-              <p class="font-semibold text-sm text-slate-900">${itemName}${packLabel}</p>
-              <p class="text-[11px] text-slate-500">${t('weightPrefix')}: ${itemWt} kg • ${formatMoney(item.price)} / ${lang === 'bn' ? 'টি' : 'unit'}</p>
-              <p class="text-xs text-emerald-700 font-bold">${formatMoney(item.price * item.qty)}</p>
-            </div>
+            <div><p class="font-semibold text-sm text-slate-900">${getProductTitleByLang(item)}</p><p class="text-xs text-emerald-700 font-bold">${formatMoney(item.price * item.qty)}</p></div>
             <div class="flex items-center gap-2">
-              <button onclick="changeQty('${safeItemId}', -1)" class="w-7 h-7 rounded-lg bg-slate-200 font-bold">-</button>
-              <span class="text-sm font-bold">${qtyDisplay}</span>
-              <button onclick="changeQty('${safeItemId}', 1)" class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold">+</button>
+              <button onclick="changeQty('${String(item.id).replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-lg bg-slate-200 font-bold">-</button>
+              <span class="text-sm font-bold">${lang === 'bn' ? toBanglaDigitsStr(item.qty) : item.qty}</span>
+              <button onclick="changeQty('${String(item.id).replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold">+</button>
             </div>
           </div>
-        `;
-      }).join('');
+        `).join('');
     }
 
     function renderCartSummary() {
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const details = calculateAutoDeliveryDetails(cart, deliveryZone);
-      const delivery = details.totalCharge;
-      const grandTotal = subtotal + delivery;
-
-      const breakdownEl = document.getElementById('autoDeliveryBreakdown');
-      if (breakdownEl) {
-        const wtDisplay = lang === 'bn' ? toBanglaDigitsStr(details.totalWeightKg) : details.totalWeightKg;
-        const extraKgDisplay = lang === 'bn' ? toBanglaDigitsStr(details.extraKg) : details.extraKg;
-        if (cart.length === 0) {
-          breakdownEl.textContent = lang === 'bn'
-            ? `কার্টে পণ্য ও পরিমাণ যোগ করলে ডেলিভারি চার্জ অটোমেটিক হিসাব হবে (বেস: ${formatMoney(details.baseCharge)})।`
-            : `Add items & quantity to auto-calculate delivery charge (Base: ${formatMoney(details.baseCharge)}).`;
-        } else {
-          breakdownEl.textContent = lang === 'bn'
-            ? `মোট ওজন/পরিমাণ: ${wtDisplay} kg | ভিত্তি: ${formatMoney(details.baseCharge)}${details.extraKg > 0 ? ` + অতিরিক্ত ${extraKgDisplay} kg (${formatMoney(details.extraKg * details.perExtraKgCharge)})` : ''} = অটো ডেলিভারি ${formatMoney(delivery)}`
-            : `Total Weight/Qty: ${wtDisplay} kg | Base: ${formatMoney(details.baseCharge)}${details.extraKg > 0 ? ` + Extra ${extraKgDisplay} kg (${formatMoney(details.extraKg * details.perExtraKgCharge)})` : ''} = Auto Delivery ${formatMoney(delivery)}`;
-        }
-      }
-
+      const grandTotal = subtotal + details.totalCharge;
+      document.getElementById('autoDeliveryBreakdown').textContent = cart.length === 0
+        ? (lang === 'bn' ? `বেস চার্জ: ${formatMoney(details.baseCharge)}` : `Base charge: ${formatMoney(details.baseCharge)}`)
+        : (lang === 'bn' ? `মোট ওজন: ${toBanglaDigitsStr(details.totalWeightKg)} kg | অটো ডেলিভারি: ${formatMoney(details.totalCharge)}` : `Total weight: ${details.totalWeightKg} kg | Auto delivery: ${formatMoney(details.totalCharge)}`);
       document.getElementById('subtotalText').textContent = formatMoney(subtotal);
-      document.getElementById('deliveryChargeText').textContent = formatMoney(delivery);
+      document.getElementById('deliveryChargeText').textContent = formatMoney(details.totalCharge);
       document.getElementById('grandTotalText').textContent = formatMoney(grandTotal);
       updateAdvanceAndDueDisplay(true);
     }
 
-    function openCart() {
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().catch(() => {});
-      }
-      updateCodUI();
-      renderCartItems();
-      renderCartSummary();
-      document.getElementById('cartDrawer').classList.remove('hidden');
-    }
-
-    function closeCart() {
-      document.getElementById('cartDrawer').classList.add('hidden');
-    }
-
-    function getOrdersSorted() {
-      const orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
-      return [...orders].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
-    }
+    function openCart() { updateCodUI(); renderCartItems(); renderCartSummary(); document.getElementById('cartDrawer').classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+    function getOrdersSorted() { return [...JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]')].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))); }
 
     function updatePinButtonLabel() {
       const btn = document.getElementById('pinCurrentReceiptBtn');
       if (!btn) return;
-      const orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
-      const current = orders.find(o => o.orderCode === activeReceiptOrderCode);
+      const current = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]').find(o => o.orderCode === activeReceiptOrderCode);
       btn.textContent = current && current.pinned ? t('unpinBtn') : t('pinBtn');
     }
 
@@ -2372,9 +1451,7 @@
       orders[idx].pinned = !orders[idx].pinned;
       localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
       updatePinButtonLabel();
-      if (!document.getElementById('ordersModal').classList.contains('hidden')) {
-        openOrdersModal();
-      }
+      if (!document.getElementById('ordersModal').classList.contains('hidden')) openOrdersModal();
     }
 
     function toggleVerifyTrxByCode(orderCode) {
@@ -2383,79 +1460,44 @@
       if (idx === -1) return;
       orders[idx].trxVerified = !Boolean(orders[idx].trxVerified);
       localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
-      if (!document.getElementById('ordersModal').classList.contains('hidden')) {
-        openOrdersModal();
-      }
+      if (!document.getElementById('ordersModal').classList.contains('hidden')) openOrdersModal();
     }
 
     function toggleCancelOrderByCode(orderCode) {
       const orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
       const idx = orders.findIndex(o => o.orderCode === orderCode);
       if (idx === -1) return;
-      const currentlyCancelled = Boolean(orders[idx].cancelled);
-      if (!currentlyCancelled && !confirm(t('cancelOrderConfirm'))) {
-        return;
-      }
-      orders[idx].cancelled = !currentlyCancelled;
+      if (!orders[idx].cancelled && !confirm(t('cancelOrderConfirm'))) return;
+      orders[idx].cancelled = !orders[idx].cancelled;
       localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
-      if (!document.getElementById('ordersModal').classList.contains('hidden')) {
-        openOrdersModal();
-      }
+      if (!document.getElementById('ordersModal').classList.contains('hidden')) openOrdersModal();
     }
 
-    function togglePinCurrentReceipt() {
-      if (!activeReceiptOrderCode) return;
-      togglePinOrderByCode(activeReceiptOrderCode);
-    }
+    function togglePinCurrentReceipt() { if (activeReceiptOrderCode) togglePinOrderByCode(activeReceiptOrderCode); }
 
     function submitOrder(e) {
       e.preventDefault();
-      if (cart.length === 0) {
-        alert(t('cartAlertEmpty'));
-        return;
-      }
-
+      if (cart.length === 0) { alert(t('cartAlertEmpty')); return; }
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const address = document.getElementById('custAddress').value.trim();
       const payMethod = document.getElementById('payMethod').value;
       const trxId = document.getElementById('trxIdInput').value.trim();
-
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const deliveryDetails = calculateAutoDeliveryDetails(cart, deliveryZone);
-      const deliveryCharge = deliveryDetails.totalCharge;
-      const grandTotal = subtotal + deliveryCharge;
-
-      const rawAdvInput = normalizeDigits(document.getElementById('advanceAmountInput').value.trim());
-      const parsedAdv = rawAdvInput === '' ? getDefaultAdvanceAmount(deliveryCharge, grandTotal) : parseFloat(rawAdvInput);
-      const advancePaid = Math.max(0, Math.min(grandTotal, Number.isNaN(parsedAdv) ? 0 : Math.round(parsedAdv)));
+      const grandTotal = subtotal + deliveryDetails.totalCharge;
+      const rawAdv = normalizeDigits(document.getElementById('advanceAmountInput').value.trim());
+      const advancePaid = Math.max(0, Math.min(grandTotal, rawAdv === '' ? getDefaultAdvanceAmount(deliveryDetails.totalCharge, grandTotal) : Math.round(parseFloat(rawAdv) || 0)));
       const dueAmount = Math.max(0, grandTotal - advancePaid);
       const orderCode = '#JH-' + Math.floor(1000 + Math.random() * 9000);
-
-      const zoneLabel = deliveryZone === 'outside'
-        ? (lang === 'bn' ? 'ঢাকার বাইরে' : 'Outside Dhaka')
-        : (lang === 'bn' ? 'ঢাকার ভেতরে' : 'Inside Dhaka');
-      const payMethodText = getPaymentMethodLabel(payMethod);
+      const zoneLabel = deliveryZone === 'outside' ? 'ঢাকার বাইরে' : 'ঢাকার ভেতরে';
+      const itemsSnapshot = [...cart];
 
       const orderData = {
-        orderCode,
-        name,
-        phone,
-        address,
-        zone: deliveryZone === 'outside' ? 'ঢাকার বাইরে' : 'ঢাকার ভেতরে',
-        codEnabled,
-        totalWeightKg: deliveryDetails.totalWeightKg,
-        deliveryCharge,
-        subtotal,
-        grandTotal,
-        advancePaid,
-        codDue: dueAmount,
-        payMethod,
-        trxId,
-        trxVerified: false,
-        cancelled: false,
-        pinned: false,
-        items: [...cart],
+        orderCode, name, phone, address, zone: zoneLabel,
+        codEnabled, totalWeightKg: deliveryDetails.totalWeightKg, deliveryCharge: deliveryDetails.totalCharge,
+        subtotal, grandTotal, advancePaid, codDue: dueAmount, payMethod, trxId,
+        trxVerified: false, cancelled: false, pinned: false, items: itemsSnapshot,
         date: new Date().toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US')
       };
 
@@ -2468,128 +1510,76 @@
       activeReceiptOrderCode = orderCode;
       updatePinButtonLabel();
 
-      const itemsReceiptHtml = cart.map(i => {
-        const itemLabel = getProductTitleByLang(i);
-        const itemPack = getProductPackagingByLang(i);
-        const packPart = itemPack ? ` (${itemPack})` : '';
-        const qtyStr = lang === 'bn' ? toBanglaDigitsStr(i.qty) : i.qty;
-        return `<div class="flex justify-between"><span>${itemLabel}${packPart} × ${qtyStr}</span><span>${formatMoney(i.price * i.qty)}</span></div>`;
-      }).join('');
+      const itemsRowsHtml = itemsSnapshot.map(item => `
+        <div class="flex justify-between text-xs py-1 border-b border-dashed border-slate-200">
+          <span>${getProductTitleByLang(item)} × ${lang === 'bn' ? toBanglaDigitsStr(item.qty) : item.qty}</span>
+          <strong>${formatMoney(item.price * item.qty)}</strong>
+        </div>
+      `).join('');
 
-      const wtStr = lang === 'bn' ? toBanglaDigitsStr(deliveryDetails.totalWeightKg) : deliveryDetails.totalWeightKg;
-      const receiptPaymentLines = lang === 'bn'
-        ? `
-          <div class="flex justify-between"><span>পণ্যের মূল্য:</span><strong>${formatMoney(subtotal)}</strong></div>
-          <div class="flex justify-between"><span>অটো ডেলিভারি চার্জ (${wtStr} kg):</span><strong>${formatMoney(deliveryCharge)}</strong></div>
-          <div class="flex justify-between font-bold text-amber-900"><span>কাস্টমার অগ্রিম পরিশোধ করেছেন:</span><span>${formatMoney(advancePaid)}</span></div>
-          <div class="flex justify-between font-bold text-emerald-900"><span>বাকি / ডেলিভারির সময় হাতে দেবেন:</span><span>${formatMoney(dueAmount)}</span></div>
-        `
-        : `
-          <div class="flex justify-between"><span>Product Price:</span><strong>${formatMoney(subtotal)}</strong></div>
-          <div class="flex justify-between"><span>Auto Delivery Charge (${wtStr} kg):</span><strong>${formatMoney(deliveryCharge)}</strong></div>
-          <div class="flex justify-between font-bold text-amber-900"><span>Advance Paid by Customer:</span><span>${formatMoney(advancePaid)}</span></div>
-          <div class="flex justify-between font-bold text-emerald-900"><span>Remaining / Due on Delivery:</span><span>${formatMoney(dueAmount)}</span></div>
-        `;
-
-      document.getElementById('receiptContent').innerHTML = lang === 'bn'
-        ? `
-          <div class="text-center border-b pb-3 mb-3">
-            <h4 class="text-xl font-bold text-emerald-800">জীবনের হাট</h4>
-            <p class="text-xs text-slate-500">অর্ডার কনফার্মেশন রিসিট: <strong>${orderCode}</strong></p>
-          </div>
-          <p><strong>ক্রেতা:</strong> ${name}</p>
+      document.getElementById('receiptContent').innerHTML = `
+        <div class="flex flex-col items-center text-center border-b pb-3 mb-3 space-y-1.5">
+          <div class="w-20 h-20 rounded-2xl overflow-hidden shadow">${getLogoHtml('w-full h-full object-cover')}</div>
+          <h4 class="text-xl font-bold text-amber-900">জীবনের হাট</h4>
+          <p class="text-xs font-bold text-emerald-800">খাঁটি পণ্য, আস্থার বাজার • ১০০% পিওর ও হালাল পণ্য</p>
+          <p class="text-xs text-slate-500">অর্ডার কোড: <strong>${orderCode}</strong> • ${orderData.date}</p>
+        </div>
+        <div class="space-y-1 text-xs">
+          <p><strong>নাম:</strong> ${name}</p>
           <p><strong>মোবাইল:</strong> ${phone}</p>
           <p><strong>ঠিকানা:</strong> ${address} (${zoneLabel})</p>
-          <p><strong>পেমেন্ট:</strong> ${payMethodText} (01719326051) — TrxID: <strong>${trxId}</strong></p>
-          <div class="border-t border-b py-2 my-2 space-y-1">${itemsReceiptHtml}</div>
-          ${receiptPaymentLines}
-          <div class="flex justify-between text-base font-bold text-slate-900 border-t pt-1 mt-1"><span>সর্বমোট বিল:</span><span>${formatMoney(grandTotal)}</span></div>
-          <p class="text-xs text-slate-500 mt-3">হেল্পলাইন: 01811200048</p>
-        `
-        : `
-          <div class="text-center border-b pb-3 mb-3">
-            <h4 class="text-xl font-bold text-emerald-800">Jiboner Hat</h4>
-            <p class="text-xs text-slate-500">Order Confirmation Receipt: <strong>${orderCode}</strong></p>
-          </div>
-          <p><strong>Customer:</strong> ${name}</p>
-          <p><strong>Mobile:</strong> ${phone}</p>
-          <p><strong>Address:</strong> ${address} (${zoneLabel})</p>
-          <p><strong>Payment:</strong> ${payMethodText} (01719326051) — TrxID: <strong>${trxId}</strong></p>
-          <div class="border-t border-b py-2 my-2 space-y-1">${itemsReceiptHtml}</div>
-          ${receiptPaymentLines}
-          <div class="flex justify-between text-base font-bold text-slate-900 border-t pt-1 mt-1"><span>Grand Total:</span><span>${formatMoney(grandTotal)}</span></div>
-          <p class="text-xs text-slate-500 mt-3">Helpline: 01811200048</p>
-        `;
+          <p><strong>পেমেন্ট:</strong> ${getPaymentMethodLabel(payMethod)} — TrxID: <strong>${trxId}</strong></p>
+        </div>
+        <div class="mt-3 pt-2 border-t space-y-1">
+          <p class="text-xs font-bold text-slate-900">পণ্যের তালিকা:</p>
+          ${itemsRowsHtml}
+        </div>
+        <div class="space-y-1 pt-2 text-xs">
+          <div class="flex justify-between"><span>পণ্যের মূল্য:</span><span>${formatMoney(subtotal)}</span></div>
+          <div class="flex justify-between"><span>ডেলিভারি চার্জ:</span><span>${formatMoney(deliveryDetails.totalCharge)}</span></div>
+          <div class="flex justify-between font-bold text-sm pt-1 border-t"><span>সর্বমোট:</span><span>${formatMoney(grandTotal)}</span></div>
+          <div class="flex justify-between text-amber-900 font-semibold"><span>অগ্রিম:</span><span>${formatMoney(advancePaid)}</span></div>
+          <div class="flex justify-between text-emerald-900 font-bold"><span>বাকি:</span><span>${formatMoney(dueAmount)}</span></div>
+        </div>
+      `;
 
-      cart = [];
-      customAdvanceInputValue = null;
-      updateCartBadge();
-      closeCart();
-      document.getElementById('checkoutForm').reset();
-      setDeliveryZone('inside');
+      cart = []; customAdvanceInputValue = null; updateCartBadge(); closeCart();
+      document.getElementById('checkoutForm').reset(); setDeliveryZone('inside');
       document.getElementById('receiptModal').classList.remove('hidden');
-
-      setTimeout(() => {
-        window.print();
-      }, 250);
+      setTimeout(() => window.print(), 250);
     }
 
-    function closeReceipt() {
-      document.getElementById('receiptModal').classList.add('hidden');
-    }
+    function closeReceipt() { document.getElementById('receiptModal').classList.add('hidden'); }
 
     function unlockSellerMode() {
       const pin = prompt(t('pinPrompt'));
       if (pin === SELLER_PIN) {
         sessionStorage.setItem('jh_seller_unlocked', '1');
         document.getElementById('sellerPanel').classList.remove('hidden');
-        populateSellerContentEditor();
-        updateCodUI();
-        renderProducts();
-        renderMessagesUI();
-      } else if (pin !== null) {
-        alert(t('wrongPin'));
-      }
+        populateSellerContentEditor(); updateCodUI(); renderProducts(); renderMessagesUI();
+      } else if (pin !== null) alert(t('wrongPin'));
     }
 
-    function lockSellerMode() {
-      sessionStorage.removeItem('jh_seller_unlocked');
-      document.getElementById('sellerPanel').classList.add('hidden');
-      renderProducts();
-    }
+    function lockSellerMode() { sessionStorage.removeItem('jh_seller_unlocked'); document.getElementById('sellerPanel').classList.add('hidden'); renderProducts(); }
 
     function handleProductImageUpload(e) {
       const file = e.target.files && e.target.files[0];
-      const previewBox = document.getElementById('imageUploadPreviewBox');
-      const previewImg = document.getElementById('imageUploadPreviewImg');
-      const fileNameEl = document.getElementById('imageUploadFileName');
-
-      if (!file) {
-        selectedProductImageFile = null;
-        uploadedProductImageData = '';
-        previewBox.classList.add('hidden');
-        return;
-      }
-
+      if (!file) { selectedProductImageFile = null; uploadedProductImageData = ''; document.getElementById('imageUploadPreviewBox').classList.add('hidden'); return; }
       selectedProductImageFile = file;
       const reader = new FileReader();
-      reader.onload = function (event) {
-        uploadedProductImageData = event.target.result || '';
-        previewImg.src = uploadedProductImageData;
-        fileNameEl.textContent = file.name;
-        previewBox.classList.remove('hidden');
+      reader.onload = ev => {
+        uploadedProductImageData = ev.target.result || '';
+        document.getElementById('imageUploadPreviewImg').src = uploadedProductImageData;
+        document.getElementById('imageUploadFileName').textContent = file.name;
+        document.getElementById('imageUploadPreviewBox').classList.remove('hidden');
       };
       reader.readAsDataURL(file);
     }
 
     function cancelNewProductForm() {
       document.getElementById('addProductForm').reset();
-      document.getElementById('newProdCategory').value = 'খাবার ও মুদি';
-      selectedProductImageFile = null;
-      uploadedProductImageData = '';
+      selectedProductImageFile = null; uploadedProductImageData = '';
       document.getElementById('imageUploadPreviewBox').classList.add('hidden');
-      document.getElementById('imageUploadPreviewImg').src = '';
-      document.getElementById('imageUploadFileName').textContent = '';
     }
 
     async function addNewProduct(e) {
@@ -2600,265 +1590,76 @@
       const packagingInput = document.getElementById('newProdPackaging').value.trim();
       const customDeliveryRaw = document.getElementById('newProdCustomDelivery').value.trim();
       const descInput = document.getElementById('newProdDesc').value.trim();
-
       if (!nameInput || !price) return;
 
-      const parsedCustomDelivery = customDeliveryRaw !== '' ? parseFloat(normalizeDigits(customDeliveryRaw)) : null;
-
-      const defaultDescBn = 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।';
-      const defaultDescEn = 'Pure, quality & 100% Halal product.';
-
       const titlePair = buildBilingualProductFields(nameInput);
-      const descPair = descInput ? buildBilingualProductFields(descInput) : { bn: defaultDescBn, en: defaultDescEn };
+      const descPair = descInput ? buildBilingualProductFields(descInput) : { bn: 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।', en: 'Pure, quality & 100% Halal product.' };
       const packPair = buildBilingualPackagingPair(packagingInput);
+      const maxExistingRank = products.reduce((max, item) => Math.max(max, getProductTopRank(item)), 0);
+      const nowStamp = Math.max(Date.now(), maxExistingRank + 1000);
 
-      const keywords = Array.from(new Set([
-        ...expandSynonyms(nameInput),
-        ...expandSynonyms(titlePair.bn),
-        ...expandSynonyms(titlePair.en)
-      ]));
-
-      const nowStamp = Date.now();
-      const tempId = nowStamp;
       const newProd = {
-        id: tempId,
-        name_bn: titlePair.bn,
-        name_en: titlePair.en,
-        category,
-        price,
-        packaging_bn: packPair.bn,
-        packaging_en: packPair.en,
-        unit_label: packPair.bn,
-        weightKg: 0,
-        customDeliveryCharge: parsedCustomDelivery !== null && !Number.isNaN(parsedCustomDelivery) && parsedCustomDelivery >= 0 ? parsedCustomDelivery : null,
-        description_bn: descPair.bn,
-        description_en: descPair.en,
-        emoji: '🛍️',
-        image_url: uploadedProductImageData || '',
-        addedAt: nowStamp,
-        sortOrder: nowStamp,
-        keywords
+        id: nowStamp, name_bn: titlePair.bn, name_en: titlePair.en, category, price,
+        packaging_bn: packPair.bn, packaging_en: packPair.en, unit_label: packPair.bn, weightKg: 0,
+        customDeliveryCharge: customDeliveryRaw !== '' ? parseFloat(normalizeDigits(customDeliveryRaw)) : null,
+        description_bn: descPair.bn, description_en: descPair.en, emoji: '🛍️',
+        image_url: uploadedProductImageData || '', addedAt: nowStamp, sortOrder: nowStamp, keywords: expandSynonyms(nameInput)
       };
-
       newProd.weightKg = inferUnitWeightKg(newProd);
-      unmarkProductIdAsDeleted(tempId);
-
-      products.unshift(newProd);
-      products = sortProductsLatestFirst(products);
+      unmarkProductIdAsDeleted(nowStamp);
+      products = sortProductsLatestFirst([newProd, ...products]);
       saveProducts();
       activeCategory = category;
-      renderCategories();
-      renderProducts();
-
+      renderCategories(); renderProducts();
       const fileToUpload = selectedProductImageFile;
       cancelNewProductForm();
-
       if (isSupabaseReady()) {
-        let finalImageUrl = newProd.image_url || '';
         if (fileToUpload) {
-          const bucketUrl = await uploadImageToSupabaseBucket(fileToUpload);
-          if (bucketUrl) {
-            finalImageUrl = bucketUrl;
-            const targetIdx = products.findIndex(p => String(p.id) === String(newProd.id));
-            if (targetIdx !== -1) {
-              products[targetIdx].image_url = finalImageUrl;
-              saveProducts();
-              renderProducts();
-            }
-          }
+          const url = await uploadImageToSupabaseBucket(fileToUpload);
+          if (url) { newProd.image_url = url; saveProducts(); renderProducts(); }
         }
-        await syncProductToSupabase({ ...newProd, image_url: finalImageUrl });
+        await syncProductToSupabase(newProd);
       }
     }
 
     async function deleteProduct(id) {
-      const targetId = String(id);
-      markProductIdAsDeleted(targetId);
-
-      products = products.filter(p => String(p.id) !== targetId);
-      saveProducts();
-      renderProducts();
-
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(targetId);
-      const isNumericId = /^\d+$/.test(targetId);
-
-      if (isSupabaseReady() && (isUuid || isNumericId)) {
-        const queryVal = isUuid ? targetId : Number(targetId);
-        const { error } = await supabaseClient
-          .from('products')
-          .delete()
-          .eq('id', queryVal);
-
-        if (error) {
-          console.warn('Supabase delete warning:', error.message);
-        }
-      }
+      markProductIdAsDeleted(id);
+      products = products.filter(p => String(p.id) !== String(id));
+      saveProducts(); renderProducts();
     }
 
-    async function openOrdersModal() {
+    function openOrdersModal() {
       localStorage.setItem(STORAGE_UNREAD_ORDERS_KEY, '0');
       updateOrderBadgeUI();
+      const orders = getOrdersSorted();
       const container = document.getElementById('ordersListContainer');
-      container.innerHTML = `<p class="text-slate-500">${lang === 'bn' ? 'অর্ডার লোড হচ্ছে...' : 'Loading orders...'}</p>`;
       document.getElementById('ordersModal').classList.remove('hidden');
-
-      let orders = [];
-
-      try {
-        if (!isSupabaseReady()) {
-          throw new Error('Supabase not configured');
-        }
-        const { data, error } = await supabaseClient
-          .from('orders')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          throw error;
-        }
-
-        const localOrders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
-        const localMap = new Map(localOrders.map(item => [item.orderCode, item]));
-
-        orders = (data || []).map(row => {
-          const code = row.order_code || row.orderCode || '';
-          const prev = localMap.get(code) || {};
-          const parsedItems = Array.isArray(row.items)
-            ? row.items
-            : (typeof row.items === 'string' ? JSON.parse(row.items || '[]') : (prev.items || []));
-
-          return {
-            ...prev,
-            id: row.id ?? prev.id,
-            orderCode: code,
-            name: row.customer_name || row.name || prev.name || '',
-            phone: row.phone || prev.phone || '',
-            address: row.address || prev.address || '',
-            zone: row.zone || prev.zone || 'ঢাকার ভেতরে',
-            deliveryCharge: Number(row.delivery_charge ?? row.deliveryCharge ?? prev.deliveryCharge ?? 0),
-            totalWeightKg: row.total_weight_kg ?? row.totalWeightKg ?? prev.totalWeightKg ?? 0,
-            subtotal: Number(row.subtotal ?? prev.subtotal ?? 0),
-            grandTotal: Number(row.total_amount ?? row.grandTotal ?? prev.grandTotal ?? 0),
-            advancePaid: Number(row.advance_paid ?? row.advancePaid ?? prev.advancePaid ?? 0),
-            codDue: Number(row.due_on_delivery ?? row.codDue ?? prev.codDue ?? 0),
-            payMethod: row.payment_method || row.payMethod || prev.payMethod || '',
-            trxId: row.trx_id || row.trxId || prev.trxId || '',
-            trxVerified: Boolean(row.trx_verified ?? prev.trxVerified),
-            cancelled: row.order_status === 'cancelled' || row.status === 'cancelled' || Boolean(prev.cancelled),
-            pinned: Boolean(prev.pinned),
-            items: parsedItems,
-            date: row.created_at
-              ? new Date(row.created_at).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US')
-              : (prev.date || '')
-          };
-        });
-
-        orders.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
-        localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
-      } catch (err) {
-        orders = getOrdersSorted();
-      }
-
-      if (orders.length === 0) {
-        container.innerHTML = `<p class="text-slate-500">${t('noOrders')}</p>`;
-        return;
-      }
-
-      container.innerHTML = orders.map(o => {
-        const zoneText = o.zone === 'ঢাকার বাইরে'
-          ? (lang === 'bn' ? 'ঢাকার বাইরে' : 'Outside Dhaka')
-          : (lang === 'bn' ? 'ঢাকার ভেতরে' : 'Inside Dhaka');
-        const payText = getPaymentMethodLabel(o.payMethod);
-        const dueVal = o.codDue ?? Math.max(0, (o.grandTotal || 0) - (o.advancePaid || 0));
-        const amountBadge = lang === 'bn'
-          ? `অগ্রিম: ${formatMoney(o.advancePaid ?? 0)} | বাকি: ${formatMoney(dueVal)}`
-          : `Advance: ${formatMoney(o.advancePaid ?? 0)} | Due: ${formatMoney(dueVal)}`;
-        const isVerified = Boolean(o.trxVerified);
-        const isCancelled = Boolean(o.cancelled);
-        const trxStatusBadge = isVerified
-          ? `<span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">${t('trxVerifiedBadge')}</span>`
-          : `<span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold">${t('trxUnverifiedBadge')}</span>`;
-        const cancelledBadge = isCancelled
-          ? `<span class="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 font-bold">${t('cancelledBadge')}</span>`
-          : '';
-
-        const cardStyle = isCancelled
-          ? 'bg-rose-50/70 border-rose-300 opacity-85'
-          : (o.pinned ? 'bg-amber-50 border-amber-300' : 'bg-slate-50');
-
-        const itemsSummaryHtml = Array.isArray(o.items) && o.items.length > 0
-          ? `<div class="text-xs text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5">
-               <strong>${lang === 'bn' ? 'অর্ডারকৃত পণ্য' : 'Items'}:</strong>
-               ${o.items.map(item => {
-                 const title = getProductTitleByLang(item) || item.name_bn || item.name || 'পণ্য';
-                 const qty = item.qty || 1;
-                 const qtyDisp = lang === 'bn' ? toBanglaDigitsStr(qty) : qty;
-                 const price = item.price ?? 0;
-                 return `${title} × ${qtyDisp} (${formatMoney(price * qty)})`;
-               }).join(', ')}
-             </div>`
-          : '';
-
-        const wtDisp = lang === 'bn' ? toBanglaDigitsStr(o.totalWeightKg ?? 0) : (o.totalWeightKg ?? 0);
-
-        return `
-          <div class="border rounded-xl p-3.5 ${cardStyle} space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-bold ${isCancelled ? 'text-rose-900' : 'text-emerald-900'}">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="${isCancelled ? 'line-through text-rose-800' : ''}">${o.pinned ? `<span class="text-amber-700 mr-1">${t('pinnedBadge')}</span>` : ''}${o.orderCode} — ${o.name}</span>
-                ${cancelledBadge}
-                ${!isCancelled ? trxStatusBadge : ''}
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span>${amountBadge}</span>
-                ${!isCancelled ? `
-                  <button type="button" onclick="toggleVerifyTrxByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg ${isVerified ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-amber-400 hover:bg-amber-300 text-emerald-950'} font-bold transition">
-                    ${isVerified ? t('unverifyTrxBtn') : t('verifyTrxBtn')}
-                  </button>
-                ` : ''}
-                <button type="button" onclick="togglePinOrderByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-amber-100 text-slate-800 font-semibold">
-                  ${o.pinned ? t('unpinBtn') : t('pinBtn')}
-                </button>
-                <button type="button" onclick="toggleCancelOrderByCode('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded-lg ${isCancelled ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300' : 'bg-rose-600 hover:bg-rose-700 text-white'} font-bold transition">
-                  ${isCancelled ? t('restoreOrderBtn') : t('cancelOrderBtn')}
-                </button>
-              </div>
+      container.innerHTML = orders.length === 0 ? `<p class="text-slate-500">${t('noOrders')}</p>` : orders.map(o => `
+        <div class="border rounded-xl p-3.5 ${o.cancelled ? 'bg-rose-50/70 border-rose-300' : (o.pinned ? 'bg-amber-50 border-amber-300' : 'bg-slate-50')} space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-emerald-900">
+            <span>${o.pinned ? '📌 ' : ''}${o.orderCode} — ${o.name}</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="toggleVerifyTrxByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-amber-300 text-slate-900">${o.trxVerified ? t('unverifyTrxBtn') : t('verifyTrxBtn')}</button>
+              <button type="button" onclick="togglePinOrderByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-white border">${o.pinned ? t('unpinBtn') : t('pinBtn')}</button>
+              <button type="button" onclick="toggleCancelOrderByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-rose-600 text-white">${o.cancelled ? t('restoreOrderBtn') : t('cancelOrderBtn')}</button>
             </div>
-            ${itemsSummaryHtml}
-            <p class="text-xs text-slate-600">${lang === 'bn' ? 'মোবাইল' : 'Mobile'}: ${o.phone} | ${lang === 'bn' ? 'ঠিকানা' : 'Address'}: ${o.address} (${zoneText})</p>
-            <p class="text-xs text-slate-600">${lang === 'bn' ? 'ডেলিভারি' : 'Delivery'}: ${formatMoney(o.deliveryCharge)} (${wtDisp} kg) | ${lang === 'bn' ? 'পেমেন্ট' : 'Payment'}: ${payText} | TrxID: <strong>${o.trxId}</strong> | ${lang === 'bn' ? 'সময়' : 'Time'}: ${o.date}</p>
           </div>
-        `;
-      }).join('');
+          <p class="text-xs text-slate-600">${o.phone} | ${o.address} | TrxID: <strong>${o.trxId}</strong></p>
+        </div>
+      `).join('');
     }
 
-    function closeOrdersModal() {
-      const modal = document.getElementById('ordersModal');
-      if (modal) {
-        modal.classList.add('hidden');
-      }
-    }
-
-    document.addEventListener('click', (e) => {
-      const closeBtn = e.target.closest('[data-close-orders-modal], #closeOrdersModal, #closeOrdersBtn');
-      if (closeBtn) {
-        closeOrdersModal();
-        return;
-      }
-
-      const modal = document.getElementById('ordersModal');
-      if (modal && !modal.classList.contains('hidden') && e.target === modal) {
-        closeOrdersModal();
-      }
+    function closeOrdersModal() { document.getElementById('ordersModal').classList.add('hidden'); }
+    document.addEventListener('click', e => {
+      const m = document.getElementById('ordersModal');
+      if (m && !m.classList.contains('hidden') && e.target === m) closeOrdersModal();
+      const fm = document.getElementById('feedbackModal');
+      if (fm && !fm.classList.contains('hidden') && e.target === fm) closeFeedbackModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeOrdersModal(); closeFeedbackModal(); }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeOrdersModal();
-      }
-    });
-
-    // Initialize App
     loadCodSetting();
     loadProducts();
     if (sessionStorage.getItem('jh_seller_unlocked') === '1') {
