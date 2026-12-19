@@ -13,10 +13,57 @@
     body {
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
       background-color: #fff7ed;
-      color: #292524;
+      color: #000000;
     }
-    .header-sweet-dark {
-      background: linear-gradient(120deg, #9a3412 0%, #b45309 52%, #9f1239 100%);
+    #headerBanner,
+    .header-sweet-dark,
+    #printHeaderBox {
+      background-color: #ffffff;
+      background-image: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #ffffff 24%,
+        rgba(255, 255, 255, 0.72) 40%,
+        rgba(239, 68, 68, 0.78) 58%,
+        #dc2626 78%,
+        #991b1b 100%
+      );
+      color: #000000;
+    }
+    #headerBanner h2,
+    #headerBanner p,
+    #headerBanner strong,
+    #headerBanner #heroTitle,
+    #headerBanner #heroDesc,
+    #headerBanner #heroDesc strong {
+      color: #000000;
+    }
+    #headerBanner #brandBadge,
+    #headerBanner #brandBadge img,
+    #headerBanner #brandBadge svg {
+      border: none;
+      box-shadow: none;
+      background: transparent;
+    }
+    #headerBanner #trait1 {
+      background-color: #dcfce7;
+      border: 2px solid #15803d;
+      color: #000000;
+    }
+    #headerBanner #trait2 {
+      background-color: #fef3c7;
+      border: 2px solid #b45309;
+      color: #000000;
+    }
+    #headerBanner #trait3 {
+      background-color: #e0f2fe;
+      border: 2px solid #0369a1;
+      color: #000000;
+    }
+    #headerBanner #trait4 {
+      background-color: #f3e8ff;
+      border: 2px solid #7e22ce;
+      color: #000000;
     }
     @media print {
       .no-print { display: none !important; }
@@ -48,9 +95,7 @@
         display: block !important;
         break-inside: avoid;
         page-break-inside: avoid;
-        background: linear-gradient(120deg, #9a3412 0%, #b45309 52%, #9f1239 100%) !important;
-        color: #fff !important;
-        border: 1.5px solid #9a3412 !important;
+        color: #000000 !important;
         border-radius: 10px !important;
         padding: 8px 10px !important;
         margin-bottom: 10px !important;
@@ -83,11 +128,11 @@
   </div>
 
   <!-- Ultra-Compact Mobile Header -->
-  <header class="header-sweet-dark text-white relative z-30 shadow-md border-b border-amber-300/30 no-print">
+  <header id="headerBanner" class="header-sweet-dark relative z-30 shadow-md border-b border-red-300 no-print">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-1.5 sm:py-3 space-y-1.5">
       <!-- Top Centered Badge Row -->
       <div class="w-full flex justify-center">
-        <span id="heroBadge" class="inline-block bg-amber-300 text-stone-950 text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm text-center mx-auto leading-tight">
+        <span id="heroBadge" class="inline-block bg-amber-300 text-black text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm text-center mx-auto leading-tight">
           জীবনের হাট • খাঁটি পণ্য, আস্থার বাজার
         </span>
       </div>
@@ -96,17 +141,17 @@
       <div class="flex flex-col lg:flex-row items-center justify-between gap-1.5 sm:gap-3">
         <div class="flex flex-row items-center gap-2.5 w-full lg:w-auto justify-center lg:justify-start">
           <div class="shrink-0">
-            <div id="brandBadge" class="w-11 h-11 sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-xl shadow-md flex items-center justify-center overflow-hidden"></div>
+            <div id="brandBadge" class="w-11 h-11 sm:w-24 sm:h-24 lg:w-36 lg:h-36 flex items-center justify-center overflow-hidden"></div>
           </div>
 
           <div class="space-y-0.5 text-left flex-1 min-w-0">
-            <h2 id="heroTitle" class="text-sm sm:text-xl lg:text-2xl font-bold text-white leading-tight truncate sm:whitespace-normal">জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার।</h2>
-            <p id="heroDesc" class="hidden sm:block text-amber-100 text-xs sm:text-sm leading-relaxed"></p>
+            <h2 id="heroTitle" class="text-sm sm:text-xl lg:text-2xl font-bold text-black leading-tight truncate sm:whitespace-normal">জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার।</h2>
+            <p id="heroDesc" class="hidden sm:block text-black text-xs sm:text-sm leading-relaxed"></p>
             <div id="heroTraitsContainer" class="hidden sm:flex flex-wrap justify-start gap-1.5 pt-1 text-[11px] font-semibold">
-              <span id="trait1" class="bg-black/20 border border-amber-200/35 text-amber-50 px-2.5 py-0.5 rounded-full">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
-              <span id="trait2" class="bg-black/20 border border-amber-200/35 text-amber-50 px-2.5 py-0.5 rounded-full">✔ ১০০% পিওর ও ভালো পণ্য</span>
-              <span id="trait3" class="bg-black/20 border border-amber-200/35 text-amber-50 px-2.5 py-0.5 rounded-full">✔ ১০০% হালাল পণ্য</span>
-              <span id="trait4" class="bg-black/20 border border-amber-200/35 text-amber-50 px-2.5 py-0.5 rounded-full">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
+              <span id="trait1" class="px-2.5 py-0.5 rounded-full">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
+              <span id="trait2" class="px-2.5 py-0.5 rounded-full">✔ ১০০% পিওর ও ভালো পণ্য</span>
+              <span id="trait3" class="px-2.5 py-0.5 rounded-full">✔ ১০০% হালাল পণ্য</span>
+              <span id="trait4" class="px-2.5 py-0.5 rounded-full">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
             </div>
           </div>
         </div>
@@ -116,18 +161,18 @@
           <button
             type="button"
             onclick="openFeedbackModal()"
-            class="bg-amber-300 hover:bg-amber-200 text-stone-950 font-bold px-2.5 py-1 rounded-lg shadow transition whitespace-nowrap"
+            class="bg-amber-300 hover:bg-amber-200 text-black font-bold px-2.5 py-1 rounded-lg shadow transition whitespace-nowrap"
           >
             💬 অভিযোগ ও পরামর্শ
           </button>
 
-          <button onclick="toggleLang()" class="bg-amber-100 hover:bg-white text-stone-950 font-bold px-2.5 py-1 rounded-lg transition shadow-sm whitespace-nowrap">
+          <button onclick="toggleLang()" class="bg-white hover:bg-stone-100 text-black font-bold px-2.5 py-1 rounded-lg transition shadow-sm whitespace-nowrap">
             <span id="langBtnText">English</span>
           </button>
 
-          <button onclick="openCart()" class="relative justify-center bg-white text-rose-950 hover:bg-amber-50 font-bold px-2.5 py-1 rounded-lg shadow transition flex items-center gap-1 whitespace-nowrap">
+          <button onclick="openCart()" class="relative justify-center bg-white text-black hover:bg-stone-100 font-bold px-2.5 py-1 rounded-lg shadow transition flex items-center gap-1 whitespace-nowrap">
             <span id="cartBtnText">আমার কার্ট</span>
-            <span id="cartCount" class="bg-rose-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
+            <span id="cartCount" class="bg-red-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
           </button>
         </div>
       </div>
@@ -571,26 +616,19 @@
     let welcomeBannerTimer = null;
     let lastWelcomedProductId = null;
 
-    function getFallbackLogoSvgHtml(imgClass = 'w-full h-full object-cover') {
+    function getFallbackLogoSvgHtml(imgClass = 'w-full h-full object-contain') {
       return `
         <svg viewBox="0 0 240 240" class="${imgClass}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="জীবনের হাট লোগো">
-          <defs>
-            <linearGradient id="jhLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#9a3412" />
-              <stop offset="100%" stop-color="#9f1239" />
-            </linearGradient>
-          </defs>
-          <rect width="240" height="240" fill="url(#jhLogoGrad)" />
-          <circle cx="120" cy="112" r="76" fill="#fef3c7" fill-opacity="0.14" />
-          <path d="M58 104 H182 L168 190 H72 Z" fill="#fef3c7" stroke="#fde68a" stroke-width="5" stroke-linejoin="round" />
-          <path d="M88 104 C88 58, 152 58, 152 104" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="round" />
-          <circle cx="120" cy="146" r="18" fill="#d97706" />
-          <text x="120" y="218" text-anchor="middle" fill="#fef3c7" font-size="22" font-weight="700" font-family="Hind Siliguri, sans-serif">জীবনের হাট</text>
+          <circle cx="120" cy="112" r="76" fill="#dc2626" fill-opacity="0.14" />
+          <path d="M58 104 H182 L168 190 H72 Z" fill="#b91c1c" stroke="#991b1b" stroke-width="5" stroke-linejoin="round" />
+          <path d="M88 104 C88 58, 152 58, 152 104" fill="none" stroke="#991b1b" stroke-width="10" stroke-linecap="round" />
+          <circle cx="120" cy="146" r="18" fill="#fef3c7" />
+          <text x="120" y="218" text-anchor="middle" fill="#000000" font-size="22" font-weight="700" font-family="Hind Siliguri, sans-serif">জীবনের হাট</text>
         </svg>
       `;
     }
 
-    function getLogoHtml(imgClass = 'w-full h-full object-cover') {
+    function getLogoHtml(imgClass = 'w-full h-full object-contain') {
       const customLogo = getCustomShopLogo();
       return customLogo ? `<img src="${customLogo}" alt="জীবনের হাট লোগো" class="${imgClass}" />` : getFallbackLogoSvgHtml(imgClass);
     }
@@ -606,7 +644,7 @@
       reader.readAsDataURL(file);
     }
     function clearCustomShopLogo() { localStorage.removeItem(STORAGE_SHOP_LOGO_KEY); renderBrandLogo(); }
-    function renderBrandLogo() { const badge = document.getElementById('brandBadge'); if (badge) badge.innerHTML = getLogoHtml('w-full h-full object-cover'); }
+    function renderBrandLogo() { const badge = document.getElementById('brandBadge'); if (badge) badge.innerHTML = getLogoHtml('w-full h-full object-contain'); }
 
     function showProductWelcomeMessage(prod) {
       if (!prod) return;
@@ -635,7 +673,7 @@
     const DEFAULT_SHOP_CONTENT = {
       heroBadgeBn: 'জীবনের হাট • খাঁটি পণ্য, আস্থার বাজার',
       heroTitleBn: 'জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার।',
-      heroDescBn: 'আমরা মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে সরবরাহ করি। ভালো পণ্য, ১০০% পিওর ও ১০০% হালাল পণ্যের নিশ্চয়তায় প্রতিদিন আপনার পাশে। ডেলিভারি চার্জ: ঢাকায় ৳ ৮০, বাইরে ৳ ১৬০ | পেমেন্ট: <strong class="text-amber-300">01719326051</strong> | হেল্পলাইন: <strong class="text-amber-300">01811200048</strong>',
+      heroDescBn: 'আমরা মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে সরবরাহ করি। ভালো পণ্য, ১০০% পিওর ও ১০০% হালাল পণ্যের নিশ্চয়তায় প্রতিদিন আপনার পাশে। ডেলিভারি চার্জ: ঢাকায় ৳ ৮০, বাইরে ৳ ১৬০ | পেমেন্ট: <strong>01719326051</strong> | হেল্পলাইন: <strong>01811200048</strong>',
       traitsBn: [
         '✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে',
         '✔ ১০০% পিওর ও ভালো পণ্য',
@@ -1380,6 +1418,10 @@
       const shopContent = getShopContent();
       const receiptBadge = lang === 'bn' ? shopContent.heroBadgeBn : translateSmartText(shopContent.heroBadgeBn, 'en');
       const receiptTitle = lang === 'bn' ? shopContent.heroTitleBn : translateSmartText(shopContent.heroTitleBn, 'en');
+      const receiptDesc = lang === 'bn' ? shopContent.heroDescBn : translateSmartText(shopContent.heroDescBn, 'en');
+      const receiptTraits = (shopContent.traitsBn || [])
+        .map(tr => lang === 'bn' ? tr : translateSmartText(tr, 'en'))
+        .filter(tr => tr.trim() !== '');
 
       const itemsRowsHtml = itemsSnapshot.map(item => `
         <div class="flex justify-between text-xs py-1 border-b border-dashed border-slate-200">
@@ -1389,18 +1431,24 @@
       `).join('');
 
       const printHeaderHtml = `
-        <div id="printHeaderBox" class="hidden header-sweet-dark text-white rounded-xl p-2.5 mb-3 border border-amber-300/40">
+        <div id="printHeaderBox" class="hidden header-sweet-dark text-black rounded-xl p-2.5 mb-3">
           ${receiptBadge.trim()
             ? `<div style="text-align:center;margin-bottom:6px;">
-                 <span style="display:inline-block;background:#fcd34d;color:#1c1917;font-size:10px;font-weight:700;padding:2px 10px;border-radius:9999px;">${receiptBadge}</span>
+                 <span style="display:inline-block;background:#fcd34d;color:#000000;font-size:10px;font-weight:700;padding:2px 10px;border-radius:9999px;">${receiptBadge}</span>
                </div>`
             : ''}
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div style="width:44px;height:44px;border-radius:10px;overflow:hidden;flex-shrink:0;border:1px solid rgba(254,243,199,0.5);">
-              ${getLogoHtml('w-full h-full object-cover')}
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <div style="width:46px;height:46px;overflow:hidden;flex-shrink:0;">
+              ${getLogoHtml('w-full h-full object-contain')}
             </div>
             <div style="flex:1;min-width:0;text-align:left;">
-              <div style="font-size:14px;font-weight:700;line-height:1.25;color:#fff;">${receiptTitle}</div>
+              <div style="font-size:14px;font-weight:700;line-height:1.25;color:#000000;">${receiptTitle}</div>
+              ${receiptDesc.trim() ? `<div style="font-size:10px;line-height:1.35;color:#000000;margin-top:2px;">${receiptDesc}</div>` : ''}
+              ${receiptTraits.length
+                ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+                     ${receiptTraits.map(tr => `<span style="display:inline-block;background:rgba(255,255,255,0.95);color:#000000;font-size:9px;font-weight:600;padding:1px 7px;border-radius:9999px;">${tr}</span>`).join('')}
+                   </div>`
+                : ''}
             </div>
           </div>
         </div>
