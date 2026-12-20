@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>জীবনের হাট | Jiboner Hat</title>
-  <link rel="icon" type="image/jpeg" href="./logo.png" />
+  <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,6 +14,7 @@
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
       background-color: #fff7ed;
       color: #000000;
+      overflow-x: hidden;
     }
     #headerBanner,
     .header-sweet-dark,
@@ -83,29 +83,29 @@
     </div>
   </div>
 
-  <!-- Ultra-Compact Mobile Header -->
+  <!-- Responsive Header (Small/Medium/Large Mobile, Tablet, Laptop & Desktop) -->
   <header id="headerBanner" class="header-sweet-dark relative z-30 shadow-md border-b border-red-300 no-print">
-    <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-1.5 sm:py-3 space-y-1.5">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-2 sm:py-3 space-y-1.5">
       <div class="w-full flex justify-center">
         <span id="heroBadge" class="inline-block bg-amber-300 text-black text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm text-center mx-auto leading-tight">
           জীবনের হাট • খাঁটি পণ্য, আস্থার বাজার
         </span>
       </div>
 
-      <div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-2 sm:gap-3">
-        <div class="flex flex-row items-center gap-2.5 w-full lg:w-auto justify-center lg:justify-start">
+      <div class="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-2.5 sm:gap-3">
+        <div class="flex flex-row items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-start">
           <div class="shrink-0">
-            <div id="brandBadge" class="w-11 h-11 sm:w-24 sm:h-24 lg:w-36 lg:h-36 flex items-center justify-center overflow-hidden"></div>
+            <div id="brandBadge" class="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 xl:w-36 xl:h-36 flex items-center justify-center overflow-hidden"></div>
           </div>
 
-          <div class="space-y-0.5 text-left flex-1 min-w-0">
-            <h2 id="heroTitle" class="text-sm sm:text-xl lg:text-2xl font-bold text-black leading-tight truncate sm:whitespace-normal">জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার।</h2>
-            <p id="heroDesc" class="hidden sm:block text-black text-xs sm:text-sm leading-relaxed"></p>
-            <div id="heroTraitsContainer" class="hidden sm:flex flex-wrap items-center justify-start gap-1.5 pt-1 text-[11px] font-semibold">
-              <span id="trait1" class="px-2.5 py-0.5 rounded-full">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
-              <span id="trait2" class="px-2.5 py-0.5 rounded-full">✔ ১০০% পিওর ও ভালো পণ্য</span>
-              <span id="trait3" class="px-2.5 py-0.5 rounded-full">✔ ১০০% হালাল পণ্য</span>
-              <span id="trait4" class="px-2.5 py-0.5 rounded-full">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
+          <div class="space-y-1 text-left flex-1 min-w-0">
+            <h2 id="heroTitle" class="text-sm sm:text-lg md:text-xl lg:text-2xl font-bold text-black leading-tight break-words">জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার।</h2>
+            <p id="heroDesc" class="text-black text-[11px] sm:text-xs md:text-sm leading-relaxed break-words"></p>
+            <div id="heroTraitsContainer" class="flex flex-wrap items-center justify-start gap-1.5 pt-1 text-[10px] sm:text-[11px] font-semibold">
+              <span id="trait1" class="px-2 sm:px-2.5 py-0.5 rounded-full">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
+              <span id="trait2" class="px-2 sm:px-2.5 py-0.5 rounded-full">✔ ১০০% পিওর ও ভালো পণ্য</span>
+              <span id="trait3" class="px-2 sm:px-2.5 py-0.5 rounded-full">✔ ১০০% হালাল পণ্য</span>
+              <span id="trait4" class="px-2 sm:px-2.5 py-0.5 rounded-full">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
               <button type="button" onclick="openFeedbackModal()" class="bg-amber-300 hover:bg-amber-200 text-black font-bold px-2.5 py-0.5 rounded-lg shadow transition whitespace-nowrap">
                 💬 অভিযোগ ও পরামর্শ
               </button>
@@ -113,17 +113,15 @@
           </div>
         </div>
 
-        <div class="flex flex-col items-center lg:items-end justify-end gap-1.5 w-full lg:w-auto">
-          <!-- Sample Two-Bag Logo (Coffee lower/back bag "সোহা", White upper/front bag "মনি" matching "সোহা" bag style) -->
-          <div id="rightBagLogo" class="-mt-2 sm:-mt-4 lg:-mt-6 shrink-0 w-24 h-20 sm:w-28 sm:h-24 lg:w-36 lg:h-28 flex items-center justify-center">
+        <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-end gap-2 w-full lg:w-auto pt-1 lg:pt-0 border-t lg:border-t-0 border-red-200/60">
+          <!-- Sample Two-Bag Logo (Coffee lower/back bag "সোহা", White upper/front bag "মনি") -->
+          <div id="rightBagLogo" class="lg:-mt-6 shrink-0 w-20 h-16 sm:w-28 sm:h-22 md:w-32 md:h-24 lg:w-36 lg:h-28 flex items-center justify-center">
             <svg viewBox="0 0 260 190" class="w-full h-full object-contain drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সোহা ও মনি ব্যাগ লোগো">
-              <!-- Back / Lower Bag: Coffee color (#6f4e37) with "সোহা" -->
               <g>
                 <path d="M58 64 C58 24, 118 24, 118 64" fill="none" stroke="#3b2314" stroke-width="8" stroke-linecap="round" />
                 <rect x="34" y="64" width="108" height="106" rx="6" fill="#6f4e37" stroke="#3b2314" stroke-width="6" />
                 <text x="88" y="128" text-anchor="middle" fill="#fff7ed" font-size="31" font-weight="700" font-family="Hind Siliguri, sans-serif">সোহা</text>
               </g>
-              <!-- Front / Upper Bag: White color (#ffffff) with "মনি" (matched to "সোহা" bag width/proportions) -->
               <g>
                 <path d="M148 80 C148 44, 202 44, 202 80" fill="none" stroke="#3b2314" stroke-width="8" stroke-linecap="round" />
                 <rect x="122" y="80" width="106" height="96" rx="6" fill="#ffffff" stroke="#3b2314" stroke-width="6" />
@@ -131,13 +129,9 @@
               </g>
             </svg>
           </div>
-
-          <!-- Mobile-only quick buttons -->
-          <div class="flex sm:hidden flex-row flex-wrap items-center justify-center gap-1.5 text-[11px]">
-            <button type="button" onclick="openFeedbackModal()" class="bg-amber-300 hover:bg-amber-200 text-black font-bold px-2.5 py-1 rounded-lg shadow transition whitespace-nowrap">
-              💬 অভিযোগ ও পরামর্শ
-            </button>
-          </div>
+          <button type="button" onclick="openFeedbackModal()" class="lg:hidden bg-amber-300 hover:bg-amber-200 text-black font-bold px-2.5 py-1 rounded-lg shadow transition whitespace-nowrap text-[11px]">
+            💬 অভিযোগ ও পরামর্শ
+          </button>
         </div>
       </div>
     </div>
@@ -175,32 +169,34 @@
     </div>
   </div>
 
-  <!-- Search Bar + Highlighted Order Box + English toggle -->
+  <!-- Search Bar + Highlighted Order Box + English toggle (Responsive across all screens) -->
   <div class="bg-[#fff7ed] border-b border-amber-200/70 no-print">
-    <div class="max-w-7xl mx-auto px-3 py-2 relative flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 w-1/2 min-w-[180px]">
-        <input id="searchInput" type="text" oninput="handleSearchInput()" placeholder="পণ্য খুঁজুন (যেমন: মধু বা Honey, পেঁয়াজ বা Onion)..." class="w-full rounded-xl px-3.5 py-2 text-slate-900 bg-white border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm shadow-sm" />
-        <button id="clearSearchBtn" onclick="clearSearch()" class="bg-amber-800 hover:bg-amber-900 text-white px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap">ক্লিয়ার</button>
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-3 py-2 relative flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 w-full md:w-1/2 min-w-0">
+        <input id="searchInput" type="text" oninput="handleSearchInput()" placeholder="পণ্য খুঁজুন (যেমন: মধু বা Honey, পেঁয়াজ বা Onion)..." class="w-full min-w-0 rounded-xl px-3 py-2 text-slate-900 bg-white border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm shadow-sm" />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="bg-amber-800 hover:bg-amber-900 text-white px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0">ক্লিয়ার</button>
       </div>
-      <button onclick="openCart()" class="relative justify-center bg-red-600 hover:bg-red-700 text-white border-2 border-red-800 font-bold px-4 py-2 rounded-xl text-sm transition shadow-md ring-2 ring-red-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
-        <span id="cartBtnText">কাস্টমারের অর্ডার বক্স</span>
-        <span id="cartCount" class="bg-white text-red-700 text-xs font-bold px-2 py-0.5 rounded-full leading-none">0</span>
-      </button>
-      <button onclick="toggleLang()" class="bg-white hover:bg-stone-100 text-black border border-amber-300 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition shadow-sm whitespace-nowrap shrink-0">
-        <span id="langBtnText">English</span>
-      </button>
-      <div id="autocompleteBox" class="hidden absolute left-3 w-1/2 min-w-[180px] top-full mt-1 bg-white text-slate-900 rounded-xl shadow-xl border border-slate-200 max-h-72 overflow-y-auto z-40"></div>
+      <div class="flex items-center justify-between md:justify-end gap-2 w-full md:w-auto">
+        <button onclick="openCart()" class="relative flex-1 md:flex-initial justify-center bg-red-600 hover:bg-red-700 text-white border-2 border-red-800 font-bold px-3.5 sm:px-4 py-2 rounded-xl text-sm transition shadow-md ring-2 ring-red-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span id="cartBtnText">কাস্টমারের অর্ডার বক্স</span>
+          <span id="cartCount" class="bg-white text-red-700 text-xs font-bold px-2 py-0.5 rounded-full leading-none">0</span>
+        </button>
+        <button onclick="toggleLang()" class="bg-white hover:bg-stone-100 text-black border border-amber-300 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition shadow-sm whitespace-nowrap shrink-0">
+          <span id="langBtnText">English</span>
+        </button>
+      </div>
+      <div id="autocompleteBox" class="hidden absolute left-2.5 sm:left-3 right-2.5 sm:right-auto md:w-1/2 top-full mt-1 bg-white text-slate-900 rounded-xl shadow-xl border border-slate-200 max-h-72 overflow-y-auto z-40"></div>
     </div>
   </div>
 
   <!-- Category Filter Bar -->
-  <section class="max-w-7xl mx-auto w-full px-3 pt-2.5 no-print">
+  <section class="max-w-7xl mx-auto w-full px-2.5 sm:px-3 pt-2.5 no-print">
     <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto pb-1.5"></div>
   </section>
 
   <!-- Seller Panel -->
-  <section id="sellerPanel" class="hidden max-w-7xl mx-auto w-full px-4 pt-4 no-print">
-    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm">
+  <section id="sellerPanel" class="hidden max-w-7xl mx-auto w-full px-3 sm:px-4 pt-4 no-print">
+    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h3 id="sellerTitle" class="text-lg font-bold text-amber-950">🛠️ মালিক — নতুন পণ্য যোগ করুন</h3>
@@ -296,7 +292,7 @@
   </section>
 
   <!-- Products Grid -->
-  <main class="max-w-7xl mx-auto w-full px-3 py-3 flex-1 no-print">
+  <main class="max-w-7xl mx-auto w-full px-2.5 sm:px-3 py-3 flex-1 no-print">
     <div class="flex items-center justify-between mb-3">
       <h3 id="productsHeading" class="text-lg font-bold text-slate-800">সব পণ্য</h3>
       <span id="productCountLabel" class="text-xs text-slate-500"></span>
@@ -613,7 +609,8 @@
     }
     function getLogoHtml(imgClass = 'w-full h-full object-contain') {
       const customLogo = getCustomShopLogo();
-      return customLogo ? `<img src="${customLogo}" alt="জীবনের হাট লোগো" class="${imgClass}" />` : getFallbackLogoSvgHtml(imgClass);
+      const src = customLogo || './logo.png';
+      return `<img src="${src}" alt="জীবনের হাট লোগো" class="${imgClass}" onerror="this.outerHTML = getFallbackLogoSvgHtml('${imgClass}');" />`;
     }
     function getCustomShopLogo() { return localStorage.getItem(STORAGE_SHOP_LOGO_KEY) || ''; }
     function handleShopLogoUpload(e) {
@@ -1659,4 +1656,3 @@
   </script>
 </body>
 </html>
-
