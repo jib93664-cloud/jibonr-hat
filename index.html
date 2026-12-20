@@ -51,10 +51,12 @@
     #headerBanner #trait3 { background-color: #e0f2fe; border: 2px solid #0369a1; color: #000000; }
     #headerBanner #trait4 { background-color: #f3e8ff; border: 2px solid #7e22ce; color: #000000; }
     @media print {
+      @page { size: auto; margin: 8mm; }
       .no-print { display: none !important; }
       body { background: #fff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body > *:not(#receiptModal) { display: none !important; }
       #receiptModal { position: static !important; inset: auto !important; display: block !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
-      #receiptCard { position: static !important; box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; width: 100% !important; padding: 8px !important; margin: 0 !important; }
+      #receiptCard { position: static !important; box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; width: 100% !important; padding: 4px !important; margin: 0 !important; }
       #printHeaderBox { display: block !important; break-inside: avoid; page-break-inside: avoid; color: #000000 !important; border-radius: 10px !important; padding: 8px 10px !important; margin-bottom: 10px !important; }
     }
   </style>
@@ -83,7 +85,7 @@
     </div>
   </div>
 
-  <!-- Responsive Header (Small/Medium/Large Mobile, Tablet, Laptop & Desktop) -->
+  <!-- Responsive Header -->
   <header id="headerBanner" class="header-sweet-dark relative z-30 shadow-md border-b border-red-300 no-print">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-2 sm:py-3 space-y-1.5">
       <div class="w-full flex justify-center">
@@ -114,7 +116,6 @@
         </div>
 
         <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-end gap-2 w-full lg:w-auto pt-1 lg:pt-0 border-t lg:border-t-0 border-red-200/60">
-          <!-- Sample Two-Bag Logo (Coffee lower/back bag "সোহা", White upper/front bag "মনি") -->
           <div id="rightBagLogo" class="lg:-mt-6 shrink-0 w-20 h-16 sm:w-28 sm:h-22 md:w-32 md:h-24 lg:w-36 lg:h-28 flex items-center justify-center">
             <svg viewBox="0 0 260 190" class="w-full h-full object-contain drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সোহা ও মনি ব্যাগ লোগো">
               <g>
@@ -169,7 +170,7 @@
     </div>
   </div>
 
-  <!-- Search Bar + Highlighted Order Box + English toggle (Responsive across all screens) -->
+  <!-- Search Bar + Highlighted Order Box + English toggle -->
   <div class="bg-[#fff7ed] border-b border-amber-200/70 no-print">
     <div class="max-w-7xl mx-auto px-2.5 sm:px-3 py-2 relative flex flex-wrap md:flex-nowrap items-center justify-between gap-2">
       <div class="flex items-center gap-1.5 sm:gap-2 w-full md:w-1/2 min-w-0">
@@ -379,13 +380,13 @@
   </div>
 
   <!-- Receipt Modal -->
-  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-    <div id="receiptCard" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div id="receiptCard" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl my-auto">
       <div id="receiptContent" class="space-y-2 text-sm text-slate-800"></div>
       <div class="flex flex-wrap gap-2 mt-5 no-print">
         <button id="pinCurrentReceiptBtn" type="button" onclick="togglePinCurrentReceipt()" class="flex-1 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold py-2 rounded-xl text-sm">📌 পিন করে রাখুন</button>
-        <button id="printReceiptBtn" onclick="window.print()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2 rounded-xl text-sm">প্রিন্ট করুন</button>
-        <button id="closeReceiptBtn" onclick="closeReceipt()" class="flex-1 bg-emerald-950 hover:bg-emerald-900 text-amber-200 font-bold py-2 rounded-xl text-sm">আপনার অর্ডার কনফার্ম হয়ে গেছে</button>
+        <button id="printReceiptBtn" type="button" onclick="triggerSafePrint()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2 rounded-xl text-sm">প্রিন্ট করুন</button>
+        <button id="closeReceiptBtn" type="button" onclick="closeReceipt()" class="flex-1 bg-emerald-950 hover:bg-emerald-900 text-amber-200 font-bold py-2 rounded-xl text-sm">আপনার অর্ডার কনফার্ম হয়ে গেছে</button>
       </div>
     </div>
   </div>
@@ -445,7 +446,7 @@
 
   <script>
     const SUPABASE_URL = 'https://utocwgoahoneqznfpguk.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_UkD93U_lgkhhn8HKwZJyGA_ARzJa6QB';
+    const SUPABASE_ANON_KEY = 'sb_publishable_UkD93U_lgkhhn8HKwZJyGA_ARzJa6QB'; // <-- এখানে আপনার Supabase anon public key বসান
     const SUPABASE_BUCKET = 'product-images';
     const STORAGE_DELETED_IDS_KEY = 'jiboner_hat_deleted_product_ids_v1';
 
@@ -508,15 +509,100 @@
       } catch (err) {}
     }
 
-    async function syncOrderToSupabase(orderData) {
-      if (!isSupabaseReady() || !orderData) return;
+    async function deleteProductFromSupabase(id) {
+      if (!isSupabaseReady() || id === undefined || id === null) return { ok: false, reason: 'not_ready' };
       try {
-        await supabaseClient.from('orders').insert([{
-          order_code: orderData.orderCode, customer_name: orderData.name, phone: orderData.phone, address: orderData.address,
-          delivery_zone: deliveryZone === 'outside' ? 'outside_dhaka' : 'inside_dhaka', delivery_charge: Number(orderData.deliveryCharge) || 0,
-          subtotal: Number(orderData.subtotal) || 0, total_amount: Number(orderData.grandTotal) || 0, payment_method: orderData.payMethod || 'bkash',
-          status: 'pending', items: orderData.items || []
-        }]);
+        const idStr = String(id);
+        const numericId = Number(idStr);
+        const isNumeric = !Number.isNaN(numericId) && /^\d+$/.test(idStr);
+        const query = supabaseClient.from('products').delete();
+        const { error } = isNumeric
+          ? await query.or(`id.eq.${numericId},id.eq.${idStr}`)
+          : await query.eq('id', idStr);
+        if (error) return { ok: false, reason: error.message || 'delete_failed' };
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, reason: err?.message || 'exception' };
+      }
+    }
+
+    async function syncOrderToSupabase(orderData) {
+      if (!isSupabaseReady() || !orderData) return false;
+      try {
+        const { error } = await supabaseClient.from('orders').upsert([{
+          order_code: orderData.orderCode,
+          customer_name: orderData.name,
+          phone: orderData.phone,
+          address: orderData.address,
+          delivery_zone: deliveryZone === 'outside' ? 'outside_dhaka' : 'inside_dhaka',
+          delivery_charge: Number(orderData.deliveryCharge) || 0,
+          subtotal: Number(orderData.subtotal) || 0,
+          total_amount: Number(orderData.grandTotal) || 0,
+          advance_paid: Number(orderData.advancePaid) || 0,
+          cod_due: Number(orderData.codDue) || 0,
+          payment_method: orderData.payMethod || 'bkash',
+          trx_id: orderData.trxId || '',
+          trx_verified: Boolean(orderData.trxVerified),
+          cancelled: Boolean(orderData.cancelled),
+          pinned: Boolean(orderData.pinned),
+          status: orderData.cancelled ? 'cancelled' : 'pending',
+          items: orderData.items || [],
+          created_label: orderData.date || ''
+        }], { onConflict: 'order_code' });
+        return !error;
+      } catch (err) { return false; }
+    }
+
+    async function fetchOrdersFromSupabaseIfAvailable() {
+      if (!isSupabaseReady()) return;
+      try {
+        const { data, error } = await supabaseClient.from('orders').select('*').order('id', { ascending: false }).limit(200);
+        if (error || !Array.isArray(data)) return;
+
+        const localOrders = getOrdersRaw();
+        const mergedMap = new Map();
+
+        localOrders.forEach((o, i) => {
+          const key = o.orderCode || `LOCAL-${i}`;
+          mergedMap.set(key, { ...o, orderCode: key });
+        });
+
+        data.forEach((row, i) => {
+          const key = row.order_code || `SB-${row.id || i}`;
+          const prev = mergedMap.get(key) || {};
+          const subtotal = Number(row.subtotal ?? prev.subtotal ?? 0);
+          const deliveryCharge = Number(row.delivery_charge ?? prev.deliveryCharge ?? 0);
+          const grandTotal = Number(row.total_amount ?? prev.grandTotal ?? (subtotal + deliveryCharge));
+          const advancePaid = Number(row.advance_paid ?? prev.advancePaid ?? deliveryCharge);
+          const codDue = Number(row.cod_due ?? prev.codDue ?? Math.max(0, grandTotal - advancePaid));
+
+          mergedMap.set(key, {
+            ...prev,
+            orderCode: key,
+            name: row.customer_name || prev.name || '',
+            phone: row.phone || prev.phone || '',
+            address: row.address || prev.address || '',
+            zone: row.delivery_zone === 'outside_dhaka' ? 'ঢাকার বাইরে' : 'ঢাকার ভেতরে',
+            deliveryCharge,
+            subtotal,
+            grandTotal,
+            advancePaid,
+            codDue,
+            payMethod: row.payment_method || prev.payMethod || 'bkash',
+            trxId: row.trx_id || prev.trxId || '',
+            trxVerified: Boolean(row.trx_verified ?? prev.trxVerified),
+            cancelled: Boolean(row.cancelled ?? (row.status === 'cancelled') ?? prev.cancelled),
+            pinned: Boolean(row.pinned ?? prev.pinned),
+            items: Array.isArray(row.items) ? row.items : (prev.items || []),
+            date: row.created_label || prev.date || (row.created_at ? new Date(row.created_at).toLocaleString('bn-BD') : '')
+          });
+        });
+
+        const merged = Array.from(mergedMap.values());
+        saveOrdersRaw(merged);
+        if (!document.getElementById('ordersModal').classList.contains('hidden')) {
+          renderOrdersModalContent();
+        }
       } catch (err) {}
     }
 
@@ -524,6 +610,13 @@
       if (!isSupabaseReady() || !order) return;
       try {
         if (order.orderCode) await supabaseClient.from('orders').delete().eq('order_code', order.orderCode);
+      } catch (err) {}
+    }
+
+    async function deleteAllOrdersFromSupabaseIfPossible() {
+      if (!isSupabaseReady()) return;
+      try {
+        await supabaseClient.from('orders').delete().neq('order_code', '');
       } catch (err) {}
     }
 
@@ -571,6 +664,7 @@
     let lastWelcomedProductId = null;
 
     function verifyOwnerPinForDelete() {
+      if (!SELLER_PIN) return true;
       const entered = prompt(t('pinPrompt'));
       if (entered === null) return false;
       if (entered !== SELLER_PIN) {
@@ -1122,7 +1216,7 @@
 
       updatePinButtonLabel(); updateCodUI(); updateOrderBadgeUI();
       renderCategories(); renderProducts(); renderCartItems(); renderCartSummary(); renderMessagesUI();
-      if (!document.getElementById('ordersModal').classList.contains('hidden')) openOrdersModal();
+      if (!document.getElementById('ordersModal').classList.contains('hidden')) renderOrdersModalContent();
     }
 
     function loadCodSetting() {
@@ -1354,8 +1448,9 @@
       if (idx === -1) return;
       orders[idx].pinned = !orders[idx].pinned;
       if (!saveOrdersRaw(orders)) return;
+      syncOrderToSupabase(orders[idx]);
       updatePinButtonLabel();
-      if (!document.getElementById('ordersModal').classList.contains('hidden')) openOrdersModal();
+      if (!document.getElementById('ordersModal').classList.contains('hidden')) renderOrdersModalContent();
     }
     function toggleVerifyTrxByCode(orderCode) {
       const orders = getOrdersRaw();
@@ -1363,7 +1458,8 @@
       if (idx === -1) return;
       orders[idx].trxVerified = !Boolean(orders[idx].trxVerified);
       if (!saveOrdersRaw(orders)) return;
-      if (!document.getElementById('ordersModal').classList.contains('hidden')) openOrdersModal();
+      syncOrderToSupabase(orders[idx]);
+      if (!document.getElementById('ordersModal').classList.contains('hidden')) renderOrdersModalContent();
     }
     function toggleCancelOrderByCode(orderCode) {
       const orders = getOrdersRaw();
@@ -1372,7 +1468,8 @@
       if (!orders[idx].cancelled && !confirm(t('cancelOrderConfirm'))) return;
       orders[idx].cancelled = !orders[idx].cancelled;
       if (!saveOrdersRaw(orders)) return;
-      if (!document.getElementById('ordersModal').classList.contains('hidden')) openOrdersModal();
+      syncOrderToSupabase(orders[idx]);
+      if (!document.getElementById('ordersModal').classList.contains('hidden')) renderOrdersModalContent();
     }
     function deleteOrderPermanently(orderCode) {
       if (!verifyOwnerPinForDelete()) return;
@@ -1384,7 +1481,7 @@
       if (!saveOrdersRaw(remaining)) return;
       deleteOrderFromSupabaseIfPossible(target);
       if (activeReceiptOrderCode === orderCode) activeReceiptOrderCode = null;
-      openOrdersModal();
+      renderOrdersModalContent();
     }
     function deleteAllOrdersPermanently() {
       if (!verifyOwnerPinForDelete()) return;
@@ -1395,8 +1492,9 @@
       localStorage.removeItem(STORAGE_ORDERS_KEY);
       localStorage.setItem(STORAGE_UNREAD_ORDERS_KEY, '0');
       updateOrderBadgeUI();
+      deleteAllOrdersFromSupabaseIfPossible();
       activeReceiptOrderCode = null;
-      openOrdersModal();
+      renderOrdersModalContent();
     }
     function exportOrdersJson() {
       const orders = getOrdersRaw();
@@ -1424,7 +1522,7 @@
           });
           const merged = Array.from(map.values());
           if (!saveOrdersRaw(merged)) return;
-          openOrdersModal();
+          renderOrdersModalContent();
           alert(`মোট ${merged.length}টি অর্ডার সংরক্ষিত হয়েছে।`);
         } catch (err) { alert('ফাইল পড়া যায়নি।'); }
       };
@@ -1433,7 +1531,24 @@
     }
     function togglePinCurrentReceipt() { if (activeReceiptOrderCode) togglePinOrderByCode(activeReceiptOrderCode); }
 
-    function submitOrder(e) {
+    function triggerSafePrint() {
+      const printHeader = document.getElementById('printHeaderBox');
+      if (printHeader) printHeader.classList.remove('hidden');
+      try {
+        window.print();
+      } catch (err) {
+        const card = document.getElementById('receiptCard');
+        const printWin = window.open('', '_blank', 'width=480,height=720');
+        if (printWin && card) {
+          printWin.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Receipt</title><style>body{font-family:'Hind Siliguri',sans-serif;padding:12px;color:#000}.no-print{display:none}</style></head><body>${card.innerHTML}</body></html>`);
+          printWin.document.close();
+          printWin.focus();
+          setTimeout(() => { printWin.print(); printWin.close(); }, 250);
+        }
+      }
+    }
+
+    async function submitOrder(e) {
       e.preventDefault();
       if (cart.length === 0) { alert(t('cartAlertEmpty')); return; }
       const name = document.getElementById('custName').value.trim();
@@ -1462,7 +1577,7 @@
       const existingOrders = getOrdersRaw();
       existingOrders.unshift(orderData);
       if (!saveOrdersRaw(existingOrders)) return;
-      syncOrderToSupabase(orderData);
+      await syncOrderToSupabase(orderData);
       triggerOrderNotification(orderData);
 
       activeReceiptOrderCode = orderCode;
@@ -1524,13 +1639,22 @@
       document.getElementById('checkoutForm').reset(); setDeliveryZone('inside');
       document.getElementById('receiptModal').classList.remove('hidden');
 
-      const triggerPrint = () => requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(triggerPrint);
-      else setTimeout(triggerPrint, 400);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (!isMobile) {
+        const triggerPrint = () => requestAnimationFrame(() => requestAnimationFrame(() => triggerSafePrint()));
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(triggerPrint);
+        else setTimeout(triggerPrint, 400);
+      }
     }
 
     function closeReceipt() { document.getElementById('receiptModal').classList.add('hidden'); }
     function unlockSellerMode() {
+      if (!SELLER_PIN) {
+        sessionStorage.setItem('jh_seller_unlocked', '1');
+        document.getElementById('sellerPanel').classList.remove('hidden');
+        populateSellerContentEditor(); updateCodUI(); renderProducts(); renderMessagesUI();
+        return;
+      }
       const pin = prompt(t('pinPrompt'));
       if (pin === SELLER_PIN) {
         sessionStorage.setItem('jh_seller_unlocked', '1');
@@ -1598,13 +1722,21 @@
         await syncProductToSupabase(newProd);
       }
     }
+
     async function deleteProduct(id) {
       markProductIdAsDeleted(id);
       products = products.filter(p => String(p.id) !== String(id));
       saveProducts(); renderProducts();
+
+      if (isSupabaseReady()) {
+        const res = await deleteProductFromSupabase(id);
+        if (!res.ok) {
+          console.warn('Supabase product delete failed:', res.reason);
+        }
+      }
     }
 
-    function openOrdersModal() {
+    function renderOrdersModalContent() {
       localStorage.setItem(STORAGE_UNREAD_ORDERS_KEY, '0');
       updateOrderBadgeUI();
       const orders = getOrdersSorted();
@@ -1615,7 +1747,6 @@
           ? `মোট সংরক্ষিত অর্ডার: ${toBanglaDigitsStr(orders.length)}টি (অটো ডিলিট বন্ধ; ডিলিট করতে মালিকের পিন লাগবে)`
           : `Total saved orders: ${orders.length} (no auto-delete; owner PIN required to delete)`;
       }
-      document.getElementById('ordersModal').classList.remove('hidden');
       container.innerHTML = orders.length === 0
         ? `<p class="text-slate-500 bg-slate-50 p-6 rounded-xl text-center border">${t('noOrders')}</p>`
         : orders.map(o => `
@@ -1632,6 +1763,12 @@
             <p class="text-xs text-slate-600">${o.phone} | ${o.address} | TrxID: <strong>${o.trxId}</strong> | ${o.date || ''}</p>
           </div>
         `).join('');
+    }
+
+    async function openOrdersModal() {
+      document.getElementById('ordersModal').classList.remove('hidden');
+      renderOrdersModalContent();
+      await fetchOrdersFromSupabaseIfAvailable();
     }
     function closeOrdersModal() { document.getElementById('ordersModal').classList.add('hidden'); }
     document.addEventListener('click', e => {
@@ -1653,6 +1790,7 @@
     applyLanguageToPage();
     updateCartBadge();
     fetchProductsFromSupabaseIfAvailable();
+    fetchOrdersFromSupabaseIfAvailable();
   </script>
 </body>
 </html>
