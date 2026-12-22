@@ -63,16 +63,8 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Order Notification Toast -->
-  <div id="orderAlertBanner" class="hidden fixed top-4 right-4 z-50 max-w-sm w-full bg-stone-950 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl no-print">
-    <div class="flex items-start justify-between gap-2">
-      <div>
-        <p class="text-xs font-bold text-amber-300">🔔 নতুন অর্ডার নোটিফিকেশন</p>
-        <p id="orderAlertText" class="text-xs text-white mt-1 leading-relaxed"></p>
-      </div>
-      <button type="button" onclick="dismissOrderAlert()" class="text-amber-300 hover:text-white font-bold text-base leading-none">&times;</button>
-    </div>
-  </div>
+  <!-- Owner-Only Multiple Order Notifications Stack -->
+  <div id="orderNotificationStack" class="hidden fixed top-4 right-4 z-50 max-w-sm w-full space-y-2 max-h-[75vh] overflow-y-auto no-print"></div>
 
   <!-- Auto Product Welcome Message Toast -->
   <div id="productWelcomeBanner" class="hidden fixed bottom-5 right-4 z-50 max-w-sm w-full bg-white text-slate-900 border-2 border-amber-600 rounded-2xl p-3.5 shadow-2xl no-print">
@@ -195,7 +187,7 @@
     <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto pb-1.5"></div>
   </section>
 
-  <!-- Seller Panel -->
+  <!-- Seller Panel (Owner Only Controls: Notification Toggle + Orders List + Add Product) -->
   <section id="sellerPanel" class="hidden max-w-7xl mx-auto w-full px-3 sm:px-4 pt-4 no-print">
     <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -204,6 +196,8 @@
           <p id="sellerSubtitle" class="text-xs text-slate-600">নতুন পণ্য যোগ করলে সেটি সবার আগে দেখাবে।</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="ownerNotifToggleBtn" type="button" onclick="toggleOwnerNotifications()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition">🔔 নোটিফিকেশন: বন্ধ (OFF)</button>
+          <button id="clearNotifStackBtn" type="button" onclick="clearAllNotifications()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg">নোটিফিকেশন ক্লিয়ার</button>
           <button id="codToggleBtn" type="button" onclick="toggleCodEnabled()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition">COD: চালু (ON)</button>
           <button id="resetDefaultProdBtn" type="button" onclick="resetDefaultProducts()" class="bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-400">🔄 ডিফল্ট পণ্য ফেরান</button>
           <button id="viewOrdersBtn" onclick="openOrdersModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg relative">📋 অর্ডার তালিকা দেখুন <span id="sellerNewOrderBadge" class="hidden ml-1 bg-amber-300 text-emerald-950 font-bold px-1.5 py-0.5 rounded-full text-[11px]">0</span></button>
@@ -243,7 +237,7 @@
           <input id="newProdDesc" type="text" placeholder="যেমন: খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য" class="w-full border rounded-xl px-3 py-2 text-sm bg-white" />
         </div>
         <div class="sm:col-span-2 lg:col-span-3">
-          <label id="lblProdImageFile" class="block text-xs font-semibold text-slate-700 mb-1">পণ্যের ছবি আপলোড করুন</label>
+          <label id="lblProdImageFile" class="block text-xs font-semibold text-slate-700 mb-1">পণ্যের ছবি আপলোড করুন (অটো ৮০০×৮০০ ক্রপ ও কম্প্রেস)</label>
           <input id="newProdImageFile" type="file" accept="image/*" onchange="handleProductImageUpload(event)" class="w-full border rounded-xl px-3 py-1.5 text-xs bg-white file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-950 file:font-semibold" />
         </div>
         <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -448,15 +442,195 @@
     const SUPABASE_URL = 'https://utocwgoahoneqznfpguk.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_UkD93U_lgkhhn8HKwZJyGA_ARzJa6QB'; // <-- এখানে আপনার Supabase anon public key বসান
     const SUPABASE_BUCKET = 'product-images';
-    const STORAGE_DELETED_IDS_KEY = 'jiboner_hat_deleted_product_ids_v1';
+    const STORAGE_DELETED_IDS_KEY = 'jiboner_hat_deleted_product_ids_v2';
+    const STORAGE_PRODUCTS_KEY = 'jiboner_hat_products_v4';
+    const APP_CACHE_VERSION = 'v4';
+    const STORAGE_CACHE_VER_KEY = 'jiboner_hat_cache_version';
+    const STORAGE_PRODUCT_SYNC_VER_KEY = 'jiboner_hat_prod_sync_ver';
+
+    (function autoCleanOldCache() {
+      try {
+        const prevVer = localStorage.getItem(STORAGE_CACHE_VER_KEY);
+        if (prevVer !== APP_CACHE_VERSION) {
+          [
+            'jiboner_hat_products_v1',
+            'jiboner_hat_products_v2',
+            'jiboner_hat_products_v3',
+            'jiboner_hat_deleted_product_ids_v1'
+          ].forEach(k => localStorage.removeItem(k));
+          localStorage.setItem(STORAGE_CACHE_VER_KEY, APP_CACHE_VERSION);
+        }
+      } catch (e) {}
+    })();
 
     const supabaseClient = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
     function isSupabaseReady() { return Boolean(supabaseClient && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.trim().length > 10); }
+    function isOwnerUnlocked() { return sessionStorage.getItem('jh_seller_unlocked') === '1'; }
     function openFeedbackModal() { renderMessagesUI(); document.getElementById('feedbackModal')?.classList.remove('hidden'); }
     function closeFeedbackModal() { document.getElementById('feedbackModal')?.classList.add('hidden'); }
+
+    let productsRealtimeChannel = null;
+
+    function subscribeRealtimeUpdates() {
+      if (!isSupabaseReady() || productsRealtimeChannel) return;
+      try {
+        productsRealtimeChannel = supabaseClient
+          .channel('jiboner-hat-live-sync')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => {
+            fetchProductsFromSupabaseIfAvailable();
+          })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {
+            fetchOrdersFromSupabaseIfAvailable();
+          })
+          .subscribe((status) => {
+            if (status === 'CHANNEL_ERROR') {
+              console.warn('[Supabase Realtime] Channel error — check publication settings.');
+            }
+          });
+      } catch (err) {
+        console.error('[Supabase Realtime subscribe exception]', err);
+      }
+    }
+
+    // Owner-Only Notification State (multiple stacked notifications)
+    const SELLER_PIN = 'ashrafulalam';
+    const STORAGE_ORDERS_KEY = 'jiboner_hat_orders_v1';
+    const STORAGE_COD_ENABLED_KEY = 'jiboner_hat_cod_enabled_v1';
+    const STORAGE_SHOP_CONTENT_KEY = 'jiboner_hat_shop_content_v1';
+    const STORAGE_SHOP_LOGO_KEY = 'jiboner_hat_shop_logo_v1';
+    const STORAGE_MESSAGES_KEY = 'jiboner_hat_messages_v1';
+    const STORAGE_UNREAD_ORDERS_KEY = 'jiboner_hat_unread_orders_v1';
+    const STORAGE_OWNER_NOTIF_ENABLED_KEY = 'jiboner_hat_owner_notif_enabled_v1';
+    const STORAGE_OWNER_NOTIF_QUEUE_KEY = 'jiboner_hat_owner_notif_queue_v1';
+
+    let ownerNotificationsEnabled = false;
+
+    function loadOwnerNotificationSetting() {
+      ownerNotificationsEnabled = localStorage.getItem(STORAGE_OWNER_NOTIF_ENABLED_KEY) === 'true';
+      updateOwnerNotificationUI();
+    }
+
+    function toggleOwnerNotifications() {
+      if (!isOwnerUnlocked()) return; // Strictly owner-only
+      ownerNotificationsEnabled = !ownerNotificationsEnabled;
+      localStorage.setItem(STORAGE_OWNER_NOTIF_ENABLED_KEY, String(ownerNotificationsEnabled));
+      updateOwnerNotificationUI();
+      if (ownerNotificationsEnabled) {
+        renderOwnerNotificationStack();
+      } else {
+        hideOwnerNotificationStack();
+      }
+    }
+
+    function updateOwnerNotificationUI() {
+      const btn = document.getElementById('ownerNotifToggleBtn');
+      if (!btn) return;
+      if (ownerNotificationsEnabled) {
+        btn.textContent = '🔔 নোটিফিকেশন: চালু (ON)';
+        btn.className = 'bg-amber-400 hover:bg-amber-300 text-emerald-950 px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition';
+      } else {
+        btn.textContent = '🔕 নোটিফিকেশন: বন্ধ (OFF)';
+        btn.className = 'bg-slate-700 hover:bg-slate-800 text-amber-200 px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition';
+      }
+    }
+
+    function getNotificationQueue() {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_OWNER_NOTIF_QUEUE_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+
+    function saveNotificationQueue(list) {
+      localStorage.setItem(STORAGE_OWNER_NOTIF_QUEUE_KEY, JSON.stringify(list));
+    }
+
+    function enqueueOrderNotification(orderData) {
+      const queue = getNotificationQueue();
+      queue.unshift({
+        orderCode: orderData.orderCode,
+        name: orderData.name,
+        phone: orderData.phone,
+        grandTotal: orderData.grandTotal,
+        date: orderData.date || ''
+      });
+      saveNotificationQueue(queue.slice(0, 50));
+      if (isOwnerUnlocked() && ownerNotificationsEnabled) {
+        renderOwnerNotificationStack();
+      }
+    }
+
+    function dismissSingleNotification(orderCode) {
+      if (!isOwnerUnlocked()) return;
+      const next = getNotificationQueue().filter(n => n.orderCode !== orderCode);
+      saveNotificationQueue(next);
+      renderOwnerNotificationStack();
+    }
+
+    function clearAllNotifications() {
+      if (!isOwnerUnlocked()) return;
+      localStorage.removeItem(STORAGE_OWNER_NOTIF_QUEUE_KEY);
+      renderOwnerNotificationStack();
+    }
+
+    function hideOwnerNotificationStack() {
+      const stack = document.getElementById('orderNotificationStack');
+      if (stack) {
+        stack.innerHTML = '';
+        stack.classList.add('hidden');
+      }
+    }
+
+    function openOrderFromNotification(orderCode) {
+      if (!isOwnerUnlocked()) return;
+      openOrdersModal();
+      const target = document.getElementById(`order-card-${CSS.escape(orderCode)}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('ring-2', 'ring-amber-400');
+        setTimeout(() => target.classList.remove('ring-2', 'ring-amber-400'), 2000);
+      }
+    }
+
+    function renderOwnerNotificationStack() {
+      const stack = document.getElementById('orderNotificationStack');
+      if (!stack) return;
+      if (!isOwnerUnlocked() || !ownerNotificationsEnabled) {
+        hideOwnerNotificationStack();
+        return;
+      }
+      const queue = getNotificationQueue();
+      if (queue.length === 0) {
+        stack.innerHTML = '';
+        stack.classList.add('hidden');
+        return;
+      }
+      stack.classList.remove('hidden');
+      stack.innerHTML = `
+        <div class="bg-amber-400 text-emerald-950 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-bold shadow-lg">
+          <span>🔔 নতুন অর্ডার নোটিফিকেশন (${toBanglaDigitsStr(queue.length)}টি)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openOrdersModal()" class="underline">সব দেখুন</button>
+            <button type="button" onclick="clearAllNotifications()" class="bg-emerald-950 text-amber-200 px-2 py-0.5 rounded">ক্লিয়ার</button>
+          </div>
+        </div>
+        ${queue.map(n => `
+          <div class="bg-stone-950 text-white border-2 border-amber-400 rounded-2xl p-3.5 shadow-2xl">
+            <div class="flex items-start justify-between gap-2">
+              <button type="button" onclick="openOrderFromNotification('${String(n.orderCode).replace(/'/g, "\\'")}')" class="text-left flex-1">
+                <p class="text-xs font-bold text-amber-300">🛍️ ${n.orderCode} — ${n.name}</p>
+                <p class="text-xs text-white mt-0.5">মোট: <strong>${formatMoney(n.grandTotal)}</strong> • ${n.phone || ''}</p>
+                <p class="text-[11px] text-stone-300 mt-0.5">${n.date || ''}</p>
+              </button>
+              <button type="button" onclick="dismissSingleNotification('${String(n.orderCode).replace(/'/g, "\\'")}')" class="text-amber-300 hover:text-white font-bold text-base leading-none">&times;</button>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
 
     function getDeletedProductIds() {
       try { const list = JSON.parse(localStorage.getItem(STORAGE_DELETED_IDS_KEY) || '[]'); return Array.isArray(list) ? list.map(String) : []; }
@@ -481,16 +655,74 @@
     }
     function sortProductsLatestFirst(list) { return [...(list || [])].sort((a, b) => getProductTopRank(b) - getProductTopRank(a)); }
 
+    async function optimizeProductImageFile(file, targetSize = 800, quality = 0.82) {
+      if (!file || !String(file.type || '').startsWith('image/')) return { file: null, dataUrl: '' };
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = ev => resolve(String(ev.target?.result || ''));
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = dataUrl;
+        });
+
+        const srcW = img.naturalWidth || img.width;
+        const srcH = img.naturalHeight || img.height;
+        if (!srcW || !srcH) return { file, dataUrl };
+
+        const side = Math.min(srcW, srcH);
+        const sx = Math.floor((srcW - side) / 2);
+        const sy = Math.floor((srcH - side) / 2);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetSize;
+        canvas.height = targetSize;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return { file, dataUrl };
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetSize, targetSize);
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+        if (!blob) {
+          const fallbackUrl = canvas.toDataURL('image/jpeg', quality);
+          return { file, dataUrl: fallbackUrl };
+        }
+        const baseName = (file.name || 'product').replace(/\.[^.]+$/, '');
+        const optimizedFile = new File([blob], `${baseName}-cropped.jpg`, { type: 'image/jpeg' });
+        const optimizedUrl = canvas.toDataURL('image/jpeg', quality);
+        return { file: optimizedFile, dataUrl: optimizedUrl };
+      } catch (err) {
+        return { file, dataUrl: '' };
+      }
+    }
+
     async function uploadImageToSupabaseBucket(file) {
       if (!isSupabaseReady() || !file) return '';
       try {
-        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+        const optimized = await optimizeProductImageFile(file);
+        const uploadFile = optimized.file || file;
+        const ext = (uploadFile.name.split('.').pop() || 'jpg').toLowerCase();
         const filePath = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const { error: uploadError } = await supabaseClient.storage.from(SUPABASE_BUCKET).upload(filePath, file, { cacheControl: '3600', upsert: false });
-        if (uploadError) return '';
+        const { error: uploadError } = await supabaseClient.storage.from(SUPABASE_BUCKET).upload(filePath, uploadFile, { cacheControl: '3600', upsert: false });
+        if (uploadError) {
+          console.error('[Supabase uploadImage error]', uploadError);
+          return '';
+        }
         const { data } = supabaseClient.storage.from(SUPABASE_BUCKET).getPublicUrl(filePath);
         return data?.publicUrl || '';
-      } catch (err) { return ''; }
+      } catch (err) {
+        console.error('[Supabase uploadImage exception]', err);
+        return '';
+      }
     }
 
     async function syncProductToSupabase(prod) {
@@ -502,11 +734,17 @@
           stock: 100, image_url: prod.image_url || '', unit_label: prod.unit_label || prod.packaging_bn || '', is_active: true
         };
         const { data, error } = await supabaseClient.from('products').insert([payload]).select();
-        if (!error && Array.isArray(data) && data[0] && data[0].id !== undefined) {
+        if (error) {
+          console.error('[Supabase syncProduct error]', error);
+          return;
+        }
+        if (Array.isArray(data) && data[0] && data[0].id !== undefined) {
           const idx = products.findIndex(p => String(p.id) === String(prod.id));
           if (idx !== -1) { products[idx].id = data[0].id; products = sortProductsLatestFirst(products); saveProducts(); renderProducts(); }
         }
-      } catch (err) {}
+      } catch (err) {
+        console.error('[Supabase syncProduct exception]', err);
+      }
     }
 
     async function deleteProductFromSupabase(id) {
@@ -519,9 +757,13 @@
         const { error } = isNumeric
           ? await query.or(`id.eq.${numericId},id.eq.${idStr}`)
           : await query.eq('id', idStr);
-        if (error) return { ok: false, reason: error.message || 'delete_failed' };
+        if (error) {
+          console.error('[Supabase deleteProduct error]', error);
+          return { ok: false, reason: error.message || 'delete_failed' };
+        }
         return { ok: true };
       } catch (err) {
+        console.error('[Supabase deleteProduct exception]', err);
         return { ok: false, reason: err?.message || 'exception' };
       }
     }
@@ -549,15 +791,26 @@
           items: orderData.items || [],
           created_label: orderData.date || ''
         }], { onConflict: 'order_code' });
-        return !error;
-      } catch (err) { return false; }
+        if (error) {
+          console.error('[Supabase syncOrder error]', error);
+          return false;
+        }
+        return true;
+      } catch (err) {
+        console.error('[Supabase syncOrder exception]', err);
+        return false;
+      }
     }
 
     async function fetchOrdersFromSupabaseIfAvailable() {
       if (!isSupabaseReady()) return;
       try {
         const { data, error } = await supabaseClient.from('orders').select('*').order('id', { ascending: false }).limit(200);
-        if (error || !Array.isArray(data)) return;
+        if (error) {
+          console.error('[Supabase fetchOrders error]', error);
+          return;
+        }
+        if (!Array.isArray(data)) return;
 
         const localOrders = getOrdersRaw();
         const mergedMap = new Map();
@@ -603,62 +856,92 @@
         if (!document.getElementById('ordersModal').classList.contains('hidden')) {
           renderOrdersModalContent();
         }
-      } catch (err) {}
+      } catch (err) {
+        console.error('[Supabase fetchOrders exception]', err);
+      }
     }
 
     async function deleteOrderFromSupabaseIfPossible(order) {
       if (!isSupabaseReady() || !order) return;
       try {
         if (order.orderCode) await supabaseClient.from('orders').delete().eq('order_code', order.orderCode);
-      } catch (err) {}
+      } catch (err) {
+        console.error('[Supabase deleteOrder exception]', err);
+      }
     }
 
     async function deleteAllOrdersFromSupabaseIfPossible() {
       if (!isSupabaseReady()) return;
       try {
-        await supabaseClient.from('orders').delete().neq('order_code', '');
-      } catch (err) {}
+        await supabaseClient.from('orders').delete().gt('id', 0);
+      } catch (err) {
+        console.error('[Supabase deleteAllOrders exception]', err);
+      }
     }
 
     async function fetchProductsFromSupabaseIfAvailable() {
       if (!isSupabaseReady()) return;
       try {
-        const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
-        if (error || !Array.isArray(data) || data.length === 0) return;
+        const { data, error } = await supabaseClient
+          .from('products')
+          .select('*')
+          .order('id', { ascending: false });
+
+        if (error) {
+          console.error('[Supabase fetchProducts error]', error);
+          return;
+        }
+        if (!Array.isArray(data)) return;
+
         const deletedSet = new Set(getDeletedProductIds());
         const nowStamp = Date.now();
-        const mapped = data.filter(row => !deletedSet.has(String(row.id))).map((row, idx) => {
-          const rawTitle = row.title_bn || row.title_en || 'পণ্য';
-          const titlePair = buildBilingualProductFields(rawTitle, row.title_en);
-          const rawDesc = row.description_bn || row.description_en || '';
-          const descPair = buildBilingualProductFields(rawDesc, row.description_en);
-          const customUnit = String(row.unit_label || '').trim();
-          const packPair = buildBilingualPackagingPair(customUnit);
-          const parsedFromLabel = parseWeightStringToKg(customUnit);
-          const existingMatch = products.find(p => String(p.id) === String(row.id));
-          const topRank = existingMatch ? getProductTopRank(existingMatch) : (nowStamp - ((idx + 1) * 1000));
-          return {
-            id: row.id || (Date.now() + idx), name_bn: titlePair.bn, name_en: titlePair.en, category: row.category || 'খাবার ও মুদি',
-            price: Number(row.price) || 0, packaging_bn: packPair.bn, packaging_en: packPair.en, unit_label: packPair.bn || customUnit,
-            weightKg: parsedFromLabel > 0 ? parsedFromLabel : (existingMatch?.weightKg || 0), description_bn: descPair.bn || 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।',
-            description_en: descPair.en || 'Pure, quality & 100% Halal product.', emoji: '🛍️', image_url: row.image_url || '',
-            addedAt: existingMatch?.addedAt || topRank, sortOrder: topRank, keywords: expandSynonyms(rawTitle)
-          };
-        });
-        const localOnly = products.filter(p => !deletedSet.has(String(p.id)) && !mapped.some(m => String(m.id) === String(p.id)));
-        products = sortProductsLatestFirst([...localOnly, ...mapped]);
-        saveProducts(); renderProducts();
-      } catch (err) {}
-    }
 
-    const SELLER_PIN = 'ashrafulalam';
-    const STORAGE_PRODUCTS_KEY = 'jiboner_hat_products_v2';
-    const STORAGE_ORDERS_KEY = 'jiboner_hat_orders_v1';
-    const STORAGE_COD_ENABLED_KEY = 'jiboner_hat_cod_enabled_v1';
-    const STORAGE_SHOP_CONTENT_KEY = 'jiboner_hat_shop_content_v1';
-    const STORAGE_SHOP_LOGO_KEY = 'jiboner_hat_shop_logo_v1';
-    const STORAGE_MESSAGES_KEY = 'jiboner_hat_messages_v1';
-    const STORAGE_UNREAD_ORDERS_KEY = 'jiboner_hat_unread_orders_v1';
+        const mapped = data
+          .filter(row => row.is_active !== false && !deletedSet.has(String(row.id)))
+          .map((row, idx) => {
+            const rawTitle = row.title_bn || row.title_en || 'পণ্য';
+            const titlePair = buildBilingualProductFields(rawTitle, row.title_en);
+            const rawDesc = row.description_bn || row.description_en || '';
+            const descPair = buildBilingualProductFields(rawDesc, row.description_en);
+            const customUnit = String(row.unit_label || '').trim();
+            const packPair = buildBilingualPackagingPair(customUnit);
+            const parsedFromLabel = parseWeightStringToKg(customUnit);
+            const existingMatch = products.find(p => String(p.id) === String(row.id));
+            const topRank = existingMatch ? getProductTopRank(existingMatch) : (nowStamp - ((idx + 1) * 1000));
+
+            return {
+              id: row.id,
+              name_bn: titlePair.bn,
+              name_en: titlePair.en,
+              category: row.category || 'খাবার ও মুদি',
+              price: Number(row.price) || 0,
+              packaging_bn: packPair.bn,
+              packaging_en: packPair.en,
+              unit_label: packPair.bn || customUnit,
+              weightKg: parsedFromLabel > 0 ? parsedFromLabel : (existingMatch?.weightKg || 0),
+              description_bn: descPair.bn || 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।',
+              description_en: descPair.en || 'Pure, quality & 100% Halal product.',
+              emoji: '🛍️',
+              image_url: row.image_url || '',
+              addedAt: existingMatch?.addedAt || topRank,
+              sortOrder: topRank,
+              keywords: expandSynonyms(rawTitle)
+            };
+          });
+
+        const pendingLocal = products.filter(
+          p => String(p.id).startsWith('local-') && !deletedSet.has(String(p.id))
+        );
+
+        const serverVer = String(data[0]?.updated_at || data.length);
+        localStorage.setItem(STORAGE_PRODUCT_SYNC_VER_KEY, serverVer);
+        products = sortProductsLatestFirst([...pendingLocal, ...mapped]);
+        saveProducts();
+        renderProducts();
+      } catch (err) {
+        console.error('[Supabase fetchProducts exception]', err);
+      }
+    }
 
     let welcomeBannerTimer = null;
     let lastWelcomedProductId = null;
@@ -848,7 +1131,7 @@
       const list = getCustomerMessages();
       const pubBox = document.getElementById('publicMessagesThread');
       const sellerBox = document.getElementById('sellerMessagesList');
-      const isSellerUnlocked = sessionStorage.getItem('jh_seller_unlocked') === '1';
+      const unlocked = isOwnerUnlocked();
 
       if (pubBox) {
         pubBox.innerHTML = list.length === 0
@@ -861,7 +1144,7 @@
             </div>
           `).join('');
       }
-      if (sellerBox && isSellerUnlocked) {
+      if (sellerBox && unlocked) {
         sellerBox.innerHTML = list.length === 0
           ? `<p class="text-xs text-slate-500">কোনো অভিযোগ বা পরামর্শ আসেনি।</p>`
           : list.map(m => `
@@ -882,12 +1165,11 @@
       const unread = Number(localStorage.getItem(STORAGE_UNREAD_ORDERS_KEY) || '0') + 1;
       localStorage.setItem(STORAGE_UNREAD_ORDERS_KEY, String(unread));
       updateOrderBadgeUI();
-      const banner = document.getElementById('orderAlertBanner');
-      const alertText = document.getElementById('orderAlertText');
-      if (banner && alertText) { alertText.textContent = `অর্ডার ${orderData.orderCode} (${orderData.name}) — মোট ${formatMoney(orderData.grandTotal)}`; banner.classList.remove('hidden'); }
-      document.title = `(${unread}) ${lang === 'bn' ? 'জীবনের হাট | নতুন অর্ডার' : 'Jiboner Hat | New Order'}`;
+      enqueueOrderNotification(orderData);
+      if (isOwnerUnlocked()) {
+        document.title = `(${unread}) ${lang === 'bn' ? 'জীবনের হাট | নতুন অর্ডার' : 'Jiboner Hat | New Order'}`;
+      }
     }
-    function dismissOrderAlert() { document.getElementById('orderAlertBanner')?.classList.add('hidden'); }
     function updateOrderBadgeUI() {
       const unread = Number(localStorage.getItem(STORAGE_UNREAD_ORDERS_KEY) || '0');
       const badge = document.getElementById('sellerNewOrderBadge');
@@ -981,7 +1263,7 @@
         viewOrdersBtn: '📋 অর্ডার তালিকা দেখুন', lockSellerBtn: 'লক করুন', lblProdName: 'পণ্যের নাম *', newProdNamePlaceholder: 'যেমন: সুন্দরবনের মধু',
         lblProdCategory: 'ক্যাটাগরি *', lblProdPrice: 'পণ্যের মূল্য (৳) *', newProdPricePlaceholder: 'যেমন: 650', lblProdPackaging: 'প্যাকেজিং / ওজন',
         newProdPackagingPlaceholder: 'যেমন: ৫০০ গ্রাম', lblProdCustomDelivery: 'নির্দিষ্ট ডেলিভারি চার্জ (৳)', newProdCustomDeliveryPlaceholder: 'ফাঁকা রাখলে অটো',
-        lblProdDesc: 'বিবরণ', newProdDescPlaceholder: 'যেমন: ১০০% হালাল পণ্য', lblProdImageFile: 'ছবি আপলোড করুন',
+        lblProdDesc: 'বিবরণ', newProdDescPlaceholder: 'যেমন: ১০০% হালাল পণ্য', lblProdImageFile: 'ছবি আপলোড করুন (অটো ৮০০×৮০০ ক্রপ ও কম্প্রেস)',
         cancelAddProdBtn: 'বাতিল করুন', addProdBtn: 'দোকানে যোগ করুন', packagingPrefix: 'পরিমাণ', weightPrefix: 'ওজন',
         autoChargePrefix: 'অটো ডেলিভারি', customChargePrefix: 'নির্দিষ্ট ডেলিভারি', deleteBtn: 'ডিলিট', addToCartBtn: 'অর্ডার করুন', addedToCartBtn: '✔ অর্ডার বক্সে যোগ হয়েছে',
         noProducts: 'কোনো পণ্য পাওয়া যায়নি।', productCountSuffix: 'টি পণ্য', searchResultPrefix: 'সার্চ ফলাফল', zoneHeading: 'ডেলিভারি এলাকা নির্বাচন করুন:',
@@ -1013,7 +1295,7 @@
         viewOrdersBtn: '📋 View Orders', lockSellerBtn: 'Lock', lblProdName: 'Product Name *', newProdNamePlaceholder: 'e.g., Honey',
         lblProdCategory: 'Category *', lblProdPrice: 'Price (৳) *', newProdPricePlaceholder: 'e.g., 650', lblProdPackaging: 'Weight',
         newProdPackagingPlaceholder: 'e.g., 500g', lblProdCustomDelivery: 'Fixed Delivery (৳)', newProdCustomDeliveryPlaceholder: 'Optional',
-        lblProdDesc: 'Description', newProdDescPlaceholder: 'Optional', lblProdImageFile: 'Upload Image',
+        lblProdDesc: 'Description', newProdDescPlaceholder: 'Optional', lblProdImageFile: 'Upload Image (Auto 800x800 Crop & Compress)',
         cancelAddProdBtn: 'Cancel', addProdBtn: 'Add to Store', packagingPrefix: 'Qty', weightPrefix: 'Weight',
         autoChargePrefix: 'Auto Delivery', customChargePrefix: 'Fixed Delivery', deleteBtn: 'Delete', addToCartBtn: 'অর্ডার করুন', addedToCartBtn: '✔ Added',
         noProducts: 'No products found.', productCountSuffix: 'items', searchResultPrefix: 'Results', zoneHeading: 'Select Delivery Zone:',
@@ -1214,7 +1496,7 @@
       document.getElementById('footerContact').innerHTML = t('footerContact');
       document.getElementById('sellerModeBtn').textContent = t('sellerModeBtn');
 
-      updatePinButtonLabel(); updateCodUI(); updateOrderBadgeUI();
+      updatePinButtonLabel(); updateCodUI(); updateOrderBadgeUI(); updateOwnerNotificationUI();
       renderCategories(); renderProducts(); renderCartItems(); renderCartSummary(); renderMessagesUI();
       if (!document.getElementById('ordersModal').classList.contains('hidden')) renderOrdersModalContent();
     }
@@ -1225,6 +1507,7 @@
       updateCodUI();
     }
     function toggleCodEnabled() {
+      if (!isOwnerUnlocked()) return;
       codEnabled = !codEnabled;
       localStorage.setItem(STORAGE_COD_ENABLED_KEY, String(codEnabled));
       customAdvanceInputValue = null;
@@ -1256,6 +1539,7 @@
     }
     function saveProducts() { localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(sortProductsLatestFirst(products))); }
     function resetDefaultProducts() {
+      if (!isOwnerUnlocked()) return;
       if (!confirm(t('resetConfirmMsg'))) return;
       localStorage.removeItem(STORAGE_DELETED_IDS_KEY);
       products = sortProductsLatestFirst([...DEFAULT_PRODUCTS]);
@@ -1290,7 +1574,7 @@
       const grid = document.getElementById('productsGrid');
       const heading = document.getElementById('productsHeading');
       const countLabel = document.getElementById('productCountLabel');
-      const isSellerUnlocked = sessionStorage.getItem('jh_seller_unlocked') === '1';
+      const unlocked = isOwnerUnlocked();
 
       heading.textContent = searchQuery.trim() ? `${t('searchResultPrefix')}: "${searchQuery.trim()}"` : getCategoryDisplayName(activeCategory);
       const filtered = sortProductsLatestFirst(products.filter(p => (searchQuery.trim() ? true : (activeCategory === 'সব পণ্য' || p.category === activeCategory)) && matchesSearch(p, searchQuery)));
@@ -1329,7 +1613,7 @@
             </div>
             <div class="mt-4 flex items-center gap-2">
               <button onclick="event.stopPropagation(); addToCart('${safeId}')" class="flex-1 ${isJustAdded ? 'bg-amber-400 text-emerald-950 font-bold' : 'bg-emerald-700 hover:bg-emerald-800 text-white font-semibold'} py-2 rounded-xl text-sm transition">${isJustAdded ? t('addedToCartBtn') : t('addToCartBtn')}</button>
-              ${isSellerUnlocked ? `<button onclick="event.stopPropagation(); deleteProduct('${safeId}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold px-3 py-2 rounded-xl text-xs">${t('deleteBtn')}</button>` : ''}
+              ${unlocked ? `<button onclick="event.stopPropagation(); deleteProduct('${safeId}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold px-3 py-2 rounded-xl text-xs">${t('deleteBtn')}</button>` : ''}
             </div>
           </div>
         `;
@@ -1433,7 +1717,11 @@
       }
     }
     function getOrdersSorted() {
-      return [...getOrdersRaw()].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+      return [...getOrdersRaw()].sort((a, b) => {
+        const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+        if (pinDiff !== 0) return pinDiff;
+        return String(b.orderCode || '').localeCompare(String(a.orderCode || ''));
+      });
     }
 
     function updatePinButtonLabel() {
@@ -1480,6 +1768,7 @@
       const remaining = orders.filter(o => o.orderCode !== orderCode);
       if (!saveOrdersRaw(remaining)) return;
       deleteOrderFromSupabaseIfPossible(target);
+      dismissSingleNotification(orderCode);
       if (activeReceiptOrderCode === orderCode) activeReceiptOrderCode = null;
       renderOrdersModalContent();
     }
@@ -1493,6 +1782,7 @@
       localStorage.setItem(STORAGE_UNREAD_ORDERS_KEY, '0');
       updateOrderBadgeUI();
       deleteAllOrdersFromSupabaseIfPossible();
+      clearAllNotifications();
       activeReceiptOrderCode = null;
       renderOrdersModalContent();
     }
@@ -1652,30 +1942,40 @@
       if (!SELLER_PIN) {
         sessionStorage.setItem('jh_seller_unlocked', '1');
         document.getElementById('sellerPanel').classList.remove('hidden');
-        populateSellerContentEditor(); updateCodUI(); renderProducts(); renderMessagesUI();
+        populateSellerContentEditor(); updateCodUI(); updateOwnerNotificationUI();
+        if (ownerNotificationsEnabled) renderOwnerNotificationStack();
+        renderProducts(); renderMessagesUI();
         return;
       }
       const pin = prompt(t('pinPrompt'));
       if (pin === SELLER_PIN) {
         sessionStorage.setItem('jh_seller_unlocked', '1');
         document.getElementById('sellerPanel').classList.remove('hidden');
-        populateSellerContentEditor(); updateCodUI(); renderProducts(); renderMessagesUI();
+        populateSellerContentEditor(); updateCodUI(); updateOwnerNotificationUI();
+        if (ownerNotificationsEnabled) renderOwnerNotificationStack();
+        renderProducts(); renderMessagesUI();
       } else if (pin !== null) alert(t('wrongPin'));
     }
-    function lockSellerMode() { sessionStorage.removeItem('jh_seller_unlocked'); document.getElementById('sellerPanel').classList.add('hidden'); renderProducts(); }
+    function lockSellerMode() {
+      sessionStorage.removeItem('jh_seller_unlocked');
+      document.getElementById('sellerPanel').classList.add('hidden');
+      hideOwnerNotificationStack();
+      document.title = lang === 'bn' ? 'জীবনের হাট | Jiboner Hat' : 'Jiboner Hat | জীবনের হাট';
+      renderProducts();
+    }
 
-    function handleProductImageUpload(e) {
+    async function handleProductImageUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) { selectedProductImageFile = null; uploadedProductImageData = ''; document.getElementById('imageUploadPreviewBox').classList.add('hidden'); return; }
-      selectedProductImageFile = file;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        uploadedProductImageData = ev.target.result || '';
+      const optimized = await optimizeProductImageFile(file);
+      selectedProductImageFile = optimized.file || file;
+      uploadedProductImageData = optimized.dataUrl || '';
+      if (uploadedProductImageData) {
+        const kb = selectedProductImageFile ? Math.max(1, Math.round(selectedProductImageFile.size / 1024)) : 0;
         document.getElementById('imageUploadPreviewImg').src = uploadedProductImageData;
-        document.getElementById('imageUploadFileName').textContent = file.name;
+        document.getElementById('imageUploadFileName').textContent = kb ? `${file.name} (৮০০×৮০০, ~${kb} KB)` : file.name;
         document.getElementById('imageUploadPreviewBox').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
+      }
     }
     function cancelNewProductForm() {
       document.getElementById('addProductForm').reset();
@@ -1685,6 +1985,7 @@
 
     async function addNewProduct(e) {
       e.preventDefault();
+      if (!isOwnerUnlocked()) return;
       const nameInput = document.getElementById('newProdName').value.trim();
       const category = document.getElementById('newProdCategory').value;
       const price = Number(normalizeDigits(document.getElementById('newProdPrice').value));
@@ -1699,12 +2000,20 @@
       const maxExistingRank = products.reduce((max, item) => Math.max(max, getProductTopRank(item)), 0);
       const nowStamp = Math.max(Date.now(), maxExistingRank + 1000);
 
+      let fileToUpload = selectedProductImageFile;
+      let previewUrl = uploadedProductImageData || '';
+      if (fileToUpload && !previewUrl) {
+        const optimized = await optimizeProductImageFile(fileToUpload);
+        fileToUpload = optimized.file || fileToUpload;
+        previewUrl = optimized.dataUrl || '';
+      }
+
       const newProd = {
         id: nowStamp, name_bn: titlePair.bn, name_en: titlePair.en, category, price,
         packaging_bn: packPair.bn, packaging_en: packPair.en, unit_label: packPair.bn, weightKg: 0,
         customDeliveryCharge: customDeliveryRaw !== '' ? parseFloat(normalizeDigits(customDeliveryRaw)) : null,
         description_bn: descPair.bn, description_en: descPair.en, emoji: '🛍️',
-        image_url: uploadedProductImageData || '', addedAt: nowStamp, sortOrder: nowStamp, keywords: expandSynonyms(nameInput)
+        image_url: previewUrl, addedAt: nowStamp, sortOrder: nowStamp, keywords: expandSynonyms(nameInput)
       };
       newProd.weightKg = inferUnitWeightKg(newProd);
       unmarkProductIdAsDeleted(nowStamp);
@@ -1712,7 +2021,6 @@
       saveProducts();
       activeCategory = category;
       renderCategories(); renderProducts();
-      const fileToUpload = selectedProductImageFile;
       cancelNewProductForm();
       if (isSupabaseReady()) {
         if (fileToUpload) {
@@ -1724,14 +2032,17 @@
     }
 
     async function deleteProduct(id) {
+      if (!isOwnerUnlocked()) return;
       markProductIdAsDeleted(id);
       products = products.filter(p => String(p.id) !== String(id));
-      saveProducts(); renderProducts();
+      saveProducts();
+      renderProducts();
 
       if (isSupabaseReady()) {
         const res = await deleteProductFromSupabase(id);
         if (!res.ok) {
-          console.warn('Supabase product delete failed:', res.reason);
+          alert('Supabase থেকে ডিলিট করা যায়নি: ' + res.reason);
+          await fetchProductsFromSupabaseIfAvailable();
         }
       }
     }
@@ -1744,25 +2055,31 @@
       const countNote = document.getElementById('ordersTotalCountNote');
       if (countNote) {
         countNote.textContent = lang === 'bn'
-          ? `মোট সংরক্ষিত অর্ডার: ${toBanglaDigitsStr(orders.length)}টি (অটো ডিলিট বন্ধ; ডিলিট করতে মালিকের পিন লাগবে)`
-          : `Total saved orders: ${orders.length} (no auto-delete; owner PIN required to delete)`;
+          ? `মোট সংরক্ষিত অর্ডার: ${toBanglaDigitsStr(orders.length)}টি (নোটিফিকেশন অফ থাকলেও এখান থেকে সরাসরি অর্ডার দেখা যাবে)`
+          : `Total saved orders: ${orders.length} (accessible directly even when notifications are OFF)`;
       }
       container.innerHTML = orders.length === 0
         ? `<p class="text-slate-500 bg-slate-50 p-6 rounded-xl text-center border">${t('noOrders')}</p>`
-        : orders.map(o => `
-          <div class="border rounded-xl p-3.5 ${o.cancelled ? 'bg-rose-50/70 border-rose-300' : (o.pinned ? 'bg-amber-50 border-amber-300' : 'bg-slate-50')} space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-emerald-900">
-              <span>${o.pinned ? '📌 ' : ''}${o.orderCode} — ${o.name} <span class="text-xs font-semibold text-slate-600">(${formatMoney(o.grandTotal)})</span></span>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="toggleVerifyTrxByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-amber-300 text-slate-900">${o.trxVerified ? t('unverifyTrxBtn') : t('verifyTrxBtn')}</button>
-                <button type="button" onclick="togglePinOrderByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-white border">${o.pinned ? t('unpinBtn') : t('pinBtn')}</button>
-                <button type="button" onclick="toggleCancelOrderByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-slate-700 text-white">${o.cancelled ? t('restoreOrderBtn') : t('cancelOrderBtn')}</button>
-                <button type="button" onclick="deleteOrderPermanently('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded bg-rose-700 hover:bg-rose-800 text-white font-bold">🗑️ ডিলিট</button>
+        : orders.map(o => {
+          const itemsHtml = Array.isArray(o.items) && o.items.length > 0
+            ? `<div class="mt-1.5 pt-1.5 border-t border-slate-200 text-xs text-slate-700 space-y-0.5">${o.items.map(it => `<div>• ${getProductTitleByLang(it)} × ${lang === 'bn' ? toBanglaDigitsStr(it.qty || 1) : (it.qty || 1)} (${formatMoney((it.price || 0) * (it.qty || 1))})</div>`).join('')}</div>`
+            : '';
+          return `
+            <div id="order-card-${o.orderCode}" class="border rounded-xl p-3.5 ${o.cancelled ? 'bg-rose-50/70 border-rose-300' : (o.pinned ? 'bg-amber-50 border-amber-300' : 'bg-slate-50')} space-y-1.5 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-emerald-900">
+                <span>${o.pinned ? '📌 ' : ''}${o.orderCode} — ${o.name} <span class="text-xs font-semibold text-slate-600">(${formatMoney(o.grandTotal)} | অগ্রিম ${formatMoney(o.advancePaid || 0)} | বাকি ${formatMoney(o.codDue || 0)})</span></span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="toggleVerifyTrxByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-amber-300 text-slate-900">${o.trxVerified ? t('unverifyTrxBtn') : t('verifyTrxBtn')}</button>
+                  <button type="button" onclick="togglePinOrderByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-white border">${o.pinned ? t('unpinBtn') : t('pinBtn')}</button>
+                  <button type="button" onclick="toggleCancelOrderByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-slate-700 text-white">${o.cancelled ? t('restoreOrderBtn') : t('cancelOrderBtn')}</button>
+                  <button type="button" onclick="deleteOrderPermanently('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded bg-rose-700 hover:bg-rose-800 text-white font-bold">🗑️ ডিলিট</button>
+                </div>
               </div>
+              <p class="text-xs text-slate-600">${o.phone} | ${o.address} | ${getPaymentMethodLabel(o.payMethod)} TrxID: <strong>${o.trxId}</strong> | ${o.date || ''}</p>
+              ${itemsHtml}
             </div>
-            <p class="text-xs text-slate-600">${o.phone} | ${o.address} | TrxID: <strong>${o.trxId}</strong> | ${o.date || ''}</p>
-          </div>
-        `).join('');
+          `;
+        }).join('');
     }
 
     async function openOrdersModal() {
@@ -1782,15 +2099,18 @@
     });
 
     loadCodSetting();
+    loadOwnerNotificationSetting();
     loadProducts();
-    if (sessionStorage.getItem('jh_seller_unlocked') === '1') {
+    if (isOwnerUnlocked()) {
       document.getElementById('sellerPanel').classList.remove('hidden');
       populateSellerContentEditor();
+      if (ownerNotificationsEnabled) renderOwnerNotificationStack();
     }
     applyLanguageToPage();
     updateCartBadge();
     fetchProductsFromSupabaseIfAvailable();
     fetchOrdersFromSupabaseIfAvailable();
+    subscribeRealtimeUpdates();
   </script>
 </body>
 </html>
