@@ -67,13 +67,13 @@
   <div id="orderNotificationStack" class="hidden fixed top-4 right-4 z-50 max-w-sm w-full space-y-2 max-h-[75vh] overflow-y-auto no-print"></div>
 
   <!-- Auto Product Welcome Message Toast -->
-  <div id="productWelcomeBanner" class="hidden fixed bottom-5 right-4 z-50 max-w-sm w-full bg-white text-slate-900 border-2 border-amber-600 rounded-2xl p-3.5 shadow-2xl no-print">
-    <div class="flex items-start justify-between gap-2">
-      <div>
-        <p id="productWelcomeTitle" class="text-xs font-bold text-amber-900">👋 জীবনের হাট-এ স্বাগতম!</p>
-        <p id="productWelcomeBody" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
+  <div id="productWelcomeBanner" class="hidden fixed bottom-5 right-4 left-4 sm:left-auto z-[70] max-w-lg w-auto sm:w-full bg-gradient-to-br from-amber-50 via-white to-emerald-50 text-slate-900 border-[3px] border-amber-500 rounded-2xl p-5 sm:p-6 shadow-2xl ring-4 ring-amber-200/80 no-print">
+    <div class="flex items-start justify-between gap-3">
+      <div class="space-y-2 min-w-0 flex-1">
+        <p id="productWelcomeTitle" class="text-lg sm:text-xl font-extrabold text-amber-950 flex items-center gap-1.5">👋 জীবনের হাট-এ স্বাগতম!</p>
+        <p id="productWelcomeBody" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed whitespace-normal break-words tabular-nums"></p>
       </div>
-      <button type="button" onclick="dismissProductWelcome()" class="text-slate-400 hover:text-slate-800 font-bold text-base leading-none">&times;</button>
+      <button type="button" onclick="dismissProductWelcome()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-lg px-3 py-1 font-extrabold text-xl leading-none shrink-0">&times;</button>
     </div>
   </div>
 
@@ -86,7 +86,7 @@
         </span>
       </div>
 
-      <div class="flex flex-col lg:flex-row items-center lg:items-end justify-between gap-2.5 sm:gap-3">
+      <div class="flex flex-row items-start lg:items-end justify-between gap-2 sm:gap-3">
         <div class="flex flex-row items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-start">
           <div class="shrink-0">
             <div id="brandBadge" class="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 xl:w-36 xl:h-36 flex items-center justify-center overflow-hidden"></div>
@@ -242,7 +242,7 @@
         </div>
         <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
           <div id="imageUploadPreviewBox" class="hidden flex items-center gap-2.5 bg-white border rounded-xl px-3 py-1.5">
-            <img id="imageUploadPreviewImg" src="" alt="Preview" class="w-10 h-10 object-cover rounded-lg" />
+            <img id="imageUploadPreviewImg" src="" alt="Preview" class="w-10 h-10 object-contain bg-white rounded-lg" />
             <span id="imageUploadFileName" class="text-xs text-slate-600 font-medium"></span>
           </div>
           <div class="flex flex-wrap items-center gap-2 ml-auto">
@@ -376,11 +376,19 @@
   <!-- Receipt Modal -->
   <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
     <div id="receiptCard" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl my-auto">
+      <div id="orderConfirmBanner" class="no-print mb-4 rounded-2xl border-2 border-emerald-500 bg-gradient-to-br from-emerald-50 via-white to-amber-50 p-4 shadow-sm space-y-1.5">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-sm">✓</span>
+          <p id="confirmBannerHeading" class="text-sm sm:text-base font-bold text-emerald-900">অভিনন্দন! আপনার অর্ডারটি সফলভাবে কনফার্ম হয়েছে।</p>
+        </div>
+        <p id="confirmBannerBody" class="text-xs text-slate-700 leading-relaxed"></p>
+        <p id="confirmBannerClosing" class="text-[11px] font-semibold text-amber-900 pt-0.5"></p>
+      </div>
       <div id="receiptContent" class="space-y-2 text-sm text-slate-800"></div>
       <div class="flex flex-wrap gap-2 mt-5 no-print">
         <button id="pinCurrentReceiptBtn" type="button" onclick="togglePinCurrentReceipt()" class="flex-1 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold py-2 rounded-xl text-sm">📌 পিন করে রাখুন</button>
         <button id="printReceiptBtn" type="button" onclick="triggerSafePrint()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2 rounded-xl text-sm">প্রিন্ট করুন</button>
-        <button id="closeReceiptBtn" type="button" onclick="closeReceipt()" class="flex-1 bg-emerald-950 hover:bg-emerald-900 text-amber-200 font-bold py-2 rounded-xl text-sm">আপনার অর্ডার কনফার্ম হয়ে গেছে</button>
+        <button id="closeReceiptBtn" type="button" onclick="saveReceiptCopy()" class="flex-1 bg-emerald-950 hover:bg-emerald-900 text-amber-200 font-bold py-2 rounded-xl text-sm">সেভ করুন</button>
       </div>
     </div>
   </div>
@@ -399,8 +407,18 @@
             ⬆ রিস্টোর
             <input type="file" accept="application/json" onchange="importOrdersJson(event)" class="hidden" />
           </label>
+          <button id="deleteSelectedOrdersBtn" type="button" onclick="deleteSelectedOrdersPermanently()" disabled class="text-xs bg-rose-600 hover:bg-rose-700 disabled:bg-rose-200 disabled:text-rose-400 text-white font-bold px-2.5 py-1.5 rounded-lg transition">☑️ মার্ক করা ডিলিট (<span id="selectedOrdersCount">0</span>)</button>
           <button type="button" onclick="deleteAllOrdersPermanently()" class="text-xs bg-rose-700 hover:bg-rose-800 text-white font-bold px-2.5 py-1.5 rounded-lg">🗑️ সব ডিলিট</button>
           <button type="button" onclick="closeOrdersModal()" class="text-slate-500 hover:text-slate-800 text-2xl font-bold leading-none px-1">&times;</button>
+        </div>
+      </div>
+      <div id="ordersSelectionBar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-amber-50 border border-amber-300 rounded-xl px-3.5 py-2 text-xs">
+        <label class="inline-flex items-center gap-2 font-bold text-amber-950 cursor-pointer select-none">
+          <input id="selectAllOrdersCheckbox" type="checkbox" onchange="toggleSelectAllOrders(this.checked)" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+          <span>সব অর্ডার মার্ক করুন</span>
+        </label>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearSelectedOrders()" class="text-slate-700 hover:text-slate-950 font-semibold underline">মার্ক ক্লিয়ার</button>
         </div>
       </div>
       <div id="ordersListContainer" class="space-y-3 text-sm"></div>
@@ -444,6 +462,7 @@
     const SUPABASE_BUCKET = 'product-images';
     const STORAGE_DELETED_IDS_KEY = 'jiboner_hat_deleted_product_ids_v2';
     const STORAGE_PRODUCTS_KEY = 'jiboner_hat_products_v4';
+    const STORAGE_PRODUCT_RANKS_KEY = 'jiboner_hat_top_product_ranks_v1';
     const APP_CACHE_VERSION = 'v4';
     const STORAGE_CACHE_VER_KEY = 'jiboner_hat_cache_version';
     const STORAGE_PRODUCT_SYNC_VER_KEY = 'jiboner_hat_prod_sync_ver';
@@ -495,7 +514,6 @@
       }
     }
 
-    // Owner-Only Notification State (multiple stacked notifications)
     const SELLER_PIN = 'ashrafulalam';
     const STORAGE_ORDERS_KEY = 'jiboner_hat_orders_v1';
     const STORAGE_COD_ENABLED_KEY = 'jiboner_hat_cod_enabled_v1';
@@ -507,6 +525,31 @@
     const STORAGE_OWNER_NOTIF_QUEUE_KEY = 'jiboner_hat_owner_notif_queue_v1';
 
     let ownerNotificationsEnabled = false;
+    let selectedOrderCodes = new Set();
+
+    function getProductRanksMap() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(STORAGE_PRODUCT_RANKS_KEY) || '{}');
+        return (obj && typeof obj === 'object') ? obj : {};
+      } catch (e) { return {}; }
+    }
+    function setProductRank(id, rank) {
+      if (id === undefined || id === null) return;
+      const map = getProductRanksMap();
+      map[String(id)] = Number(rank) || 0;
+      localStorage.setItem(STORAGE_PRODUCT_RANKS_KEY, JSON.stringify(map));
+    }
+    function removeProductRank(id) {
+      const map = getProductRanksMap();
+      delete map[String(id)];
+      localStorage.setItem(STORAGE_PRODUCT_RANKS_KEY, JSON.stringify(map));
+    }
+    function getNextTopRank() {
+      const map = getProductRanksMap();
+      const maxMap = Object.values(map).reduce((m, v) => Math.max(m, Number(v) || 0), 0);
+      const maxProd = (products || []).reduce((m, p) => Math.max(m, Number(p.sortOrder || p.addedAt || 0)), 0);
+      return Math.max(Date.now(), maxMap, maxProd) + 10000;
+    }
 
     function loadOwnerNotificationSetting() {
       ownerNotificationsEnabled = localStorage.getItem(STORAGE_OWNER_NOTIF_ENABLED_KEY) === 'true';
@@ -514,7 +557,7 @@
     }
 
     function toggleOwnerNotifications() {
-      if (!isOwnerUnlocked()) return; // Strictly owner-only
+      if (!isOwnerUnlocked()) return;
       ownerNotificationsEnabled = !ownerNotificationsEnabled;
       localStorage.setItem(STORAGE_OWNER_NOTIF_ENABLED_KEY, String(ownerNotificationsEnabled));
       updateOwnerNotificationUI();
@@ -640,6 +683,7 @@
       const current = new Set(getDeletedProductIds());
       current.add(String(id));
       localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(Array.from(current)));
+      removeProductRank(id);
     }
     function unmarkProductIdAsDeleted(id) {
       const target = String(id);
@@ -647,13 +691,22 @@
     }
     function getProductTopRank(prod) {
       if (!prod) return 0;
+      const rankMap = getProductRanksMap();
+      const mappedRank = Number(rankMap[String(prod.id)] || 0);
       const customRank = Number(prod.sortOrder || prod.addedAt || 0);
-      if (customRank > 1000000000000) return customRank;
+      const bestCustom = Math.max(mappedRank, customRank);
+      if (bestCustom > 0) return bestCustom;
       const numId = Number(prod.id);
       if (!Number.isNaN(numId) && numId > 1000000000000) return numId;
       return Number.isNaN(numId) ? 0 : numId;
     }
-    function sortProductsLatestFirst(list) { return [...(list || [])].sort((a, b) => getProductTopRank(b) - getProductTopRank(a)); }
+    function sortProductsLatestFirst(list) {
+      return [...(list || [])].sort((a, b) => {
+        const diff = getProductTopRank(b) - getProductTopRank(a);
+        if (diff !== 0) return diff;
+        return String(b.id).localeCompare(String(a.id));
+      });
+    }
 
     async function optimizeProductImageFile(file, targetSize = 800, quality = 0.82) {
       if (!file || !String(file.type || '').startsWith('image/')) return { file: null, dataUrl: '' };
@@ -675,9 +728,11 @@
         const srcH = img.naturalHeight || img.height;
         if (!srcW || !srcH) return { file, dataUrl };
 
-        const side = Math.min(srcW, srcH);
-        const sx = Math.floor((srcW - side) / 2);
-        const sy = Math.floor((srcH - side) / 2);
+        const fitScale = Math.min(targetSize / srcW, targetSize / srcH);
+        const drawW = Math.max(1, Math.round(srcW * fitScale));
+        const drawH = Math.max(1, Math.round(srcH * fitScale));
+        const dx = Math.floor((targetSize - drawW) / 2);
+        const dy = Math.floor((targetSize - drawH) / 2);
 
         const canvas = document.createElement('canvas');
         canvas.width = targetSize;
@@ -689,7 +744,7 @@
         ctx.imageSmoothingQuality = 'high';
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, targetSize, targetSize);
-        ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+        ctx.drawImage(img, dx, dy, drawW, drawH);
 
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
         if (!blob) {
@@ -697,7 +752,7 @@
           return { file, dataUrl: fallbackUrl };
         }
         const baseName = (file.name || 'product').replace(/\.[^.]+$/, '');
-        const optimizedFile = new File([blob], `${baseName}-cropped.jpg`, { type: 'image/jpeg' });
+        const optimizedFile = new File([blob], `${baseName}-800x800.jpg`, { type: 'image/jpeg' });
         const optimizedUrl = canvas.toDataURL('image/jpeg', quality);
         return { file: optimizedFile, dataUrl: optimizedUrl };
       } catch (err) {
@@ -739,8 +794,20 @@
           return;
         }
         if (Array.isArray(data) && data[0] && data[0].id !== undefined) {
-          const idx = products.findIndex(p => String(p.id) === String(prod.id));
-          if (idx !== -1) { products[idx].id = data[0].id; products = sortProductsLatestFirst(products); saveProducts(); renderProducts(); }
+          const oldId = prod.id;
+          const newDbId = data[0].id;
+          const keepRank = getProductTopRank(prod);
+          setProductRank(newDbId, keepRank);
+          removeProductRank(oldId);
+          const idx = products.findIndex(p => String(p.id) === String(oldId));
+          if (idx !== -1) {
+            products[idx].id = newDbId;
+            products[idx].sortOrder = keepRank;
+            products[idx].addedAt = keepRank;
+            products = sortProductsLatestFirst(products);
+            saveProducts();
+            renderProducts();
+          }
         }
       } catch (err) {
         console.error('[Supabase syncProduct exception]', err);
@@ -817,7 +884,7 @@
 
         localOrders.forEach((o, i) => {
           const key = o.orderCode || `LOCAL-${i}`;
-          mergedMap.set(key, { ...o, orderCode: key });
+          mergedMap.set(key, { ...o, orderCode: key, createdAtMs: getOrderSortTimestamp({ ...o, orderCode: key }) });
         });
 
         data.forEach((row, i) => {
@@ -828,10 +895,14 @@
           const grandTotal = Number(row.total_amount ?? prev.grandTotal ?? (subtotal + deliveryCharge));
           const advancePaid = Number(row.advance_paid ?? prev.advancePaid ?? deliveryCharge);
           const codDue = Number(row.cod_due ?? prev.codDue ?? Math.max(0, grandTotal - advancePaid));
+          const serverMs = row.created_at ? Date.parse(row.created_at) : 0;
+          const prevMs = getOrderSortTimestamp(prev);
+          const resolvedMs = prevMs > 0 ? prevMs : (Number.isFinite(serverMs) && serverMs > 0 ? serverMs : (Number(row.id) || 0));
 
           mergedMap.set(key, {
             ...prev,
             orderCode: key,
+            createdAtMs: resolvedMs,
             name: row.customer_name || prev.name || '',
             phone: row.phone || prev.phone || '',
             address: row.address || prev.address || '',
@@ -870,6 +941,15 @@
       }
     }
 
+    async function deleteOrdersBatchFromSupabaseIfPossible(orderCodes) {
+      if (!isSupabaseReady() || !Array.isArray(orderCodes) || orderCodes.length === 0) return;
+      try {
+        await supabaseClient.from('orders').delete().in('order_code', orderCodes);
+      } catch (err) {
+        console.error('[Supabase deleteOrdersBatch exception]', err);
+      }
+    }
+
     async function deleteAllOrdersFromSupabaseIfPossible() {
       if (!isSupabaseReady()) return;
       try {
@@ -885,7 +965,7 @@
         const { data, error } = await supabaseClient
           .from('products')
           .select('*')
-          .order('id', { ascending: false });
+          .order('id', { ascending: true });
 
         if (error) {
           console.error('[Supabase fetchProducts error]', error);
@@ -894,11 +974,11 @@
         if (!Array.isArray(data)) return;
 
         const deletedSet = new Set(getDeletedProductIds());
-        const nowStamp = Date.now();
+        const rankMap = getProductRanksMap();
 
         const mapped = data
           .filter(row => row.is_active !== false && !deletedSet.has(String(row.id)))
-          .map((row, idx) => {
+          .map((row) => {
             const rawTitle = row.title_bn || row.title_en || 'পণ্য';
             const titlePair = buildBilingualProductFields(rawTitle, row.title_en);
             const rawDesc = row.description_bn || row.description_en || '';
@@ -907,7 +987,12 @@
             const packPair = buildBilingualPackagingPair(customUnit);
             const parsedFromLabel = parseWeightStringToKg(customUnit);
             const existingMatch = products.find(p => String(p.id) === String(row.id));
-            const topRank = existingMatch ? getProductTopRank(existingMatch) : (nowStamp - ((idx + 1) * 1000));
+            const createdMs = row.created_at ? Date.parse(row.created_at) : 0;
+            const savedRank = Math.max(
+              Number(rankMap[String(row.id)] || 0),
+              Number(existingMatch?.sortOrder || existingMatch?.addedAt || 0)
+            );
+            const topRank = savedRank > 0 ? savedRank : (Number.isFinite(createdMs) && createdMs > 0 ? createdMs : (Number(row.id) || 0));
 
             return {
               id: row.id,
@@ -923,7 +1008,7 @@
               description_en: descPair.en || 'Pure, quality & 100% Halal product.',
               emoji: '🛍️',
               image_url: row.image_url || '',
-              addedAt: existingMatch?.addedAt || topRank,
+              addedAt: topRank,
               sortOrder: topRank,
               keywords: expandSynonyms(rawTitle)
             };
@@ -935,7 +1020,7 @@
 
         const serverVer = String(data[0]?.updated_at || data.length);
         localStorage.setItem(STORAGE_PRODUCT_SYNC_VER_KEY, serverVer);
-        products = sortProductsLatestFirst([...pendingLocal, ...mapped]);
+        products = sortProductsLatestFirst([...mapped, ...pendingLocal]);
         saveProducts();
         renderProducts();
       } catch (err) {
@@ -1007,12 +1092,25 @@
       const bodyEl = document.getElementById('productWelcomeBody');
       if (!banner || !titleEl || !bodyEl) return;
       titleEl.textContent = lang === 'bn' ? '👋 জীবনের হাট-এ স্বাগতম!' : '👋 Welcome to Jiboner Hat!';
-      bodyEl.textContent = lang === 'bn'
-        ? `"${getProductTitleByLang(prod)}" (${formatMoney(prod.price)}) দেখার জন্য ধন্যবাদ! ১০০% পিওর ও হালাল পণ্য, হেল্পলাইন ০১৮১১২০০০৪৮।`
-        : `Thanks for viewing "${getProductTitleByLang(prod)}" (${formatMoney(prod.price)})! Helpline: 01811200048.`;
+      bodyEl.innerHTML = lang === 'bn'
+        ? `"${getProductTitleByLang(prod)}" (${formatMoney(prod.price)}) দেখার জন্য ধন্যবাদ! ১০০% পিওর ও হালাল পণ্য। হেল্পলাইন: <span class="font-extrabold text-emerald-900 tracking-wide whitespace-nowrap">01811200048</span>`
+        : `Thanks for viewing "${getProductTitleByLang(prod)}" (${formatMoney(prod.price)})! Helpline: <span class="font-extrabold text-emerald-900 tracking-wide whitespace-nowrap">01811200048</span>`;
       banner.classList.remove('hidden');
       if (welcomeBannerTimer) clearTimeout(welcomeBannerTimer);
-      welcomeBannerTimer = setTimeout(() => banner.classList.add('hidden'), 4500);
+      welcomeBannerTimer = setTimeout(() => banner.classList.add('hidden'), 7500);
+    }
+    function showOrderPlacedWelcomeBanner(orderCode, name, advancePaid, dueAmount) {
+      const banner = document.getElementById('productWelcomeBanner');
+      const titleEl = document.getElementById('productWelcomeTitle');
+      const bodyEl = document.getElementById('productWelcomeBody');
+      if (!banner || !titleEl || !bodyEl) return;
+      titleEl.textContent = lang === 'bn' ? '🎉 অর্ডার সফলভাবে গ্রহণ করা হয়েছে!' : '🎉 Order Confirmed!';
+      bodyEl.innerHTML = lang === 'bn'
+        ? `সম্মানিত গ্রাহক ${name}, আপনার অর্ডার <strong>${orderCode}</strong> কনফার্ম হয়েছে (অগ্রিম ${formatMoney(advancePaid)}, বাকি ${formatMoney(dueAmount)})। হেল্পলাইন: <span class="font-extrabold text-emerald-900 tracking-wide whitespace-nowrap">01811200048</span>`
+        : `Dear ${name}, order <strong>${orderCode}</strong> is confirmed (Advance ${formatMoney(advancePaid)}, Due ${formatMoney(dueAmount)}). Helpline: <span class="font-extrabold text-emerald-900 tracking-wide whitespace-nowrap">01811200048</span>`;
+      banner.classList.remove('hidden');
+      if (welcomeBannerTimer) clearTimeout(welcomeBannerTimer);
+      welcomeBannerTimer = setTimeout(() => banner.classList.add('hidden'), 9500);
     }
     function dismissProductWelcome() { document.getElementById('productWelcomeBanner')?.classList.add('hidden'); }
     function handleProductView(productId) {
@@ -1278,8 +1376,9 @@
         pinPrompt: 'মালিক পিন দিন:', wrongPin: 'পিন ভুল হয়েছে! ডিলিট হবে না।', pinBtn: '📌 পিন করে রাখুন', unpinBtn: '📍 আনপিন করুন',
         verifyTrxBtn: '✔ যাচাই করুন', unverifyTrxBtn: '↩ বাতিল', cancelOrderBtn: '❌ বাতিল', restoreOrderBtn: '↩ সক্রিয়',
         cancelOrderConfirm: 'আপনি কি এই অর্ডারটি বাতিল করতে চান?', deleteOrderConfirm: 'এই অর্ডারটি একেবারে ডিলিট করতে চান? এটি আর ফিরে আসবে না।',
+        deleteSelectedOrdersConfirm: 'আপনি কি মার্ক করা {count}টি অর্ডার একেবারে ডিলিট করতে চান? এটি আর ফিরে আসবে না।',
         deleteAllOrdersConfirm1: 'সতর্কতা: সব অর্ডার একেবারে ডিলিট করতে চান?', deleteAllOrdersConfirm2: 'চূড়ান্ত নিশ্চিতকরণ: সব অর্ডার চিরতরে মুছে ফেলা হবে। এগোবেন?',
-        printReceiptBtn: 'প্রিন্ট করুন', closeReceiptBtn: 'আপনার অর্ডার কনফার্ম হয়ে গেছে',
+        printReceiptBtn: 'প্রিন্ট করুন', closeReceiptBtn: 'সেভ করুন',
         ordersModalTitle: '📋 কাস্টমার অর্ডার তালিকা', noOrders: 'এখনও কোনো অর্ডার জমা হয়নি।', footerBrand: 'জীবনের হাট (Jiboner Hat)',
         footerContact: 'হেল্পলাইন: <strong class="text-amber-400">01811200048</strong> | বিকাশ/নগদ: <strong class="text-amber-400">01719326051</strong>',
         sellerModeBtn: 'মালিক', codDrawerTitle: '🛒 কাস্টমারের অর্ডার বক্স ও ক্যাশ অন ডেলিভারি (COD)', codDrawerSub: 'অগ্রিম দিয়ে অর্ডার ও প্রিন্ট করুন',
@@ -1310,8 +1409,9 @@
         pinPrompt: 'Enter Owner PIN:', wrongPin: 'Wrong PIN! Delete cancelled.', pinBtn: '📌 Pin', unpinBtn: '📍 Unpin',
         verifyTrxBtn: '✔ Verify', unverifyTrxBtn: '↩ Unverify', cancelOrderBtn: '❌ Cancel', restoreOrderBtn: '↩ Restore',
         cancelOrderConfirm: 'Cancel this order?', deleteOrderConfirm: 'Permanently delete this order?',
+        deleteSelectedOrdersConfirm: 'Permanently delete {count} marked orders?',
         deleteAllOrdersConfirm1: 'Delete ALL orders permanently?', deleteAllOrdersConfirm2: 'Final confirmation: all orders will be erased.',
-        printReceiptBtn: 'Print', closeReceiptBtn: 'আপনার অর্ডার কনফার্ম হয়ে গেছে',
+        printReceiptBtn: 'Print', closeReceiptBtn: 'সেভ করুন',
         ordersModalTitle: '📋 Orders List', noOrders: 'No orders yet.', footerBrand: 'Jiboner Hat (জীবনের হাট)',
         footerContact: 'Helpline: <strong class="text-amber-400">01811200048</strong>', sellerModeBtn: 'Owner',
         codDrawerTitle: '🛒 কাস্টমারের অর্ডার বক্স ও COD', codDrawerSub: 'Pay advance & confirm', prepaidDrawerTitle: '🛒 কাস্টমারের অর্ডার বক্স ও Checkout',
@@ -1527,14 +1627,25 @@
 
     function loadProducts() {
       const deletedSet = new Set(getDeletedProductIds());
+      const rankMap = getProductRanksMap();
       const saved = localStorage.getItem(STORAGE_PRODUCTS_KEY);
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) { products = sortProductsLatestFirst(parsed.filter(p => !deletedSet.has(String(p.id)))); return; }
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const normalized = parsed
+              .filter(p => !deletedSet.has(String(p.id)))
+              .map(p => {
+                const r = Math.max(Number(rankMap[String(p.id)] || 0), Number(p.sortOrder || p.addedAt || 0));
+                return { ...p, sortOrder: r, addedAt: r };
+              });
+            products = sortProductsLatestFirst(normalized);
+            return;
+          }
         } catch (e) {}
       }
       products = sortProductsLatestFirst(DEFAULT_PRODUCTS.filter(p => !deletedSet.has(String(p.id))));
+      products.forEach(p => setProductRank(p.id, p.sortOrder || p.addedAt || 0));
       saveProducts();
     }
     function saveProducts() { localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(sortProductsLatestFirst(products))); }
@@ -1542,7 +1653,9 @@
       if (!isOwnerUnlocked()) return;
       if (!confirm(t('resetConfirmMsg'))) return;
       localStorage.removeItem(STORAGE_DELETED_IDS_KEY);
+      localStorage.removeItem(STORAGE_PRODUCT_RANKS_KEY);
       products = sortProductsLatestFirst([...DEFAULT_PRODUCTS]);
+      products.forEach(p => setProductRank(p.id, p.sortOrder || p.addedAt || 0));
       saveProducts(); renderProducts();
     }
 
@@ -1595,7 +1708,7 @@
         const isJustAdded = recentlyAddedProductId === p.id;
         const safeId = String(p.id).replace(/'/g, "\\'");
         const mediaHtml = p.image_url
-          ? `<img src="${p.image_url}" alt="${displayTitle}" class="w-full h-40 object-cover rounded-xl mb-3" onerror="this.outerHTML='<div class=\\'w-full h-40 rounded-xl bg-amber-50 flex items-center justify-center text-5xl mb-3\\'>${p.emoji || '🛍️'}</div>';" />`
+          ? `<img src="${p.image_url}" alt="${displayTitle}" class="w-full h-40 object-contain bg-white rounded-xl mb-3" onerror="this.outerHTML='<div class=\\'w-full h-40 rounded-xl bg-amber-50 flex items-center justify-center text-5xl mb-3\\'>${p.emoji || '🛍️'}</div>';" />`
           : `<div class="w-full h-40 rounded-xl bg-amber-50 flex items-center justify-center text-5xl mb-3">${p.emoji || '🛍️'}</div>`;
 
         return `
@@ -1716,12 +1829,81 @@
         return false;
       }
     }
+    function getOrderSortTimestamp(order) {
+      if (!order) return 0;
+      const direct = Number(order.createdAtMs || 0);
+      if (Number.isFinite(direct) && direct > 1000000000000) return direct;
+      const codeMatch = String(order.orderCode || '').match(/#JH-(\d{13})-/);
+      if (codeMatch) return Number(codeMatch[1]) || 0;
+      return direct > 0 ? direct : 0;
+    }
     function getOrdersSorted() {
       return [...getOrdersRaw()].sort((a, b) => {
         const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
         if (pinDiff !== 0) return pinDiff;
+        const tsDiff = getOrderSortTimestamp(b) - getOrderSortTimestamp(a);
+        if (tsDiff !== 0) return tsDiff;
         return String(b.orderCode || '').localeCompare(String(a.orderCode || ''));
       });
+    }
+
+    function updateSelectedOrdersUI() {
+      const orders = getOrdersSorted();
+      const validCodes = new Set(orders.map(o => String(o.orderCode)));
+      selectedOrderCodes = new Set(Array.from(selectedOrderCodes).filter(c => validCodes.has(c)));
+
+      const count = selectedOrderCodes.size;
+      const countEl = document.getElementById('selectedOrdersCount');
+      if (countEl) countEl.textContent = lang === 'bn' ? toBanglaDigitsStr(count) : String(count);
+
+      const delBtn = document.getElementById('deleteSelectedOrdersBtn');
+      if (delBtn) delBtn.disabled = count === 0;
+
+      const bar = document.getElementById('ordersSelectionBar');
+      if (bar) bar.classList.toggle('hidden', orders.length === 0);
+
+      const selectAllCb = document.getElementById('selectAllOrdersCheckbox');
+      if (selectAllCb) {
+        selectAllCb.checked = orders.length > 0 && count === orders.length;
+        selectAllCb.indeterminate = count > 0 && count < orders.length;
+      }
+    }
+    function toggleOrderSelection(orderCode, checked) {
+      const key = String(orderCode);
+      if (checked) selectedOrderCodes.add(key);
+      else selectedOrderCodes.delete(key);
+      updateSelectedOrdersUI();
+      const card = document.getElementById(`order-card-${CSS.escape(key)}`);
+      if (card) card.classList.toggle('ring-2', Boolean(checked));
+      if (card) card.classList.toggle('ring-rose-500', Boolean(checked));
+    }
+    function toggleSelectAllOrders(checked) {
+      const orders = getOrdersSorted();
+      if (checked) selectedOrderCodes = new Set(orders.map(o => String(o.orderCode)));
+      else selectedOrderCodes.clear();
+      renderOrdersModalContent();
+    }
+    function clearSelectedOrders() {
+      selectedOrderCodes.clear();
+      renderOrdersModalContent();
+    }
+    function deleteSelectedOrdersPermanently() {
+      if (!isOwnerUnlocked()) return;
+      if (!verifyOwnerPinForDelete()) return;
+      const codes = Array.from(selectedOrderCodes);
+      if (codes.length === 0) return;
+      const confirmText = t('deleteSelectedOrdersConfirm').replace('{count}', lang === 'bn' ? toBanglaDigitsStr(codes.length) : String(codes.length));
+      if (!confirm(confirmText)) return;
+
+      const codeSet = new Set(codes);
+      const remaining = getOrdersRaw().filter(o => !codeSet.has(String(o.orderCode)));
+      if (!saveOrdersRaw(remaining)) return;
+
+      deleteOrdersBatchFromSupabaseIfPossible(codes);
+      codes.forEach(c => dismissSingleNotification(c));
+      if (activeReceiptOrderCode && codeSet.has(String(activeReceiptOrderCode))) activeReceiptOrderCode = null;
+      selectedOrderCodes.clear();
+      renderOrdersModalContent();
     }
 
     function updatePinButtonLabel() {
@@ -1769,6 +1951,7 @@
       if (!saveOrdersRaw(remaining)) return;
       deleteOrderFromSupabaseIfPossible(target);
       dismissSingleNotification(orderCode);
+      selectedOrderCodes.delete(String(orderCode));
       if (activeReceiptOrderCode === orderCode) activeReceiptOrderCode = null;
       renderOrdersModalContent();
     }
@@ -1783,6 +1966,7 @@
       updateOrderBadgeUI();
       deleteAllOrdersFromSupabaseIfPossible();
       clearAllNotifications();
+      selectedOrderCodes.clear();
       activeReceiptOrderCode = null;
       renderOrdersModalContent();
     }
@@ -1808,7 +1992,7 @@
           const map = new Map();
           [...existing, ...imported].forEach((o, idx) => {
             const key = o.orderCode || `IMP-${idx}-${Date.now()}`;
-            map.set(key, { ...o, orderCode: key });
+            map.set(key, { ...o, orderCode: key, createdAtMs: getOrderSortTimestamp({ ...o, orderCode: key }) });
           });
           const merged = Array.from(map.values());
           if (!saveOrdersRaw(merged)) return;
@@ -1820,6 +2004,28 @@
       e.target.value = '';
     }
     function togglePinCurrentReceipt() { if (activeReceiptOrderCode) togglePinOrderByCode(activeReceiptOrderCode); }
+
+    function saveReceiptCopy() {
+      const receiptText = [
+        document.getElementById('confirmBannerHeading')?.textContent || '',
+        document.getElementById('confirmBannerBody')?.textContent || '',
+        document.getElementById('confirmBannerClosing')?.textContent || '',
+        '',
+        document.getElementById('receiptContent')?.innerText || ''
+      ].join('\n').trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(receiptText).catch(() => {});
+      }
+      const code = (activeReceiptOrderCode || 'receipt').replace(/[^A-Za-z0-9_-]/g, '');
+      const blob = new Blob([receiptText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jiboner-hat-${code || 'order'}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      closeReceipt();
+    }
 
     function triggerSafePrint() {
       const printHeader = document.getElementById('printHeaderBox');
@@ -1852,16 +2058,17 @@
       const rawAdv = normalizeDigits(document.getElementById('advanceAmountInput').value.trim());
       const advancePaid = Math.max(0, Math.min(grandTotal, rawAdv === '' ? getDefaultAdvanceAmount(deliveryDetails.totalCharge, grandTotal) : Math.round(parseFloat(rawAdv) || 0)));
       const dueAmount = Math.max(0, grandTotal - advancePaid);
-      const orderCode = '#JH-' + Date.now().toString().slice(-6) + '-' + Math.floor(10 + Math.random() * 89);
+      const createdAtMs = Date.now();
+      const orderCode = '#JH-' + createdAtMs + '-' + Math.floor(10 + Math.random() * 89);
       const zoneLabel = deliveryZone === 'outside' ? 'ঢাকার বাইরে' : 'ঢাকার ভেতরে';
       const itemsSnapshot = [...cart];
 
       const orderData = {
-        orderCode, name, phone, address, zone: zoneLabel,
+        orderCode, createdAtMs, name, phone, address, zone: zoneLabel,
         codEnabled, totalWeightKg: deliveryDetails.totalWeightKg, deliveryCharge: deliveryDetails.totalCharge,
         subtotal, grandTotal, advancePaid, codDue: dueAmount, payMethod, trxId,
         trxVerified: false, cancelled: false, pinned: false, items: itemsSnapshot,
-        date: new Date().toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US')
+        date: new Date(createdAtMs).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US')
       };
 
       const existingOrders = getOrdersRaw();
@@ -1872,6 +2079,21 @@
 
       activeReceiptOrderCode = orderCode;
       updatePinButtonLabel();
+
+      const confirmHeadingEl = document.getElementById('confirmBannerHeading');
+      const confirmBodyEl = document.getElementById('confirmBannerBody');
+      const confirmClosingEl = document.getElementById('confirmBannerClosing');
+      if (confirmHeadingEl && confirmBodyEl && confirmClosingEl) {
+        if (lang === 'bn') {
+          confirmHeadingEl.textContent = `সম্মানিত গ্রাহক ভাই ও বোন, আপনার অর্ডারটি কনফার্ম হয়েছে।`;
+          confirmBodyEl.textContent = `অর্ডার কোড ${orderCode} সফলভাবে গ্রহণ করা হয়েছে। অগ্রিম ${formatMoney(advancePaid)} ও বাকি ${formatMoney(dueAmount)} হিসাব রশিদ নিচে প্রস্তুত আছে। প্রয়োজনে প্রিন্ট করুন অথবা সেভ করুন বাটনে চাপ দিয়ে কপি সংরক্ষণ করুন।`;
+          confirmClosingEl.innerHTML = `জীবনের হাট-এর সাথে থাকার জন্য আন্তরিক ধন্যবাদ ও জাযাকাল্লাহু খাইরান! যেকোনো প্রয়োজনে হেল্পলাইন: <strong class="whitespace-nowrap">01811200048</strong>।`;
+        } else {
+          confirmHeadingEl.textContent = `Dear ${name}, your order is confirmed!`;
+          confirmBodyEl.textContent = `Order ${orderCode} has been received (Advance: ${formatMoney(advancePaid)}, Due: ${formatMoney(dueAmount)}). You can print or save a copy using the buttons below.`;
+          confirmClosingEl.innerHTML = `Thank you for shopping with Jiboner Hat! Helpline: <strong class="whitespace-nowrap">01811200048</strong>.`;
+        }
+      }
 
       const shopContent = getShopContent();
       const receiptBadge = lang === 'bn' ? shopContent.heroBadgeBn : translateSmartText(shopContent.heroBadgeBn, 'en');
@@ -1928,13 +2150,8 @@
       cart = []; customAdvanceInputValue = null; updateCartBadge(); closeCart();
       document.getElementById('checkoutForm').reset(); setDeliveryZone('inside');
       document.getElementById('receiptModal').classList.remove('hidden');
-
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-      if (!isMobile) {
-        const triggerPrint = () => requestAnimationFrame(() => requestAnimationFrame(() => triggerSafePrint()));
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(triggerPrint);
-        else setTimeout(triggerPrint, 400);
-      }
+      document.getElementById('receiptCard')?.scrollTo({ top: 0, behavior: 'smooth' });
+      showOrderPlacedWelcomeBanner(orderCode, name, advancePaid, dueAmount);
     }
 
     function closeReceipt() { document.getElementById('receiptModal').classList.add('hidden'); }
@@ -1997,8 +2214,7 @@
       const titlePair = buildBilingualProductFields(nameInput);
       const descPair = descInput ? buildBilingualProductFields(descInput) : { bn: 'খাঁটি, মানসম্মত ও ১০০% হালাল পণ্য।', en: 'Pure, quality & 100% Halal product.' };
       const packPair = buildBilingualPackagingPair(packagingInput);
-      const maxExistingRank = products.reduce((max, item) => Math.max(max, getProductTopRank(item)), 0);
-      const nowStamp = Math.max(Date.now(), maxExistingRank + 1000);
+      const topRank = getNextTopRank();
 
       let fileToUpload = selectedProductImageFile;
       let previewUrl = uploadedProductImageData || '';
@@ -2009,15 +2225,16 @@
       }
 
       const newProd = {
-        id: nowStamp, name_bn: titlePair.bn, name_en: titlePair.en, category, price,
+        id: topRank, name_bn: titlePair.bn, name_en: titlePair.en, category, price,
         packaging_bn: packPair.bn, packaging_en: packPair.en, unit_label: packPair.bn, weightKg: 0,
         customDeliveryCharge: customDeliveryRaw !== '' ? parseFloat(normalizeDigits(customDeliveryRaw)) : null,
         description_bn: descPair.bn, description_en: descPair.en, emoji: '🛍️',
-        image_url: previewUrl, addedAt: nowStamp, sortOrder: nowStamp, keywords: expandSynonyms(nameInput)
+        image_url: previewUrl, addedAt: topRank, sortOrder: topRank, keywords: expandSynonyms(nameInput)
       };
       newProd.weightKg = inferUnitWeightKg(newProd);
-      unmarkProductIdAsDeleted(nowStamp);
-      products = sortProductsLatestFirst([newProd, ...products]);
+      unmarkProductIdAsDeleted(topRank);
+      setProductRank(topRank, topRank);
+      products = sortProductsLatestFirst([...products, newProd]);
       saveProducts();
       activeCategory = category;
       renderCategories(); renderProducts();
@@ -2055,27 +2272,33 @@
       const countNote = document.getElementById('ordersTotalCountNote');
       if (countNote) {
         countNote.textContent = lang === 'bn'
-          ? `মোট সংরক্ষিত অর্ডার: ${toBanglaDigitsStr(orders.length)}টি (নোটিফিকেশন অফ থাকলেও এখান থেকে সরাসরি অর্ডার দেখা যাবে)`
-          : `Total saved orders: ${orders.length} (accessible directly even when notifications are OFF)`;
+          ? `মোট সংরক্ষিত অর্ডার: ${toBanglaDigitsStr(orders.length)}টি (চেকবক্স মার্ক করে একসাথে ডিলিট করতে পারবেন)`
+          : `Total saved orders: ${orders.length} (mark checkboxes to delete in bulk)`;
       }
+      updateSelectedOrdersUI();
       container.innerHTML = orders.length === 0
         ? `<p class="text-slate-500 bg-slate-50 p-6 rounded-xl text-center border">${t('noOrders')}</p>`
         : orders.map(o => {
+          const isChecked = selectedOrderCodes.has(String(o.orderCode));
+          const safeCode = String(o.orderCode).replace(/'/g, "\\'");
           const itemsHtml = Array.isArray(o.items) && o.items.length > 0
             ? `<div class="mt-1.5 pt-1.5 border-t border-slate-200 text-xs text-slate-700 space-y-0.5">${o.items.map(it => `<div>• ${getProductTitleByLang(it)} × ${lang === 'bn' ? toBanglaDigitsStr(it.qty || 1) : (it.qty || 1)} (${formatMoney((it.price || 0) * (it.qty || 1))})</div>`).join('')}</div>`
             : '';
           return `
-            <div id="order-card-${o.orderCode}" class="border rounded-xl p-3.5 ${o.cancelled ? 'bg-rose-50/70 border-rose-300' : (o.pinned ? 'bg-amber-50 border-amber-300' : 'bg-slate-50')} space-y-1.5 transition">
+            <div id="order-card-${o.orderCode}" class="border rounded-xl p-3.5 ${o.cancelled ? 'bg-rose-50/70 border-rose-300' : (o.pinned ? 'bg-amber-50 border-amber-300' : 'bg-slate-50')} ${isChecked ? 'ring-2 ring-rose-500' : ''} space-y-1.5 transition">
               <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-emerald-900">
-                <span>${o.pinned ? '📌 ' : ''}${o.orderCode} — ${o.name} <span class="text-xs font-semibold text-slate-600">(${formatMoney(o.grandTotal)} | অগ্রিম ${formatMoney(o.advancePaid || 0)} | বাকি ${formatMoney(o.codDue || 0)})</span></span>
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleOrderSelection('${safeCode}', this.checked)" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" />
+                  <span>${o.pinned ? '📌 ' : ''}${o.orderCode} — ${o.name} <span class="text-xs font-semibold text-slate-600">(${formatMoney(o.grandTotal)} | অগ্রিম ${formatMoney(o.advancePaid || 0)} | বাকি ${formatMoney(o.codDue || 0)})</span></span>
+                </label>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="toggleVerifyTrxByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-amber-300 text-slate-900">${o.trxVerified ? t('unverifyTrxBtn') : t('verifyTrxBtn')}</button>
-                  <button type="button" onclick="togglePinOrderByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-white border">${o.pinned ? t('unpinBtn') : t('pinBtn')}</button>
-                  <button type="button" onclick="toggleCancelOrderByCode('${o.orderCode}')" class="text-xs px-2 py-1 rounded bg-slate-700 text-white">${o.cancelled ? t('restoreOrderBtn') : t('cancelOrderBtn')}</button>
-                  <button type="button" onclick="deleteOrderPermanently('${o.orderCode}')" class="text-xs px-2.5 py-1 rounded bg-rose-700 hover:bg-rose-800 text-white font-bold">🗑️ ডিলিট</button>
+                  <button type="button" onclick="toggleVerifyTrxByCode('${safeCode}')" class="text-xs px-2 py-1 rounded bg-amber-300 text-slate-900">${o.trxVerified ? t('unverifyTrxBtn') : t('verifyTrxBtn')}</button>
+                  <button type="button" onclick="togglePinOrderByCode('${safeCode}')" class="text-xs px-2 py-1 rounded bg-white border">${o.pinned ? t('unpinBtn') : t('pinBtn')}</button>
+                  <button type="button" onclick="toggleCancelOrderByCode('${safeCode}')" class="text-xs px-2 py-1 rounded bg-slate-700 text-white">${o.cancelled ? t('restoreOrderBtn') : t('cancelOrderBtn')}</button>
+                  <button type="button" onclick="deleteOrderPermanently('${safeCode}')" class="text-xs px-2.5 py-1 rounded bg-rose-700 hover:bg-rose-800 text-white font-bold">🗑️ ডিলিট</button>
                 </div>
               </div>
-              <p class="text-xs text-slate-600">${o.phone} | ${o.address} | ${getPaymentMethodLabel(o.payMethod)} TrxID: <strong>${o.trxId}</strong> | ${o.date || ''}</p>
+              <p class="text-xs text-slate-600 pl-6">${o.phone} | ${o.address} | ${getPaymentMethodLabel(o.payMethod)} TrxID: <strong>${o.trxId}</strong> | ${o.date || ''}</p>
               ${itemsHtml}
             </div>
           `;
