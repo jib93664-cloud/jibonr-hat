@@ -50,6 +50,34 @@
     #headerBanner #trait2 { background-color: #fef3c7; border: 2px solid #b45309; color: #000000; }
     #headerBanner #trait3 { background-color: #e0f2fe; border: 2px solid #0369a1; color: #000000; }
     #headerBanner #trait4 { background-color: #f3e8ff; border: 2px solid #7e22ce; color: #000000; }
+    .header-full-frame {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .header-center-stack {
+      flex: 1 1 0%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .header-traits-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: 100%;
+      overflow: visible;
+    }
+    .header-traits-strip::-webkit-scrollbar { display: none; }
     @media print {
       @page { size: auto; margin: 8mm; }
       .no-print { display: none !important; }
@@ -77,54 +105,54 @@
     </div>
   </div>
 
-  <!-- Responsive Header -->
+  <!-- Responsive Header (Same Across Mobile & Desktop: Both Side Logos Span Full Height From Top to Bottom Line) -->
   <header id="headerBanner" class="header-sweet-dark relative z-30 shadow-md border-b border-red-300 no-print">
-    <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-2 sm:py-3 space-y-1.5">
-      <div class="w-full flex justify-center">
-        <span id="heroBadge" class="inline-block bg-amber-300 text-black text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm text-center mx-auto leading-tight">
-          জীবনের হাট • খাঁটি পণ্য, আস্থার বাজার
-        </span>
-      </div>
+    <div class="max-w-7xl mx-auto px-2 sm:px-5 py-2.5 sm:py-3.5">
+      <div class="header-full-frame">
+        <!-- Left Main Logo (Larger Full Top-to-Bottom Height) -->
+        <div class="shrink-0 flex items-center justify-center w-24 sm:w-48 md:w-60 lg:w-72 min-h-[124px] sm:min-h-[196px] self-stretch">
+          <div id="brandBadge" class="w-full h-full flex items-center justify-center overflow-hidden"></div>
+        </div>
 
-      <div class="flex flex-row items-start lg:items-end justify-between gap-2 sm:gap-3">
-        <div class="flex flex-row items-center gap-2.5 sm:gap-3 w-full lg:w-auto justify-start">
-          <div class="shrink-0">
-            <div id="brandBadge" class="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 xl:w-36 xl:h-36 flex items-center justify-center overflow-hidden"></div>
+        <!-- Center Stack (Bismillah + Title + Description + Pills/Button) -->
+        <div class="header-center-stack px-0.5 sm:px-2">
+          <div class="text-center space-y-0.5 w-full">
+            <p id="bismillahText" class="text-[10px] sm:text-lg md:text-xl font-bold text-black tracking-wide leading-tight">
+              বিসমিল্লাহির রাহমানির রাহিম
+            </p>
+            <span id="heroBadge" class="hidden"></span>
+            <h2 id="heroTitle" class="text-base sm:text-4xl md:text-5xl font-extrabold text-black leading-tight break-words">
+              জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার।
+            </h2>
           </div>
 
-          <div class="space-y-1 text-left flex-1 min-w-0">
-            <h2 id="heroTitle" class="text-sm sm:text-lg md:text-xl lg:text-2xl font-bold text-black leading-tight break-words">জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার।</h2>
-            <p id="heroDesc" class="text-black text-[11px] sm:text-xs md:text-sm leading-relaxed break-words"></p>
-            <div id="heroTraitsContainer" class="flex flex-wrap items-center justify-start gap-1.5 pt-1 text-[10px] sm:text-[11px] font-semibold">
-              <span id="trait1" class="px-2 sm:px-2.5 py-0.5 rounded-full">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
-              <span id="trait2" class="px-2 sm:px-2.5 py-0.5 rounded-full">✔ ১০০% পিওর ও ভালো পণ্য</span>
-              <span id="trait3" class="px-2 sm:px-2.5 py-0.5 rounded-full">✔ ১০০% হালাল পণ্য</span>
-              <span id="trait4" class="px-2 sm:px-2.5 py-0.5 rounded-full">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
-              <button type="button" onclick="openFeedbackModal()" class="bg-amber-300 hover:bg-amber-200 text-black font-bold px-2.5 py-0.5 rounded-lg shadow transition whitespace-nowrap">
-                💬 অভিযোগ ও পরামর্শ
-              </button>
-            </div>
+          <p id="heroDesc" class="text-black text-[8px] sm:text-sm md:text-base leading-snug break-words max-w-3xl mx-auto"></p>
+
+          <div id="heroTraitsContainer" class="header-traits-strip text-[9px] sm:text-xs font-semibold">
+            <span id="trait1" class="px-1.5 sm:px-2.5 py-0.5 rounded-full leading-tight">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
+            <span id="trait2" class="px-1.5 sm:px-2.5 py-0.5 rounded-full leading-tight">✔ ১০০% পিওর ও ভালো পণ্য</span>
+            <span id="trait3" class="px-1.5 sm:px-2.5 py-0.5 rounded-full leading-tight">✔ ১০০% হালাল পণ্য</span>
+            <span id="trait4" class="px-1.5 sm:px-2.5 py-0.5 rounded-full leading-tight">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
+            <button type="button" onclick="openFeedbackModal()" class="bg-amber-300 hover:bg-amber-200 text-black font-bold px-2 sm:px-3 py-0.5 rounded-lg shadow transition leading-tight">
+              💬 অভিযোগ ও পরামর্শ
+            </button>
           </div>
         </div>
 
-        <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-end gap-2 w-full lg:w-auto pt-1 lg:pt-0 border-t lg:border-t-0 border-red-200/60">
-          <div id="rightBagLogo" class="lg:-mt-6 shrink-0 w-20 h-16 sm:w-28 sm:h-22 md:w-32 md:h-24 lg:w-36 lg:h-28 flex items-center justify-center">
-            <svg viewBox="0 0 260 190" class="w-full h-full object-contain drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সোহা ও মনি ব্যাগ লোগো">
-              <g>
-                <path d="M58 64 C58 24, 118 24, 118 64" fill="none" stroke="#3b2314" stroke-width="8" stroke-linecap="round" />
-                <rect x="34" y="64" width="108" height="106" rx="6" fill="#6f4e37" stroke="#3b2314" stroke-width="6" />
-                <text x="88" y="128" text-anchor="middle" fill="#fff7ed" font-size="31" font-weight="700" font-family="Hind Siliguri, sans-serif">সোহা</text>
-              </g>
-              <g>
-                <path d="M148 80 C148 44, 202 44, 202 80" fill="none" stroke="#3b2314" stroke-width="8" stroke-linecap="round" />
-                <rect x="122" y="80" width="106" height="96" rx="6" fill="#ffffff" stroke="#3b2314" stroke-width="6" />
-                <text x="175" y="139" text-anchor="middle" fill="#000000" font-size="31" font-weight="700" font-family="Hind Siliguri, sans-serif">মনি</text>
-              </g>
-            </svg>
-          </div>
-          <button type="button" onclick="openFeedbackModal()" class="lg:hidden bg-amber-300 hover:bg-amber-200 text-black font-bold px-2.5 py-1 rounded-lg shadow transition whitespace-nowrap text-[11px]">
-            💬 অভিযোগ ও পরামর্শ
-          </button>
+        <!-- Right Bag Logo (Larger Full Top-to-Bottom Height) -->
+        <div id="rightBagLogo" class="shrink-0 flex items-center justify-center w-28 sm:w-52 md:w-64 lg:w-80 min-h-[124px] sm:min-h-[196px] self-stretch">
+          <svg viewBox="0 0 260 190" class="w-full h-full object-contain drop-shadow-md" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সোহা ও মনি ব্যাগ লোগো">
+            <g>
+              <path d="M58 64 C58 24, 118 24, 118 64" fill="none" stroke="#3b2314" stroke-width="8" stroke-linecap="round" />
+              <rect x="34" y="64" width="108" height="106" rx="6" fill="#6f4e37" stroke="#3b2314" stroke-width="6" />
+              <text x="88" y="128" text-anchor="middle" fill="#fff7ed" font-size="31" font-weight="700" font-family="Hind Siliguri, sans-serif">সোহা</text>
+            </g>
+            <g>
+              <path d="M148 80 C148 44, 202 44, 202 80" fill="none" stroke="#3b2314" stroke-width="8" stroke-linecap="round" />
+              <rect x="122" y="80" width="106" height="96" rx="6" fill="#ffffff" stroke="#3b2314" stroke-width="6" />
+              <text x="175" y="139" text-anchor="middle" fill="#000000" font-size="31" font-weight="700" font-family="Hind Siliguri, sans-serif">মনি</text>
+            </g>
+          </svg>
         </div>
       </div>
     </div>
@@ -1353,6 +1381,7 @@
     const I18N = {
       bn: {
         langBtnText: 'English', cartBtnText: 'কাস্টমারের অর্ডার বক্স', searchPlaceholder: 'পণ্য খুঁজুন (যেমন: মধু বা Honey)...', clearSearchBtn: 'ক্লিয়ার',
+        bismillahText: 'বিসমিল্লাহির রাহমানির রাহিম',
         bottomPolicyTitle: '📦 ডেলিভারি চার্জ ও নীতিমালা', officeSectionTitle: '🏢 অফিস ও ঠিকানা', officeAddressText: 'প্রধান অফিস: নাটোর, বাংলাদেশ। সারাদেশে কুরিয়ার ও হোম ডেলিভারি সুবিধা রয়েছে।',
         officeHoursText: 'গ্রাহক সেবা সময়: প্রতিদিন সকাল ৯টা – রাত ১০টা | হেল্পলাইন: 01811200048', paymentSectionTitle: '💳 পেমেন্টের মাধ্যম',
         paymentMethodsText: 'বিকাশ ও নগদ: <strong>01719326051</strong>।', paymentHelplineText: 'সহায়তা: 01811200048',
@@ -1387,6 +1416,7 @@
       },
       en: {
         langBtnText: 'বাংলা', cartBtnText: 'কাস্টমারের অর্ডার বক্স', searchPlaceholder: 'Search products...', clearSearchBtn: 'Clear',
+        bismillahText: 'Bismillahir Rahmanir Rahim',
         bottomPolicyTitle: '📦 Delivery Policy', officeSectionTitle: '🏢 Office & Address', officeAddressText: 'Main Office: Natore, Bangladesh.',
         officeHoursText: 'Helpline: 01811200048', paymentSectionTitle: '💳 Payment Methods', paymentMethodsText: 'bKash & Nagad: <strong>01719326051</strong>.',
         paymentHelplineText: 'Support: 01811200048', sellerTitle: '🛠️ Owner', sellerSubtitle: 'New products appear first.',
@@ -1517,10 +1547,12 @@
       document.getElementById('searchInput').placeholder = t('searchPlaceholder');
       document.getElementById('clearSearchBtn').textContent = t('clearSearchBtn');
 
+      const bismillahEl = document.getElementById('bismillahText');
+      if (bismillahEl) bismillahEl.textContent = t('bismillahText');
+
       const badgeEl = document.getElementById('heroBadge');
       const badgeText = lang === 'bn' ? shopContent.heroBadgeBn : translateSmartText(shopContent.heroBadgeBn, 'en');
       badgeEl.textContent = badgeText;
-      badgeEl.classList.toggle('hidden', badgeText.trim() === '');
 
       document.getElementById('heroTitle').textContent = lang === 'bn' ? shopContent.heroTitleBn : translateSmartText(shopContent.heroTitleBn, 'en');
       document.getElementById('heroDesc').innerHTML = lang === 'bn' ? shopContent.heroDescBn : translateSmartText(shopContent.heroDescBn, 'en');
@@ -2096,7 +2128,7 @@
       }
 
       const shopContent = getShopContent();
-      const receiptBadge = lang === 'bn' ? shopContent.heroBadgeBn : translateSmartText(shopContent.heroBadgeBn, 'en');
+      const receiptBismillah = t('bismillahText');
       const receiptTitle = lang === 'bn' ? shopContent.heroTitleBn : translateSmartText(shopContent.heroTitleBn, 'en');
       const receiptDesc = lang === 'bn' ? shopContent.heroDescBn : translateSmartText(shopContent.heroDescBn, 'en');
       const receiptTraits = (shopContent.traitsBn || []).map(tr => lang === 'bn' ? tr : translateSmartText(tr, 'en')).filter(tr => tr.trim() !== '');
@@ -2110,17 +2142,15 @@
 
       const printHeaderHtml = `
         <div id="printHeaderBox" class="hidden header-sweet-dark text-black rounded-xl p-2.5 mb-3">
-          ${receiptBadge.trim() ? `<div style="text-align:center;margin-bottom:6px;"><span style="display:inline-block;background:#fcd34d;color:#000000;font-size:10px;font-weight:700;padding:2px 10px;border-radius:9999px;">${receiptBadge}</span></div>` : ''}
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
-            <div style="display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;">
-              <div style="width:46px;height:46px;overflow:hidden;flex-shrink:0;">${getLogoHtml('w-full h-full object-contain')}</div>
-              <div style="flex:1;min-width:0;text-align:left;">
-                <div style="font-size:14px;font-weight:700;line-height:1.25;color:#000000;">${receiptTitle}</div>
-                ${receiptDesc.trim() ? `<div style="font-size:10px;line-height:1.35;color:#000000;margin-top:2px;">${receiptDesc}</div>` : ''}
-                ${receiptTraits.length ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">${receiptTraits.map(tr => `<span style="display:inline-block;background:rgba(255,255,255,0.95);color:#000000;font-size:9px;font-weight:600;padding:1px 7px;border-radius:9999px;">${tr}</span>`).join('')}</div>` : ''}
-              </div>
+          <div style="display:flex;align-items:stretch;justify-content:space-between;gap:8px;">
+            <div style="width:60px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;">${getLogoHtml('w-full h-full object-contain')}</div>
+            <div style="flex:1;min-width:0;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:#000000;">${receiptBismillah}</div>
+              <div style="font-size:16px;font-weight:800;line-height:1.25;color:#000000;">${receiptTitle}</div>
+              ${receiptDesc.trim() ? `<div style="font-size:10px;line-height:1.35;color:#000000;">${receiptDesc}</div>` : ''}
+              ${receiptTraits.length ? `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px;">${receiptTraits.map(tr => `<span style="display:inline-block;background:rgba(255,255,255,0.95);color:#000000;font-size:9px;font-weight:600;padding:1px 7px;border-radius:9999px;">${tr}</span>`).join('')}</div>` : ''}
             </div>
-            <div style="width:76px;height:56px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;">${getBagLogoSvgHtml('w-full h-full object-contain')}</div>
+            <div style="width:94px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;">${getBagLogoSvgHtml('w-full h-full object-contain')}</div>
           </div>
         </div>
       `;
