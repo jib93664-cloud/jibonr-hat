@@ -19,25 +19,29 @@
     #headerBanner,
     .header-sweet-dark,
     #printHeaderBox {
-      background-color: #ffffff;
+      background-color: #000000;
       background-image: linear-gradient(
         90deg,
-        #ffffff 0%,
-        #ffffff 24%,
-        rgba(255, 255, 255, 0.72) 40%,
-        rgba(239, 68, 68, 0.78) 58%,
+        #000000 0%,
+        #000000 24%,
+        rgba(0, 0, 0, 0.78) 40%,
+        rgba(220, 38, 38, 0.82) 58%,
         #dc2626 78%,
         #991b1b 100%
       );
-      color: #000000;
+      color: #ffffff;
     }
     #headerBanner h2,
     #headerBanner p,
     #headerBanner strong,
     #headerBanner #heroTitle,
     #headerBanner #heroDesc,
-    #headerBanner #heroDesc strong {
-      color: #000000;
+    #headerBanner #heroDesc strong,
+    #printHeaderBox,
+    #printHeaderBox div,
+    #printHeaderBox p,
+    #printHeaderBox strong {
+      color: #ffffff;
     }
     #headerBanner #brandBadge,
     #headerBanner #brandBadge img,
@@ -46,10 +50,10 @@
       box-shadow: none;
       background: transparent;
     }
-    #headerBanner #trait1 { background-color: #dcfce7; border: 2px solid #15803d; color: #000000; }
-    #headerBanner #trait2 { background-color: #fef3c7; border: 2px solid #b45309; color: #000000; }
-    #headerBanner #trait3 { background-color: #e0f2fe; border: 2px solid #0369a1; color: #000000; }
-    #headerBanner #trait4 { background-color: #f3e8ff; border: 2px solid #7e22ce; color: #000000; }
+    #headerBanner #trait1, #mobileTraitsBelowHeader .m-trait-1 { background-color: #14532d; border: 1.5px solid #4ade80; color: #ffffff; }
+    #headerBanner #trait2, #mobileTraitsBelowHeader .m-trait-2 { background-color: #78350f; border: 1.5px solid #fbbf24; color: #ffffff; }
+    #headerBanner #trait3, #mobileTraitsBelowHeader .m-trait-3 { background-color: #0c4a6e; border: 1.5px solid #38bdf8; color: #ffffff; }
+    #headerBanner #trait4, #mobileTraitsBelowHeader .m-trait-4 { background-color: #4c1d95; border: 1.5px solid #c084fc; color: #ffffff; }
     .header-full-frame {
       display: flex;
       flex-direction: row;
@@ -73,19 +77,47 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       width: 100%;
-      overflow: visible;
     }
-    .header-traits-strip::-webkit-scrollbar { display: none; }
+    #mobileTraitsBelowHeader {
+      display: none;
+    }
+    @media (max-width: 639px) {
+      #headerBanner #heroTraitsContainer {
+        display: none !important;
+      }
+      #mobileTraitsBelowHeader {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5px !important;
+        padding: 8px 10px !important;
+        background-color: #fff7ed;
+        border-bottom: 1px solid #fed7aa;
+      }
+      #mobileTraitsBelowHeader > span,
+      #mobileTraitsBelowHeader > button {
+        font-size: 10px !important;
+        line-height: 1.25 !important;
+        padding: 4px 8px !important;
+        border-radius: 9999px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      #mobileTraitsBelowHeader > button {
+        border-radius: 8px;
+      }
+    }
     @media print {
       @page { size: auto; margin: 8mm; }
-      .no-print { display: none !important; }
+      .no-print, #mobileTraitsBelowHeader { display: none !important; }
       body { background: #fff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body > *:not(#receiptModal) { display: none !important; }
       #receiptModal { position: static !important; inset: auto !important; display: block !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
       #receiptCard { position: static !important; box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; width: 100% !important; padding: 4px !important; margin: 0 !important; }
-      #printHeaderBox { display: block !important; break-inside: avoid; page-break-inside: avoid; color: #000000 !important; border-radius: 10px !important; padding: 8px 10px !important; margin-bottom: 10px !important; }
+      #printHeaderBox { display: block !important; break-inside: avoid; page-break-inside: avoid; color: #ffffff !important; border-radius: 10px !important; padding: 8px 10px !important; margin-bottom: 10px !important; }
     }
   </style>
 </head>
@@ -117,16 +149,16 @@
         <!-- Center Stack (Bismillah + Title + Description + Pills/Button) -->
         <div class="header-center-stack px-0.5 sm:px-2">
           <div class="text-center space-y-0.5 w-full">
-            <p id="bismillahText" class="text-[10px] sm:text-lg md:text-xl font-bold text-black tracking-wide leading-tight">
+            <p id="bismillahText" class="text-[10px] sm:text-lg md:text-xl font-bold text-white tracking-wide leading-tight">
               বিসমিল্লাহির রাহমানির রাহিম
             </p>
             <span id="heroBadge" class="hidden"></span>
-            <h2 id="heroTitle" class="text-base sm:text-4xl md:text-5xl font-extrabold text-black leading-tight break-words">
+            <h2 id="heroTitle" class="text-base sm:text-4xl md:text-5xl font-extrabold text-white leading-tight break-words">
               জীবনের হাট — খাঁটি পণ্য, আস্থার বাজার।
             </h2>
           </div>
 
-          <p id="heroDesc" class="text-black text-[8px] sm:text-sm md:text-base leading-snug break-words max-w-3xl mx-auto"></p>
+          <p id="heroDesc" class="text-white text-[8px] sm:text-sm md:text-base leading-snug break-words max-w-3xl mx-auto"></p>
 
           <div id="heroTraitsContainer" class="header-traits-strip text-[9px] sm:text-xs font-semibold">
             <span id="trait1" class="px-1.5 sm:px-2.5 py-0.5 rounded-full leading-tight">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
@@ -157,6 +189,17 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile-Only Pills & Feedback Button Below Main Header -->
+  <div id="mobileTraitsBelowHeader" class="no-print">
+    <span class="m-trait-1">✔ মানসম্মত বিভিন্ন রকমের পণ্য সঠিক দামে</span>
+    <span class="m-trait-2">✔ ১০০% পিওর ও ভালো পণ্য</span>
+    <span class="m-trait-3">✔ ১০০% হালাল পণ্য</span>
+    <span class="m-trait-4">✔ নির্ভরযোগ্য ডেলিভারি ও গ্রাহক সেবা</span>
+    <button type="button" onclick="openFeedbackModal()" class="bg-amber-300 hover:bg-amber-200 text-black font-bold shadow transition">
+      💬 অভিযোগ ও পরামর্শ
+    </button>
+  </div>
 
   <!-- Complaint & Suggestion Modal -->
   <div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 no-print">
@@ -1093,7 +1136,7 @@
           <path d="M58 104 H182 L168 190 H72 Z" fill="#b91c1c" stroke="#991b1b" stroke-width="5" stroke-linejoin="round" />
           <path d="M88 104 C88 58, 152 58, 152 104" fill="none" stroke="#991b1b" stroke-width="10" stroke-linecap="round" />
           <circle cx="120" cy="146" r="18" fill="#fef3c7" />
-          <text x="120" y="218" text-anchor="middle" fill="#000000" font-size="22" font-weight="700" font-family="Hind Siliguri, sans-serif">জীবনের হাট</text>
+          <text x="120" y="218" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700" font-family="Hind Siliguri, sans-serif">জীবনের হাট</text>
         </svg>
       `;
     }
@@ -1557,11 +1600,17 @@
       document.getElementById('heroTitle').textContent = lang === 'bn' ? shopContent.heroTitleBn : translateSmartText(shopContent.heroTitleBn, 'en');
       document.getElementById('heroDesc').innerHTML = lang === 'bn' ? shopContent.heroDescBn : translateSmartText(shopContent.heroDescBn, 'en');
 
+      const mobileBar = document.getElementById('mobileTraitsBelowHeader');
+      const mobileSpans = mobileBar ? mobileBar.querySelectorAll('span') : [];
       ['trait1', 'trait2', 'trait3', 'trait4'].forEach((id, idx) => {
         const el = document.getElementById(id);
         const txt = lang === 'bn' ? (shopContent.traitsBn[idx] ?? '') : translateSmartText(shopContent.traitsBn[idx] ?? '', 'en');
         el.textContent = txt;
         el.classList.toggle('hidden', txt.trim() === '');
+        if (mobileSpans[idx]) {
+          mobileSpans[idx].textContent = txt;
+          mobileSpans[idx].classList.toggle('hidden', txt.trim() === '');
+        }
       });
 
       document.getElementById('bottomPolicyTitle').textContent = t('bottomPolicyTitle');
@@ -2141,14 +2190,14 @@
       `).join('');
 
       const printHeaderHtml = `
-        <div id="printHeaderBox" class="hidden header-sweet-dark text-black rounded-xl p-2.5 mb-3">
+        <div id="printHeaderBox" class="hidden header-sweet-dark text-white rounded-xl p-2.5 mb-3">
           <div style="display:flex;align-items:stretch;justify-content:space-between;gap:8px;">
             <div style="width:60px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;">${getLogoHtml('w-full h-full object-contain')}</div>
             <div style="flex:1;min-width:0;text-align:center;">
-              <div style="font-size:11px;font-weight:700;color:#000000;">${receiptBismillah}</div>
-              <div style="font-size:16px;font-weight:800;line-height:1.25;color:#000000;">${receiptTitle}</div>
-              ${receiptDesc.trim() ? `<div style="font-size:10px;line-height:1.35;color:#000000;">${receiptDesc}</div>` : ''}
-              ${receiptTraits.length ? `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px;">${receiptTraits.map(tr => `<span style="display:inline-block;background:rgba(255,255,255,0.95);color:#000000;font-size:9px;font-weight:600;padding:1px 7px;border-radius:9999px;">${tr}</span>`).join('')}</div>` : ''}
+              <div style="font-size:11px;font-weight:700;color:#ffffff;">${receiptBismillah}</div>
+              <div style="font-size:16px;font-weight:800;line-height:1.25;color:#ffffff;">${receiptTitle}</div>
+              ${receiptDesc.trim() ? `<div style="font-size:10px;line-height:1.35;color:#ffffff;">${receiptDesc}</div>` : ''}
+              ${receiptTraits.length ? `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px;">${receiptTraits.map(tr => `<span style="display:inline-block;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.45);color:#ffffff;font-size:9px;font-weight:600;padding:1px 7px;border-radius:9999px;">${tr}</span>`).join('')}</div>` : ''}
             </div>
             <div style="width:94px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;">${getBagLogoSvgHtml('w-full h-full object-contain')}</div>
           </div>
